@@ -1,0 +1,8 @@
+title: "Stoic Peak Tech | Websites and smart home guidance"
+description: "Stoic Peak Tech builds and maintains small business websites and helps homeowners plan smart home setups. Clear scope, plain language, fair pricing."
+url: "https://stoicpeaktech.com"
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
