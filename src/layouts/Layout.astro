@@ -1,26 +1,34 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | default: site.title }}</title>
-<meta name="description" content="{{ page.description | default: site.description }}">
+<title>{title}</title>
+<meta name="description" content={description}>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 width=%22512%22 height=%22512%22%3E%3Cdefs%3E%3CclipPath id=%22c%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22%3E%3C/circle%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%233f6b6b%22%3E%3C/circle%3E%3Cg clip-path=%22url%28%23c%29%22%3E%3Crect x=%220%22 y=%2262%22 width=%22100%22 height=%2238%22 fill=%22%2322262b%22%3E%3C/rect%3E%3Cpath d=%22M2 62 L32 41 L45 48 L57 31 V23 A11 11 0 0 1 79 23 V31 L98 62 Z%22 fill=%22%2322262b%22%3E%3C/path%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
 
-{% include header.html %}
+<Header />
 
-{{ content }}
+<slot />
 
-{% include footer.html %}
+<Footer />
 
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-</script>
 </body>
 </html>
