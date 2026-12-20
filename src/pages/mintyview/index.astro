@@ -41,7 +41,8 @@ import Layout from '../../layouts/Layout.astro';
     </ul>
     <h3>My connection works at home but not away</h3>
     <ul>
-      <li>Set an away address in Settings. Use the https address from your remote-access service, such as Nabu Casa or Tailscale.</li>
+      <li>Set an away address in Settings. Use the https address from your remote-access service, such as Nabu Casa.</li>
+      <li>With Tailscale, use the https address that Tailscale's HTTPS feature (Tailscale Serve) gives your Home Assistant device, which ends in <code>.ts.net</code>. A plain <code>http://100.x.x.x</code> Tailscale address will not connect, because Minty View allows plain http only on your local network.</li>
       <li>Self-signed certificates are not supported yet.</li>
     </ul>
     <h3>A device or room is missing</h3>
