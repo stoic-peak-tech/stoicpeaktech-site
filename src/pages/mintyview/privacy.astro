@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Minty View Privacy Policy | Stoic Peak Tech"
+  description="Privacy policy for Minty View, an independent Apple TV app for Home Assistant. It collects no data, has no accounts, ads or analytics."
+>
+<main class="doc">
+  <div class="wrap">
+    <h1>Minty View Privacy Policy</h1>
+    <p class="meta">Effective December 19, 2026</p>
+
+    <p>Minty View is an independent app for Apple TV that connects to your own Home Assistant server. It is made by Stoic Peak Tech LLC. It is not affiliated with, endorsed by or sponsored by Home Assistant or Nabu Casa.</p>
+
+    <h2>The short version</h2>
+    <p>Minty View does not collect your data. It has no accounts, no ads and no analytics. The developer never receives anything you enter or anything from your home.</p>
+
+    <h2>What the app stores on your Apple TV</h2>
+    <ul>
+      <li><strong>Your Home Assistant address and, optionally, an away address.</strong> These are kept in the app's settings on your Apple TV.</li>
+      <li><strong>Your long-lived access token.</strong> It is kept in the tvOS Keychain.</li>
+      <li><strong>Your choices in the app,</strong> such as favorite devices, hidden devices, banner settings and which doorbell sensors you picked.</li>
+    </ul>
+    <p>This information stays on your Apple TV. If you sign out in Settings or delete the app, it is removed.</p>
+
+    <h2>Where your data goes</h2>
+    <p>Minty View talks only to the Home Assistant server you tell it to use. Your token, device states, commands and camera images travel between your Apple TV and that server, and nowhere else. If you set an away address, the app connects to that address when your home address can't be reached. Who runs that server, and whether you use a remote-access service such as Nabu Casa, is up to you. Their privacy practices apply to that part of the connection.</p>
+    <p>The developer does not run any server that receives your data, and does not use any third-party analytics, advertising or crash-reporting service.</p>
+
+    <h2>Entering your details from a phone</h2>
+    <p>To save you from typing on a TV remote, the app can show a short-lived web page on your local network. You open it from a phone or computer on the same network, enter your details and a PIN shown on the TV, and the details go straight to your Apple TV. This page uses plain HTTP on your home network, so use it only on a network you trust. The page closes when you leave the setup screen.</p>
+
+    <h2>Camera and doorbell images</h2>
+    <p>Camera pictures and live video are requested from your Home Assistant server when you open the Cameras tab or when your doorbell rings. They are shown on screen and are not saved by the app.</p>
+
+    <h2>Information from Apple</h2>
+    <p>If you install the app through the App Store or TestFlight, Apple may give the developer aggregate information such as download counts and crash reports, depending on your device settings. Apple's privacy policy covers that.</p>
+
+    <h2>Children</h2>
+    <p>Minty View is not directed at children and collects no personal information from anyone.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted at this address with a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: open an issue at <a href="https://github.com/stoic-peak-tech/mintyview/issues" rel="noopener">github.com/stoic-peak-tech/mintyview</a>, or email <a href="mailto:support@stoicpeaktech.com">support@stoicpeaktech.com</a>.</p>
+  </div>
+</main>
+</Layout>
