@@ -72,3 +72,11 @@ footer a{color:#e8e3d9}
   section{padding:54px 0}
   .hero .mark{width:300px;right:-80px}
 }
+/* Long-form pages (policies) */
+main.doc{padding:56px 0 72px}
+main.doc .wrap{max-width:760px}
+main.doc h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+main.doc h2{font-size:22px;margin:34px 0 8px}
+main.doc .meta{color:var(--stone);margin:0 0 28px;font-size:15px}
+main.doc ul{padding-left:22px}
+main.doc li{margin:8px 0}
