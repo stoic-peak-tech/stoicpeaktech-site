@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Minty View Support | Stoic Peak Tech"
+  description="Help for Minty View, an independent Apple TV app for Home Assistant: getting connected, common problems and how to report an issue."
+>
+<main class="doc">
+  <div class="wrap">
+    <h1>Minty View Support</h1>
+    <p class="meta">An independent Apple TV app for your own Home Assistant server</p>
+
+    <p>Minty View is made by Stoic Peak Tech LLC. It is not affiliated with, endorsed by or sponsored by Home Assistant or Nabu Casa.</p>
+
+    <h2>Getting help</h2>
+    <p>The quickest way to get help or report a problem is to <a href="https://github.com/stoic-peak-tech/mintyview/issues" rel="noopener">open an issue on GitHub</a>. You can also email <a href="mailto:support@stoicpeaktech.com">support@stoicpeaktech.com</a>.</p>
+    <p>Please include your tvOS version, the Minty View version shown in Settings, and what you expected to happen. <strong>Never send your access token or your remote-access address.</strong> If a screenshot shows either one, hide it first.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A Home Assistant server that your Apple TV can reach.</li>
+      <li>A long-lived access token from Home Assistant.</li>
+      <li>An Apple TV running tvOS 17 or later.</li>
+    </ul>
+
+    <h2>Getting connected</h2>
+    <ol>
+      <li>In Home Assistant, open your user profile, go to the Security tab and create a long-lived access token. Copy it when it is shown, because Home Assistant will not show it again.</li>
+      <li>Open Minty View on the Apple TV. When it asks to find devices on your local network, choose Allow.</li>
+      <li>Enter your Home Assistant address, for example <code>http://homeassistant.local:8123</code>, and your token. To avoid typing on the remote, the setup screen can show a short web page that you open on a phone or computer on the same network.</li>
+    </ol>
+    <p>To use Minty View away from home, set an away address in Settings. It is used when your home address can't be reached. Addresses that are not on your local network need to start with https.</p>
+
+    <h2>Common problems</h2>
+    <h3>It can't find or reach my server</h3>
+    <ul>
+      <li>Check that the Apple TV and the server are on the same network, and that the address and port are right.</li>
+      <li>If you chose Don't Allow at the local network prompt, turn Local Network access back on for Minty View in the Apple TV's Settings.</li>
+      <li>Try the server's IP address instead of a <code>.local</code> name.</li>
+    </ul>
+    <h3>My connection works at home but not away</h3>
+    <ul>
+      <li>Set an away address in Settings. Use the https address from your remote-access service, such as Nabu Casa or Tailscale.</li>
+      <li>Self-signed certificates are not supported yet.</li>
+    </ul>
+    <h3>A device or room is missing</h3>
+    <ul>
+      <li>Rooms come from the areas you set up in Home Assistant. Devices with no area are listed under Other.</li>
+      <li>Offline and system devices are hidden by default. You can show them in Settings.</li>
+    </ul>
+    <h3>Doorbell or camera images look wrong</h3>
+    <ul>
+      <li>Open Settings and use the doorbell section to choose the camera and event sensors again.</li>
+      <li>Dual-lens doorbells send two views in one picture. If the live view looks wrong, please open an issue and say which doorbell you have.</li>
+    </ul>
+
+    <h2>Your data</h2>
+    <p>Minty View collects no data. Read the <a href="/mintyview/privacy/">privacy policy</a> for details.</p>
+  </div>
+</main>
+</Layout>
