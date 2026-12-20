@@ -78,8 +78,10 @@ main.doc .wrap{max-width:760px}
 main.doc h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
 main.doc h2{font-size:22px;margin:34px 0 8px}
 main.doc .meta{color:var(--stone);margin:0 0 28px;font-size:15px}
-main.doc ul{padding-left:22px}
+main.doc h3{font-size:18px;margin:24px 0 6px}
+main.doc ul,main.doc ol{padding-left:22px}
 main.doc li{margin:8px 0}
+main.doc code{font-size:.92em;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:5px}
 /* Projects page */
 .hero.short{padding:56px 0 48px}
 .card h2{margin:0 0 6px;font-size:21px;letter-spacing:0}
