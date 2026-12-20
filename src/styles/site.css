@@ -80,3 +80,11 @@ main.doc h2{font-size:22px;margin:34px 0 8px}
 main.doc .meta{color:var(--stone);margin:0 0 28px;font-size:15px}
 main.doc ul{padding-left:22px}
 main.doc li{margin:8px 0}
+/* Projects page */
+.hero.short{padding:56px 0 48px}
+.card h2{margin:0 0 6px;font-size:21px;letter-spacing:0}
+.card .status-line{margin:12px 0 0;font-size:15px;color:var(--stone)}
+.card .links{list-style:none;padding:0;margin:14px 0 0}
+.card .links li{margin:0}
+.card .links a{display:inline-block;padding:10px 0;font-weight:600}
+.closing{margin:0;font-size:18px}

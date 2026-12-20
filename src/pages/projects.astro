@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Projects | Stoic Peak Tech";
+const description =
+  "Software released by Stoic Peak Tech: MintyLink, a browser extension that removes tracking parameters from copied links, and Quick Timer, a Home Assistant auto-off blueprint.";
+
+const projects = [
+  {
+    kind: "Browser extension",
+    name: "MintyLink",
+    summary:
+      "Removes tracking parameters such as utm_source and fbclid from a link when you copy it. It works only when you copy, and does not change pages as you browse.",
+    status: "Free and open source (MIT). Makes no network requests and collects no data.",
+    links: [
+      { label: "MintyLink on Edge Add-ons", href: "https://microsoftedge.microsoft.com/addons/detail/mintylink-strip-tracking/oagpolooljnajnioabocpkbcnomncdmb" },
+      { label: "MintyLink on Firefox Add-ons", href: "https://addons.mozilla.org/en-US/firefox/addon/mintylink/" },
+      { label: "MintyLink source on GitHub", href: "https://github.com/stoic-peak-tech/mintylink" },
+    ],
+  },
+  {
+    kind: "Home Assistant blueprint",
+    name: "Quick Timer",
+    summary:
+      "Turns a light, fan or switch off automatically. Pick 10, 30 or 60 minutes or 2 hours from a dropdown, choose to stay on, or let a default timer run.",
+    status: "Free. The blueprint is open source (MIT). It runs inside your own Home Assistant and collects no data.",
+    note: "Tested on Home Assistant 2026 with a Z-Wave dimmer.",
+    links: [
+      { label: "Quick Timer blueprint on GitHub", href: "https://github.com/stoic-peak-tech/ha-quick-timer-blueprint" },
+      { label: "Copy-and-paste package and dashboard card on GitHub", href: "https://github.com/stoic-peak-tech/ha-quick-timer" },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description}>
+<main id="top">
+<div class="hero short">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p>Software I've built and released. Each entry says what it does, what it costs and whether it collects data.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="grid">
+      {projects.map((p) => (
+        <div class="card">
+          <span class="tag">{p.kind}</span>
+          <h2>{p.name}</h2>
+          <p>{p.summary}</p>
+          <p class="status-line">{p.status}</p>
+          {p.note && <p class="note">{p.note}</p>}
+          <ul class="links">
+            {p.links.map((l) => (
+              <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="closing">Built and maintained by Stoic Peak Tech. If you need help with a website or a smart home setup, <a href="/#request">request a service</a>.</p>
+  </div>
+</section>
+</main>
+</Layout>
