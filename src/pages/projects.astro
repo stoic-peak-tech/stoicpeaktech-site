@@ -5,7 +5,17 @@ const title = "Projects | Stoic Peak Tech";
 const description =
   "Software released by Stoic Peak Tech: Minty View, an Apple TV app for Home Assistant, MintyLink, a browser extension that removes tracking parameters from copied links, and Quick Timer, a Home Assistant auto-off blueprint.";
 
-const projects = [
+type Link = { label: string; href: string; internal?: boolean };
+type Project = {
+  kind: string;
+  name: string;
+  summary: string;
+  status: string;
+  note?: string;
+  links: Link[];
+};
+
+const projects: Project[] = [
   {
     kind: "Apple TV app",
     name: "Minty View",
