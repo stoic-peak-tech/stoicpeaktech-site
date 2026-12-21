@@ -3,9 +3,32 @@ import Layout from '../layouts/Layout.astro';
 
 const title = "Projects | Stoic Peak Tech";
 const description =
-  "Software released by Stoic Peak Tech: MintyLink, a browser extension that removes tracking parameters from copied links, and Quick Timer, a Home Assistant auto-off blueprint.";
+  "Software released by Stoic Peak Tech: Minty View, an Apple TV app for Home Assistant, MintyLink, a browser extension that removes tracking parameters from copied links, and Quick Timer, a Home Assistant auto-off blueprint.";
 
-const projects = [
+type Link = { label: string; href: string; internal?: boolean };
+type Project = {
+  kind: string;
+  name: string;
+  summary: string;
+  status: string;
+  note?: string;
+  links: Link[];
+};
+
+const projects: Project[] = [
+  {
+    kind: "Apple TV app",
+    name: "Minty View",
+    summary:
+      "Control your Home Assistant devices and see a status dashboard from your Apple TV. It shows rooms, lights, scenes, thermostats, cameras and a doorbell view, with live updates from your own Home Assistant server.",
+    status: "Free and open source (MIT). It talks only to your own Home Assistant server and collects no data.",
+    note: "Submitted to the App Store and waiting for review. It is independent and not affiliated with Home Assistant or Nabu Casa.",
+    links: [
+      { label: "Minty View support", href: "/mintyview/", internal: true },
+      { label: "Minty View privacy policy", href: "/mintyview/privacy/", internal: true },
+      { label: "Minty View source on GitHub", href: "https://github.com/stoic-peak-tech/mintyview" },
+    ],
+  },
   {
     kind: "Browser extension",
     name: "MintyLink",
@@ -54,7 +77,7 @@ const projects = [
           {p.note && <p class="note">{p.note}</p>}
           <ul class="links">
             {p.links.map((l) => (
-              <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>
+              <li>{l.internal ? <a href={l.href}>{l.label}</a> : <a href={l.href} target="_blank" rel="noopener">{l.label}</a>}</li>
             ))}
           </ul>
         </div>
