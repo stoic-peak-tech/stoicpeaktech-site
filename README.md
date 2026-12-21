@@ -1,0 +1,56 @@
+# stoicpeaktech-site
+
+Source for [stoicpeaktech.com](https://stoicpeaktech.com), the website for Stoic Peak Tech LLC.
+
+The site is a small static site built with [Astro](https://astro.build). It has no client-side framework and no database.
+
+## Pages
+
+| Path | Source | Purpose |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Services, how it works, about, and the service request form |
+| `/projects/` | `src/pages/projects.astro` | Software released by Stoic Peak Tech |
+| `/mintyview/` | `src/pages/mintyview/index.astro` | Minty View support page |
+| `/mintyview/privacy/` | `src/pages/mintyview/privacy.astro` | Minty View privacy policy |
+
+Shared pieces live in `src/layouts/Layout.astro` and `src/components/` (`Header.astro`, `Footer.astro`). All styling is in `src/styles/site.css`.
+
+## Requirements
+
+- Node.js 22.23.4 or newer (see `engines` in `package.json`)
+- npm
+
+## Local development
+
+```sh
+npm ci
+npm run dev
+```
+
+The dev server prints its local address, usually `http://localhost:4321`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the local dev server |
+| `npm run check` | Type-checks the Astro and TypeScript files |
+| `npm run build` | Builds the static site into `dist/` |
+| `npm run preview` | Serves the contents of `dist/` locally |
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`. It installs dependencies, runs `npm run check` and `npm run build`, and publishes `dist/` to GitHub Pages. The workflow can also be started by hand from the Actions tab.
+
+The custom domain is set by `CNAME` and `public/CNAME`. The site URL used for canonical links is set in `astro.config.mjs`.
+
+## Working on changes
+
+Make changes on a branch and open a pull request into `main`. Check that `npm run check` and `npm run build` pass before merging, because a merge to `main` deploys to the live site.
+
+## Notes
+
+- `public/sitemap.xml` is maintained by hand. When you add or remove a page, update it.
+- The service request form on the home page posts to [Formspree](https://formspree.io). The form's endpoint is set in `src/pages/index.astro`.
+- The site has no analytics or tracking scripts. Its only third-party requests are Google Fonts (loaded in `src/layouts/Layout.astro`) and the Formspree form submission.
+- There is no license file in this repository. All rights are reserved unless a license is added.
