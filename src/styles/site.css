@@ -2,6 +2,7 @@
   --ink:#22262b; --teal:#3f6b6b; --paper:#f7f4ef; --stone:#5e5850;
   --line:#ddd7cc; --card:#fffdf9; --teal-dark:#2f5252;
   --max:1040px;
+  color-scheme:light dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -90,3 +91,24 @@ main.doc code{font-size:.92em;background:rgba(127,127,127,.15);padding:1px 6px;b
 .card .links li{margin:0}
 .card .links a{display:inline-block;padding:10px 0;font-weight:600}
 .closing{margin:0;font-size:18px}
+/* Dark mode: follows the visitor's system setting. Light styles above are unchanged. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#ebe7de; --paper:#14171a; --stone:#a9a59c;
+    --line:#32383e; --card:#1d2125;
+    --teal:#79b0b0; --teal-dark:#93c4c4;
+  }
+  header.site{background:rgba(20,23,26,.94)}
+  nav a.cta:hover{color:var(--paper)}
+  .hero,footer{background:#22262b;color:#f7f4ef}
+  .btn.primary{background:#3f6b6b;color:#fff}
+  .btn.primary:hover{background:#4c7f7f}
+  .btn.ghost{color:#f7f4ef}
+  .btn.ghost:hover{border-color:#f7f4ef}
+  .step::before{background:#3f6b6b}
+  .band{background:#1a1e22}
+  input,select,textarea{background:#101316;border-color:#5b646c}
+  input:focus,select:focus,textarea:focus{outline-color:rgba(121,176,176,.5)}
+  .status.ok{color:#86c993}
+  .status.err{color:#ff9d9d}
+}
