@@ -100,6 +100,23 @@ main.doc thead th{font-size:13px;color:var(--stone)}
 main.doc tbody th{font-weight:600}
 main.doc .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:22px 0}
 main.doc h2[id]{scroll-margin-top:84px}
+/* Smart Device Checker */
+.checker-search{max-width:620px;margin:0 0 30px}
+.checker-search label{font-size:16px;margin-top:0}
+.checker-search .note{margin:10px 0 0}
+.checker{align-items:start}
+.checker .card[hidden]{display:none}
+.checker .card{scroll-margin-top:84px}
+.checker .models{margin:0;color:var(--stone);font-size:15px}
+.checker dl{margin:16px 0;border-top:1px solid var(--line)}
+.checker dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.checker dt{color:var(--stone)}
+.checker dd{margin:0;font-weight:600;text-align:right}
+.checker .pts{font-weight:400;color:var(--stone)}
+.checker summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--teal-dark)}
+.checker details ul{font-size:15px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 /* Dark mode: follows the visitor's system setting. Light styles above are unchanged. */
 @media (prefers-color-scheme: dark){
   :root{

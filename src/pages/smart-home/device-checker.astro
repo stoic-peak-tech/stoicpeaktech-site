@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/devices.json';
+
+type Fact = { value: boolean | string; source?: string; checked?: string; note?: string };
+
+const title = "Smart Device Checker | Stoic Peak Tech";
+const description =
+  "Check whether a smart home device works offline, how locked in you'd be to the company that makes it, and whether it works with Home Assistant.";
+
+const factLabels: Record<string, string> = {
+  smart_control_needs_cloud: "Smart control needs the company's cloud",
+  account_required: "Needs an account with the company",
+  no_open_standard_or_local_api: "No open standard or published local control",
+  core_features_need_subscription: "Main features need a subscription",
+};
+
+function answer(f: Fact): string {
+  if (f.value === "unknown") return "Not confirmed yet";
+  const text = f.value === true ? "Yes" : f.value === false ? "No" : "Partly";
+  return f.source ? text : `${text} (not confirmed yet)`;
+}
+
+const devices = [...data.devices]
+  .sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, 'en', { sensitivity: 'base' }))
+  .map((d) => ({
+    ...d,
+    search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
+    factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
+      label: factLabels[key] ?? key,
+      answer: answer(f),
+      note: f.note,
+      source: f.source,
+    })),
+    video: 'video_at_home' in d ? d.video_at_home : undefined,
+  }));
+
+const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+---
+
+<Layout title={title} description={description}>
+<main id="top">
+<div class="hero short">
+  <div class="wrap">
+    <h1>Smart Device Checker</h1>
+    <p>Before you buy a smart home device, find out if it works offline, how locked in you'd be, and whether it works with Home Assistant.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="checker-search">
+      <label for="q">Find a device by brand, name or model number</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Try eufy, thermostat or BE469">
+      <p id="count" class="note" role="status" aria-live="polite">{devices.length} devices so far. Updated {updated}.</p>
+    </div>
+
+    <div class="grid checker" id="devices">
+      {devices.map((d) => (
+        <article class="card" id={d.id} data-search={d.search}>
+          <span class="tag">{d.brand}</span>
+          <h2>{d.name}</h2>
+          {d.models.length > 0 && <p class="models">{d.level === 'line' ? 'Models checked: ' : 'Model: '}{d.models.join(', ')}</p>}
+          <dl>
+            {d.video && <div><dt>Video stays at home?</dt><dd>{d.video.verdict}</dd></div>}
+            <div><dt>Works offline?</dt><dd>{d.verdicts.offline}</dd></div>
+            <div><dt>Lock-in</dt><dd>{d.verdicts.lock_in} <span class="pts">({d.lock_in_points} of 10)</span></dd></div>
+            <div><dt>Home Assistant</dt><dd>{d.verdicts.home_assistant}</dd></div>
+          </dl>
+          <p>{d.summary}</p>
+          {d.video && <p>{d.video.note}</p>}
+          <details>
+            <summary>Why it got these answers</summary>
+            <ul>
+              {d.factList.map((f) => (
+                <li>
+                  <strong>{f.label}:</strong> {f.answer}{f.note && <>. {f.note}</>}{f.source && <>. <a href={f.source} target="_blank" rel="noopener">Source<span class="sr"> for {f.label}, {d.name}</span></a></>}
+                </li>
+              ))}
+              {d.video && (
+                <li>
+                  <strong>Video storage:</strong> {d.video.sources.map((s: string, i: number) => (
+                    <>{i > 0 && ', '}<a href={s} target="_blank" rel="noopener">Source {i + 1}<span class="sr"> for video storage, {d.name}</span></a></>
+                  ))}
+                </li>
+              )}
+            </ul>
+          </details>
+        </article>
+      ))}
+    </div>
+
+    <p id="none" class="callout" hidden>That one isn't here yet. <a href="mailto:support@stoicpeaktech.com?subject=Device%20checker%20request">Tell me which device you're looking at</a> and I'll add it to the list.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap about">
+    <div>
+      <h2>What the answers mean</h2>
+      <p><strong>Video stays at home</strong> appears only for cameras and doorbells. It tells you whether recordings are kept in your house.</p>
+      <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
+      <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
+      <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, or only with a community add-on.</p>
+      <p>Commission never affects an answer. There are no affiliate links on this page.</p>
+    </div>
+    <dl class="facts">
+      <dt>Smart control needs their cloud</dt><dd>4 points, or 2 if only partly</dd>
+      <dt>Needs an account</dt><dd>2 points</dd>
+      <dt>No open standard or published local control</dt><dd>2 points</dd>
+      <dt>Main features need a subscription</dt><dd>2 points</dd>
+      <dt>Something isn't confirmed</dt><dd>It adds no points, and the details say so. Two or more unknowns means no rating.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<script>
+  const input = document.getElementById('q') as HTMLInputElement | null;
+  const count = document.getElementById('count');
+  const none = document.getElementById('none');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#devices [data-search]'));
+
+  if (input && count && none) {
+    const initial = count.textContent ?? '';
+    const update = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const card of cards) {
+        const match = words.every((w) => (card.dataset.search ?? '').includes(w));
+        card.hidden = !match;
+        if (match) shown += 1;
+      }
+      none.hidden = shown > 0;
+      count.textContent = words.length === 0 ? initial : shown === 1 ? '1 device found.' : `${shown} devices found.`;
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+</script>
+</Layout>
