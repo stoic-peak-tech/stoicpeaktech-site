@@ -1,0 +1,13 @@
+{
+  "name": "device-import",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node import.mjs"
+  },
+  "dependencies": {
+    "@zwave-js/config": "15.34.1",
+    "json5": "^2.2.3",
+    "zigbee-herdsman-converters": "26.146.0"
+  }
+}

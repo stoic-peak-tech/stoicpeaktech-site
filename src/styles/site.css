@@ -115,6 +115,16 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker .pts{font-weight:400;color:var(--stone)}
 .checker summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--teal-dark)}
 .checker details ul{font-size:15px;overflow-wrap:anywhere}
+.checker .card h3{margin:0 0 6px}
+#devices[hidden]{display:none}
+#listed{margin-top:36px}
+#listed .lead{margin-bottom:16px}
+.results{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.results li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.results span{display:block}
+.results .answers{margin-top:4px;font-weight:600;font-size:15px}
+.results .region{color:var(--stone);font-size:14px}
+.about h2:not(:first-child){margin-top:34px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 /* Dark mode: follows the visitor's system setting. Light styles above are unchanged. */
