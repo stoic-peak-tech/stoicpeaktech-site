@@ -25,6 +25,7 @@ const brandNames = new Map([
 ]);
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const variants = (v) => [v].flat().map((x) => (x && typeof x === 'object' ? x.value : x)).filter(Boolean);
 const squash = (s) => clean(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 fs.rmSync(dbFile, { force: true });
@@ -62,7 +63,9 @@ const zwaveDir = path.join(packageDir('@zwave-js/config'), 'config/devices');
 for (const file of fs.readdirSync(zwaveDir, { recursive: true })) {
   if (!file.endsWith('.json') || /templates?[\\/]|index\.json$/.test(file)) continue;
   const d = JSON5.parse(fs.readFileSync(path.join(zwaveDir, file), 'utf8'));
-  add('zwave', d.manufacturer, d.label, d.description);
+  // Some entries list different names for different firmware or regions.
+  const description = variants(d.description).at(-1);
+  for (const label of variants(d.label)) add('zwave', d.manufacturer, label, description);
 }
 
 // Devices already checked by hand keep their own entry.
@@ -80,6 +83,9 @@ const rows = db.prepare(`
   WHERE n = 1 AND model_key NOT IN (SELECT model_key FROM reviewed)
   ORDER BY brand COLLATE NOCASE, model COLLATE NOCASE, standard
 `).all();
+
+const garbled = rows.filter((r) => /\[object|undefined/.test(`${r.model} ${r.description}`));
+if (garbled.length) throw new Error(`Garbled names in ${garbled.length} records, such as ${garbled[0].brand} ${garbled[0].model}. Nothing was written.`);
 
 const count = (standard) => rows.filter((r) => r.standard === standard).length;
 if (count('zigbee') < 3000 || count('zwave') < 1500) {
