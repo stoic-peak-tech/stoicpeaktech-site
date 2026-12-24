@@ -1,6 +1,6 @@
 {
   "version": "0.4",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -270,7 +270,12 @@
         {
           "date": "2026-12-17",
           "text": "A researcher found a flaw in Govee's app that could have let someone control devices on 14.8 million accounts. Govee says it fixed the problems by December 14, 2026 and found no sign anyone used them.",
-          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control"
+          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control",
+          "alert": {
+            "title": "Govee app flaw",
+            "affects": "Govee accounts and the devices linked to them",
+            "status": "Fixed by Govee, which found no sign anyone used it."
+          }
         }
       ],
       "keywords": [
@@ -522,7 +527,18 @@
       },
       "summary": "Live view and alerts work without a plan. Saved recordings don't, and everything goes through Ring's cloud.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "text": "Ring's promised security updates end in 2026 for the 1st gen Spotlight Cam. They end in 2027 for the Video Doorbell 3 and 3 Plus, 1st gen Indoor Cam and Car Cam. Check Ring's list before buying one used.",
+          "source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates",
+          "alert": {
+            "title": "Ring update end dates for older models",
+            "affects": "1st gen Spotlight Cam, Video Doorbell 3 and 3 Plus, 1st gen Indoor Cam and Car Cam",
+            "status": "Promised updates are ending. Ring says some may continue, but doesn't guarantee them."
+          }
+        }
+      ],
       "video_at_home": {
         "verdict": "No",
         "note": "Recordings go to Ring's cloud.",
@@ -590,7 +606,18 @@
       },
       "summary": "Keeps only a few hours of clips without a paid plan. Connecting it to Home Assistant takes a one-time $5 fee to Google and a long setup.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-11-20",
+          "text": "The Nest app closes January 25, 2027, and older cameras move to the Google Home app. Download any saved clips first. If you still use an old Nest account, move it to a Google Account.",
+          "source": "https://support.google.com/googlehome/answer/18959693",
+          "alert": {
+            "title": "The Nest app is closing",
+            "affects": "Anyone who still uses the Nest app or home.nest.com",
+            "status": "Closes January 25, 2027. The devices keep working in the Google Home app."
+          }
+        }
+      ],
       "video_at_home": {
         "verdict": "No",
         "note": "Recordings go to Google's cloud. Many models hold up to an hour of events during an outage, then upload and delete them.",
@@ -1257,7 +1284,18 @@
       },
       "summary": "Works locally, but newer models need a TP-Link account to unlock it. You may also have to turn on Third-Party Compatibility in the app.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "text": "In December 2026, TP-Link fixed two flaws in the Kasa EP25 plug (version 2.6). An attacker would need to be on your network and already have access to the plug. Install the latest update.",
+          "source": "https://www.tp-link.com/us/support/faq/5443/",
+          "alert": {
+            "title": "Kasa EP25 smart plug flaws",
+            "affects": "Kasa EP25, hardware version 2.6",
+            "status": "Fixed. Install firmware 1.4.1 Build 260924 or later."
+          }
+        }
+      ],
       "keywords": [
         "tplink",
         "smart plug",
@@ -1321,7 +1359,12 @@
         {
           "date": "2026-12-17",
           "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. If you have a Shelly Cloud account, change that password. Using a Shelly without the cloud isn't affected.",
-          "source": "https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/"
+          "source": "https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/",
+          "alert": {
+            "title": "Shelly Cloud data breach",
+            "affects": "Shelly Cloud accounts. Shellys used without the cloud aren't affected.",
+            "status": "Change your Shelly Cloud password, and any other account that used the same one."
+          }
         }
       ],
       "keywords": [
@@ -2311,6 +2354,16 @@
           "date": "2026-08-27",
           "text": "In 2026, researchers found flaws in the Tapo C200 and C120 that could let someone on your network into the camera. TP-Link has fixed them, so install the latest update.",
           "source": "https://tp-link.com/us/support/faq/5248"
+        },
+        {
+          "date": "2026-12-11",
+          "text": "In 2026, TP-Link reported flaws in the Tapo C325WB (version 2) and C210 (version 3) that could let someone on your network watch the camera. Both are fixed, so install the latest update.",
+          "source": "https://www.tp-link.com/us/support/faq/5333/",
+          "alert": {
+            "title": "Tapo C325WB and C210 camera flaws",
+            "affects": "Tapo C325WB version 2 and C210 version 3. TP-Link added the C210 on December 11.",
+            "status": "Fixed. Install the latest update."
+          }
         }
       ],
       "video_at_home": {
@@ -2386,7 +2439,12 @@
         {
           "date": "2026-12-17",
           "text": "A researcher found a flaw in Govee's app that could have let someone control devices on 14.8 million accounts. Govee says it fixed the problems by December 14, 2026 and found no sign anyone used them.",
-          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control"
+          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control",
+          "alert": {
+            "title": "Govee app flaw",
+            "affects": "Govee accounts and the devices linked to them",
+            "status": "Fixed by Govee, which found no sign anyone used it."
+          }
         }
       ],
       "keywords": [

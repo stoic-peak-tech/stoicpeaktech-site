@@ -97,6 +97,8 @@ for (const d of devices) {
   for (const [url] of JSON.stringify(d).matchAll(/https?:\/\/[^"\\]+/g)) links.set(url, (links.get(url) ?? new Set()).add(d.id));
 }
 
+for (const { source } of JSON.parse(fs.readFileSync('src/data/news.json', 'utf8')).items) links.set(source, (links.get(source) ?? new Set()).add('news.json'));
+
 await section('Projects on GitHub', async (items) => {
   const repos = new Map();
   for (const [url, ids] of links) {
