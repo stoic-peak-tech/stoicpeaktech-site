@@ -1,0 +1,85 @@
+name: Weekly device check
+
+# Looks for anything that could make the device checker out of date and lists it in one GitHub issue.
+# It never changes the site. The job that runs outside code can only read. The job that writes can only write issues.
+on:
+  schedule:
+    - cron: '23 13 * * 1' # Mondays, 8:23 am Eastern (9:23 am in summer)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weekly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'stoic-peak-tech/stoicpeaktech-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.check.outputs.found }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Try the newest Zigbee and Z-Wave lists
+        working-directory: tools/device-import
+        run: |
+          # A failure here shows up in the report instead of stopping the other checks.
+          {
+            npm ci --ignore-scripts &&
+            npm install --ignore-scripts --no-save zigbee-herdsman-converters@latest @zwave-js/config@latest &&
+            npm run import
+          } 2>&1 | tee "$RUNNER_TEMP/import.log"
+      - name: Check everything else
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/weekly-check/check.mjs --import-log "$RUNNER_TEMP/import.log" --out report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.md
+
+  report:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Device checker needs a review
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: report
+      - name: Open, update or close the issue
+        env:
+          FOUND: ${{ needs.check.outputs.found }}
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # What changed is judged on the findings, not on the counts at the bottom.
+          findings() { sed '/^## What was checked/,$d' "$1" | tr -d '\r'; }
+          number=$(gh issue list --state open --app github-actions --limit 100 --json number,title \
+            --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
+          if [ "$FOUND" != true ]; then
+            [ -z "$number" ] || gh issue close "$number" --comment "Nothing left to review. $RUN_URL"
+          elif [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+          else
+            gh issue view "$number" --json body --jq .body > old.md
+            if [ "$(findings report.md)" != "$(findings old.md)" ]; then
+              gh issue edit "$number" --body-file report.md
+              gh issue comment "$number" --body "The list above changed this week. $RUN_URL"
+            fi
+          fi

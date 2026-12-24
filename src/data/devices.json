@@ -180,7 +180,7 @@
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
-          "source": "https://github.com/bondhome/api-v2",
+          "source": "https://docs-local.appbond.com/",
           "checked": "2026-12-23"
         },
         "account_required": {
@@ -191,7 +191,7 @@
         },
         "no_open_standard_or_local_api": {
           "value": false,
-          "source": "https://github.com/bondhome/api-v2",
+          "source": "https://docs-local.appbond.com/",
           "checked": "2026-12-23",
           "note": "Documented local API"
         },
