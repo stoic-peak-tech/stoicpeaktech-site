@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Samsung Tablet as a Home Assistant Wall Panel | Stoic Peak Tech";
+const description =
+  "I replaced an Echo Show 15 with a refurbished Samsung Galaxy Tab A9+ running Home Assistant. What I bought, what it cost, what went wrong and what I'd buy today.";
+---
+
+<Layout title={title} description={description}>
+<main id="top" class="doc">
+<article class="wrap">
+  <h1>Samsung Tablet as a Home Assistant Wall Panel: What I Bought and What I'd Change</h1>
+  <p class="meta">By John Rieber. Updated December 23, 2026.</p>
+
+  <p>About a week before I planned to take my Echo Show 15 down, it got stuck restarting and never recovered. A refurbished Samsung Galaxy Tab A9+ in a 3D-printed frame now hangs on the wall instead. It looks like a smaller version of the Echo Show. It shows my own photos and runs my house through Home Assistant. Everything I wanted works except voice. A second A9+ propped up in its case in another room hears me fairly well, so I think the frame is the problem.</p>
+
+  <p class="callout"><strong>If you're buying today,</strong> get the US version of the newer Galaxy Tab A11+ on sale. <a href="#buy-again">I explain why below</a>.</p>
+
+  <p>This page covers what I bought and how it works. For why I wanted Amazon off my wall, read <a href="https://medium.com/@stoicbiker/the-examined-digital-life-the-last-amazon-device-39e1721ec1f7?sk=1af3a619831e4269d31f5f4ae5118d2a" target="_blank" rel="noopener">The Last Amazon Device</a> on Medium. The link is free to read.</p>
+
+  <h2>What it does</h2>
+  <p>Most of the day it's a picture frame. Photos from my own Immich server rotate on the screen, along with the time, the weather, and a few things I want to see at a glance, like which kitchen lights are on. A small caption shows when and where I took each photo.</p>
+  <p>Tap the middle of the screen and it becomes a control panel, with a Home Assistant dashboard for all the devices on the first floor, plus that floor's heating and cooling. Tap the bottom left corner to go back a photo, or the right corner to skip ahead.</p>
+
+  <h2>What my family thinks</h2>
+  <p>They miss the Echo Show's larger screen. But they like this better as a photo frame, because it never switches to ads or anything else. It just shows our photos, the weather and some basic information about the house.</p>
+  <p>I've bought a 21.5 inch Apolosign digital calendar, which is really a big Android tablet, to see if it solves the size problem. I'll write that up once I've used it.</p>
+  <p>It's been reliable too. I've had no freezes, Wi-Fi drops or other problems.</p>
+
+  <h2>Three tablets, three jobs</h2>
+  <p>I run three of these now, and each one does something different.</p>
+  <div class="table-scroll" role="region" aria-label="My three tablets" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Tablet</th><th scope="col">Where</th><th scope="col">What it's for</th><th scope="col">Voice</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Galaxy Tab A9+</th><td>On the wall, in a 3D-printed frame</td><td>Photos, weather, home status and control</td><td>Poor</td></tr>
+        <tr><th scope="row">Galaxy Tab A9+</th><td>Propped up in its case in another room</td><td>Voice commands</td><td>Fairly good in a quiet room</td></tr>
+        <tr><th scope="row">Galaxy Tab A9</th><td>On a stand on my desk</td><td>Photos and weather all day, dashboards within reach</td><td>I don't really use it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The A9 cost me $164.96, a little less than the A9+. It's smaller and has less capable hardware, but it doesn't feel slow. It's very quick with Home Assistant, and I have no complaints about how it performs for this. For a wall, I'd want the bigger A9+ screen.</p>
+  <p>All three have just 4 GB of memory and 64 GB of storage. You can add a microSD card, but you don't need one for this. My photos stay on my server, so I don't really store media on the tablets. Don't pay extra for more storage if yours will only be a wall panel.</p>
+
+  <h2>What I used</h2>
+  <p class="note">The store links on this page are plain links. I don't earn anything if you use them.</p>
+  <div class="table-scroll" role="region" aria-label="Parts I used" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">What I chose</th><th scope="col">Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tablet</th><td><a href="https://www.amazon.com/dp/B0D51NC57R" target="_blank" rel="noopener">Samsung Galaxy Tab A9+, 11 inch, refurbished</a></td><td>I paid $197.49 before tax. It arrived in like-new condition and is new enough to limit its own charging.</td></tr>
+        <tr><th scope="row">Frame</th><td>3D printed</td><td>Makes it look like a picture frame instead of a tablet stuck to a wall. There are lots of designs to print, and you can order one ready-made for common tablets like these.</td></tr>
+        <tr><th scope="row">Power</th><td>An ordinary USB-C cable, always plugged in</td><td>Simple, and the charge limit protects the battery.</td></tr>
+        <tr><th scope="row">App</th><td><a href="https://github.com/jxlarrea/kiosk-satellite" target="_blank" rel="noopener">Kiosk Satellite</a></td><td>Free for personal use, runs locally, and handles both the photos and the dashboard.</td></tr>
+        <tr><th scope="row">Photos</th><td>Immich on my own server</td><td>My pictures stay in my house.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The other two were even simpler:</p>
+  <ul>
+    <li><strong>The second A9+</strong> stands up in <a href="https://www.amazon.com/dp/B0CH9VBL79" target="_blank" rel="noopener">an ordinary folding case</a>. I paid $6.99 for it on sale. I may mount this one too, by taking the cover off the case and holding it to a metal pad on the wall with magnets, but I haven't tried that yet.</li>
+    <li><strong>The A9</strong> sits on <a href="https://www.amazon.com/dp/B07CG71KQ1" target="_blank" rel="noopener">a generic tablet stand</a> that cost me $9.99.</li>
+  </ul>
+
+  <h2>Why Kiosk Satellite instead of Fully Kiosk</h2>
+  <p>I used Fully Kiosk Browser first. It's mature and stable, and plenty of people are happy with it. I switched because Kiosk Satellite is built only for Home Assistant, and its settings are arranged around what a wall panel needs.</p>
+  <p>It isn't perfect:</p>
+  <ul>
+    <li><strong>It has a lot of settings.</strong> I had to hunt for a few until I got the hang of it.</li>
+    <li><strong>Waking the screen when someone walks up</strong> needs more tuning than I've given it, so I leave that off.</li>
+    <li><strong>Managing all my tablets together</strong> had enough quirks that I set each one up on its own.</li>
+    <li><strong>One developer makes it.</strong> He's very active, but it's still a risk. If he stops, I can switch apps and keep the tablet, the dashboards and the photos.</li>
+  </ul>
+
+  <h2>Set the charge limit first</h2>
+  <p>A wall tablet stays plugged in all the time, and sitting at 100% is hard on a battery. I set mine to stop at 80%.</p>
+  <p>Samsung calls this setting Battery protection. In Maximum mode <a href="https://www.samsung.com/uk/support/galaxy-battery/battery-protection-tips/" target="_blank" rel="noopener">the tablet stops charging at the limit and then runs from the charger</a>. Picking the exact limit needs One UI 7 or newer.</p>
+
+  <h2>Voice: poor in the frame, decent in a case</h2>
+  <p>Voice doesn't work well on the wall tablet. The likely cause is the frame, which partly covers the microphone.</p>
+  <p>In fairness, I also had voice trouble with Fully Kiosk and with Home Assistant on its own, so I don't put it all on this app.</p>
+  <p>The A9+ in a case does better. I say "Okay, Computer" and it picks me up fairly well if the room is quiet. A TV can throw it off a bit.</p>
+  <p>It isn't as good as an Echo Dot, which has several microphones built to pick out a voice across a room. But it gets the job done.</p>
+  <p>If you want voice, find the microphone on your tablet before you print or buy a frame, and leave it open. If voice is the main reason you use an Echo Show, test the tablet on a table for a week before you mount it.</p>
+
+  <h2>What happens when I ask for something</h2>
+  <p>Kiosk Satellite listens for the wake words and passes what I said to Home Assistant. Whisper, running at home, turns it into text. From there it goes one of two ways:</p>
+  <ul>
+    <li><strong>Basic commands</strong> like "Turn on Bedroom Lamp" are handled by Home Assistant itself. You can add other phrasings, and it handles those the same way. No AI model is involved.</li>
+    <li><strong>Vague requests</strong> go to an AI model, Qwen 8B, running through Ollama on a Mac mini. I can say "It's too dark in the bedroom" and it finds the lights in that room and turns up the brightness.</li>
+  </ul>
+  <p>The AI model does fairly well, but it's slower. Home Assistant has to send the request to the other computer and wait for the model to answer.</p>
+  <p>The spoken reply is made at home too, with Piper. My setup doesn't use a cloud voice service for any of these steps.</p>
+  <p>You don't need the AI model to start. Get the basic commands working first, then add it if you want to speak more loosely.</p>
+
+  <h2 id="buy-again">Would I buy them again?</h2>
+  <p>I'm happy with both models and would buy them again. They're cheap, and cases and accessories are easy to find for Samsung tablets.</p>
+  <p>Just don't expect an iPad with an M5 chip if you also want to use one as a regular tablet. They're certainly not up to that. If you're not used to an iPad and just want basics like YouTube, one might be fine. As a photo frame and a Home Assistant screen, they're plenty.</p>
+  <p>There's one catch. The A9 and A9+ have had their last big Android update, and <a href="https://engadget.com/2284679/samsung-galaxy-tablets-last-year-software-support" target="_blank" rel="noopener">security updates are expected to run about another year</a>. That's short for something you plan to leave on a wall.</p>
+  <p>If I were buying today, I'd lean toward the newer Galaxy Tab A11+ if I found it at a low price. It has the same 11 inch size, a newer chip and seven years of promised updates.</p>
+  <p>It's sometimes on sale for less than its $300 list price. <a href="https://www.samsung.com/us/tablets/galaxy-tab-a11-plus/" target="_blank" rel="noopener">The base model has 6 GB of memory and 128 GB of storage</a>. If you catch a sale, I'd only buy a refurbished A9+ if it cost a lot less.</p>
+  <p>I haven't used the A11+ myself. Check that a frame or case is made for that model, because one made for the A9+ may not fit.</p>
+  <p><strong>Be careful with the smaller A11.</strong> It looks like the natural replacement for the A9, but <a href="https://www.samsung.com/us/tablets/galaxy-tab-a/" target="_blank" rel="noopener">Samsung's US store lists only the A11+</a>. The A11 tablets I found on Amazon are international models. Samsung's US forum says those work on US Wi-Fi but <a href="https://us.community.samsung.com/t5/Tablets/Tab-A11-US-model-availability/m-p/3634916" target="_blank" rel="noopener">usually don't come with a US warranty</a>. Some A11+ listings are international too, so check before you buy.</p>
+
+  <h2>Who should skip this</h2>
+  <ul>
+    <li><strong>You mostly talk to your Echo Show.</strong> A tablet can handle voice in a quiet room, but an Echo hears better.</li>
+    <li><strong>You want a big screen.</strong> An 11 inch tablet is noticeably smaller than an Echo Show 15, and my family noticed.</li>
+    <li><strong>You don't run Home Assistant.</strong> The app needs it.</li>
+    <li><strong>You want something that works out of the box.</strong> You install the app by downloading it from the developer, not from Google Play, and you set up the photos and dashboard yourself.</li>
+    <li><strong>You also want it to replace an iPad.</strong> It may do for YouTube and other basics, but you'll notice the difference.</li>
+  </ul>
+
+  <p class="callout">Want help planning your own Home Assistant setup? <a href="/#request">Request a service</a> and tell me what you're trying to do.</p>
+</article>
+</main>
+</Layout>
