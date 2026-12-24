@@ -960,7 +960,14 @@
         {
           "date": "2024-12-18",
           "text": "The US government lists flaws in five older Reolink cameras as used in real attacks: RLC-410W, RLC-422W, RLC-511W, C1 Pro and C2 Pro. If you have one, update it, or replace it if there's no update.",
-          "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-11001"
+          "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-11001",
+          "models": [
+            "RLC-410W",
+            "RLC-422W",
+            "RLC-511W",
+            "C1 Pro",
+            "C2 Pro"
+          ]
         }
       ],
       "video_at_home": {
@@ -1289,6 +1296,9 @@
           "date": "2026-12-21",
           "text": "In December 2026, TP-Link fixed two flaws in the Kasa EP25 plug (version 2.6). An attacker would need to be on your network and already have access to the plug. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5443/",
+          "models": [
+            "EP25"
+          ],
           "alert": {
             "title": "Kasa EP25 smart plug flaws",
             "affects": "Kasa EP25, hardware version 2.6",
@@ -2353,12 +2363,20 @@
         {
           "date": "2026-08-27",
           "text": "In 2026, researchers found flaws in the Tapo C200 and C120 that could let someone on your network into the camera. TP-Link has fixed them, so install the latest update.",
-          "source": "https://tp-link.com/us/support/faq/5248"
+          "source": "https://tp-link.com/us/support/faq/5248",
+          "models": [
+            "C200",
+            "C120"
+          ]
         },
         {
           "date": "2026-12-11",
           "text": "In 2026, TP-Link reported flaws in the Tapo C325WB (version 2) and C210 (version 3) that could let someone on your network watch the camera. Both are fixed, so install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5333/",
+          "models": [
+            "C325WB",
+            "C210"
+          ],
           "alert": {
             "title": "Tapo C325WB and C210 camera flaws",
             "affects": "Tapo C325WB version 2 and C210 version 3. TP-Link added the C210 on December 11.",
