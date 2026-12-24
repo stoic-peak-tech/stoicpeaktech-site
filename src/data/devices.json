@@ -68,7 +68,22 @@
         "outlet",
         "zigbee",
         "sonoff s31"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Zigbee (ZHA)",
+            "url": "https://www.home-assistant.io/integrations/zha/"
+          },
+          {
+            "label": "Zigbee2MQTT page for this plug",
+            "url": "https://www.zigbee2mqtt.io/devices/S31ZB.html"
+          }
+        ],
+        "steps": {
+          "pair": "A new plug starts in pairing mode when you plug it in. If it was on another hub, hold its button for 5 seconds until the light repeats two short flashes and one long one, then let go."
+        }
+      }
     },
     {
       "id": "schlage-be469",
@@ -115,7 +130,28 @@
         "z-wave",
         "zwave",
         "connect"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Z-Wave",
+            "url": "https://www.home-assistant.io/integrations/zwave_js/"
+          },
+          {
+            "label": "Schlage: removing the lock",
+            "url": "https://schlage-res.zendesk.com/hc/en-us/articles/38619191907988"
+          },
+          {
+            "label": "Schlage: adding the lock",
+            "url": "https://kc.allegion.com/kb/article/how-to-enroll-a-connect-lock-onto-a-z-wave-network"
+          }
+        ],
+        "steps": {
+          "remove": "Put the old hub in removal mode. On the lock, press the Schlage button, enter the 6-digit programming code and press 0. A green check means it worked.",
+          "pair": "Start adding a device in Home Assistant, then do the same thing on the lock: Schlage button, programming code, 0.",
+          "reset": "Resetting the lock does not remove it from the old hub, so do the removal step first. The programming code is on a sticker on the inside half of the lock and on the back of the user guide."
+        }
+      }
     },
     {
       "id": "bond-bridge",
@@ -163,7 +199,15 @@
         "shades",
         "remote",
         "rf"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Bond",
+            "url": "https://www.home-assistant.io/integrations/bond/"
+          }
+        ]
+      }
     },
     {
       "id": "govee-lan-lights",
@@ -214,7 +258,15 @@
         "lamp",
         "led",
         "bulb"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Govee lights local",
+            "url": "https://www.home-assistant.io/integrations/govee_light_local/"
+          }
+        ]
+      }
     },
     {
       "id": "eufy-e340-homebase-3",
@@ -273,7 +325,15 @@
         "camera",
         "security",
         "homebase"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Eufy Mega Security (community)",
+            "url": "https://github.com/mscodemonkey/eufy-mega-security"
+          }
+        ]
+      }
     },
     {
       "id": "dyson-520",
@@ -319,7 +379,15 @@
       "keywords": [
         "fan",
         "air cleaner"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "hass-dyson (community)",
+            "url": "https://github.com/cmgrayb/hass-dyson"
+          }
+        ]
+      }
     },
     {
       "id": "trane-xl824",
@@ -367,7 +435,15 @@
         "hvac",
         "heating",
         "cooling"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Nexia/American Standard/Trane",
+            "url": "https://www.home-assistant.io/integrations/nexia/"
+          }
+        ]
+      }
     },
     {
       "id": "ring-doorbells-cameras",
@@ -422,7 +498,15 @@
         "camera",
         "security",
         "amazon"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Ring",
+            "url": "https://www.home-assistant.io/integrations/ring/"
+          }
+        ]
+      }
     },
     {
       "id": "google-nest-doorbells-cameras",
@@ -476,7 +560,15 @@
         "camera",
         "security",
         "nest cam"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Google Nest",
+            "url": "https://www.home-assistant.io/integrations/nest/"
+          }
+        ]
+      }
     },
     {
       "id": "google-nest-learning-thermostat-4",
@@ -530,7 +622,15 @@
         "heating",
         "cooling",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      }
     },
     {
       "id": "blink-cameras",
@@ -585,7 +685,15 @@
         "doorbell",
         "security",
         "amazon"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Blink",
+            "url": "https://www.home-assistant.io/integrations/blink/"
+          }
+        ]
+      }
     },
     {
       "id": "arlo-cameras",
@@ -639,7 +747,15 @@
         "camera",
         "doorbell",
         "security"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Aarlo (community)",
+            "url": "https://github.com/twrecked/hass-aarlo"
+          }
+        ]
+      }
     },
     {
       "id": "wyze-cameras",
@@ -693,7 +809,15 @@
         "camera",
         "wyze cam",
         "security"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Wyze Bridge (community)",
+            "url": "https://github.com/mrlt8/docker-wyze-bridge"
+          }
+        ]
+      }
     },
     {
       "id": "reolink-cameras",
@@ -750,7 +874,15 @@
         "security",
         "nvr",
         "poe"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Reolink",
+            "url": "https://www.home-assistant.io/integrations/reolink/"
+          }
+        ]
+      }
     },
     {
       "id": "ecobee-thermostats",
@@ -798,7 +930,19 @@
         "heating",
         "cooling",
         "homekit"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "HomeKit Device, for local control",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          },
+          {
+            "label": "ecobee, through the cloud",
+            "url": "https://www.home-assistant.io/integrations/ecobee/"
+          }
+        ]
+      }
     },
     {
       "id": "honeywell-total-connect-comfort",
@@ -844,7 +988,15 @@
         "cooling",
         "resideo",
         "wi-fi 9000"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Honeywell Total Connect Comfort",
+            "url": "https://www.home-assistant.io/integrations/honeywell/"
+          }
+        ]
+      }
     },
     {
       "id": "honeywell-x8s",
@@ -895,7 +1047,15 @@
         "cooling",
         "resideo",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      }
     },
     {
       "id": "tp-link-kasa-tapo-matter",
@@ -947,7 +1107,19 @@
         "light",
         "outlet",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "TP-Link Smart Home",
+            "url": "https://www.home-assistant.io/integrations/tplink/"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      }
     },
     {
       "id": "tp-link-kasa-tapo",
@@ -994,7 +1166,15 @@
         "bulb",
         "light",
         "outlet"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "TP-Link Smart Home",
+            "url": "https://www.home-assistant.io/integrations/tplink/"
+          }
+        ]
+      }
     },
     {
       "id": "shelly-wifi",
@@ -1041,7 +1221,15 @@
         "switch",
         "dimmer",
         "outlet"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Shelly",
+            "url": "https://www.home-assistant.io/integrations/shelly/"
+          }
+        ]
+      }
     },
     {
       "id": "philips-hue-bridge",
@@ -1098,7 +1286,15 @@
         "bridge",
         "signify",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Philips Hue",
+            "url": "https://www.home-assistant.io/integrations/hue/"
+          }
+        ]
+      }
     },
     {
       "id": "lutron-caseta",
@@ -1151,7 +1347,15 @@
         "pico",
         "shade",
         "smart bridge"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Lutron Caséta",
+            "url": "https://www.home-assistant.io/integrations/lutron_caseta/"
+          }
+        ]
+      }
     },
     {
       "id": "lifx-lights",
@@ -1198,7 +1402,15 @@
         "lamp",
         "strip",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "LIFX",
+            "url": "https://www.home-assistant.io/integrations/lifx/"
+          }
+        ]
+      }
     },
     {
       "id": "wiz-lights",
@@ -1248,7 +1460,15 @@
         "philips",
         "signify",
         "matter"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "WiZ",
+            "url": "https://www.home-assistant.io/integrations/wiz/"
+          }
+        ]
+      }
     },
     {
       "id": "meross-matter-homekit",
@@ -1300,7 +1520,19 @@
         "power strip",
         "matter",
         "homekit"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          },
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      }
     },
     {
       "id": "meross-wifi",
@@ -1344,7 +1576,15 @@
         "smart plug",
         "outlet",
         "switch"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Meross LAN (community)",
+            "url": "https://github.com/krahabb/meross_lan"
+          }
+        ]
+      }
     },
     {
       "id": "august-wifi-smart-lock",
@@ -1395,7 +1635,19 @@
         "deadbolt",
         "yale",
         "homekit"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Yale Access Bluetooth, for local control",
+            "url": "https://www.home-assistant.io/integrations/yalexs_ble/"
+          },
+          {
+            "label": "August, through the cloud",
+            "url": "https://www.home-assistant.io/integrations/august/"
+          }
+        ]
+      }
     },
     {
       "id": "yale-assure-lock-2",
@@ -1446,7 +1698,19 @@
         "deadbolt",
         "august",
         "homekit"
-      ]
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Yale Access Bluetooth, for local control",
+            "url": "https://www.home-assistant.io/integrations/yalexs_ble/"
+          },
+          {
+            "label": "Yale, through the cloud",
+            "url": "https://www.home-assistant.io/integrations/yale/"
+          }
+        ]
+      }
     }
   ]
 }

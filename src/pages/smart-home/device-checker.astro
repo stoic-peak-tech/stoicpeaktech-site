@@ -4,6 +4,7 @@ import data from '../../data/devices.json';
 import index from '../../../public/data/device-index.json';
 
 type History = { date: string; text: string; source: string };
+type Setup = { links: { label: string; url: string }[]; steps?: Partial<Record<'remove' | 'pair' | 'reset', string>> };
 type Fact = { value: boolean | string; source?: string; checked?: string; note?: string };
 
 const title = "Smart Device Checker | Stoic Peak Tech";
@@ -28,6 +29,7 @@ const devices = [...data.devices]
   .map((d) => ({
     ...d,
     history: d.history as History[],
+    setup: d.setup as Setup,
     search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
     factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
       label: factLabels[key] ?? key,
@@ -39,6 +41,13 @@ const devices = [...data.devices]
   }));
 
 const listed = index.items.length.toLocaleString('en-US');
+
+// Remove first. A Z-Wave device can't join a new hub until it has left the old one.
+const stepLabels: ['remove' | 'pair' | 'reset', string][] = [
+  ['remove', 'Remove it from the old hub'],
+  ['pair', 'Pair it'],
+  ['reset', 'If that fails'],
+];
 
 const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
@@ -97,6 +106,17 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
               )}
             </ul>
           </details>
+          <details>
+            <summary>How to add it to Home Assistant</summary>
+            {d.setup.steps && (
+              <ol class="pairing">
+                {stepLabels.filter(([key]) => d.setup.steps?.[key]).map(([key, label]) => (
+                  <li><strong>{label}.</strong> {d.setup.steps?.[key]}</li>
+                ))}
+              </ol>
+            )}
+            <p>Setup pages: {d.setup.links.map((l, i) => <>{i > 0 && ', '}<a href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}</p>
+          </details>
         </article>
       ))}
     </div>
@@ -120,10 +140,15 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
       <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
       <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, or only with a community add-on.</p>
+      <h2 id="moving">Moving a device from another hub</h2>
+      <p><strong>Z-Wave:</strong> remove it from the old hub before you add it to Home Assistant. It can't join a new hub while it still belongs to the old one. If the old hub is gone, Home Assistant can do the removal: go to Settings, Connectivity, Z-Wave, Options, and next to "Remove foreign device" choose Remove, then Start exclusion. Then do the device's removal step.</p>
+      <p><strong>Zigbee:</strong> reset the device, then start adding a device in Home Assistant. The reset clears its old hub.</p>
+      <p><strong>Wi-Fi:</strong> there's usually nothing to remove. Add its integration in Home Assistant using the setup page linked on its card.</p>
+      <p><a href="https://www.home-assistant.io/integrations/zwave_js/" target="_blank" rel="noopener">Home Assistant's Z-Wave guide</a> and <a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener">Zigbee guide</a> have the full steps.</p>
       <h2>Two kinds of answers</h2>
       <p><strong>Checked by hand</strong> means I looked up that device and listed the sources.</p>
       <p><strong>From the open device lists</strong> means the answer comes from the standard it uses. Zigbee and Z-Wave devices can pair directly with Home Assistant, with no company cloud or account. You need a Zigbee or Z-Wave radio, and if you use the maker's own hub or app instead, its rules apply. I haven't checked these for subscriptions.</p>
-      <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
+      <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. The Z-Wave pairing steps come from Z-Wave JS too. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
       <p>Commission never affects an answer. There are no affiliate links on this page.</p>
     </div>
     <dl class="facts">
@@ -138,8 +163,9 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
 </main>
 
 <script>
-  type Row = { brand: string; model: string; description: string; zwave: boolean; text: string; key: string };
-  type Index = { brands: string[]; items: [number, string, string, number][] };
+  type Row = { brand: string; model: string; description: string; zwave: boolean; help?: string | 1; text: string; key: string };
+  type Steps = { remove?: string; pair?: string; reset?: string; manual?: string };
+  type Index = { brands: string[]; items: [number, string, string, number, (string | 1)?][] };
 
   const LIMIT = 25;
   const input = document.getElementById('q') as HTMLInputElement | null;
@@ -168,11 +194,11 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
           return r.json() as Promise<Index>;
         })
         .then((d) => {
-          rows = d.items.map(([b, model, description, s]) => {
+          rows = d.items.map(([b, model, description, s, help]) => {
             const brand = d.brands[b];
             const zwave = s === 1;
             return {
-              brand, model, description, zwave,
+              brand, model, description, zwave, help,
               text: `${brand} ${model} ${description} ${zwave ? 'z-wave zwave' : 'zigbee'}`.toLowerCase(),
               key: squash(model),
             };
@@ -210,6 +236,72 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       return total;
     };
 
+    // Steps load only when someone opens them.
+    let steps: Promise<Record<string, Steps>> | null = null;
+    const loadSteps = () => {
+      steps ??= fetch('/data/pairing.json')
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json() as Promise<Record<string, Steps>>;
+        })
+        .catch((e) => {
+          steps = null;
+          throw e;
+        });
+      return steps;
+    };
+
+    const external = (href: string, label: string) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = label;
+      return a;
+    };
+
+    const pairingHelp = (row: Row) => {
+      if (!row.zwave) {
+        const p = document.createElement('span');
+        p.className = 'help';
+        p.append(external(`https://www.zigbee2mqtt.io/devices/${encodeURIComponent(String(row.help === 1 ? row.model : row.help))}.html`, `How to pair the ${row.model}, on Zigbee2MQTT`));
+        return p;
+      }
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Pairing and removal steps';
+      const body = document.createElement('div');
+      body.textContent = 'Loading...';
+      details.append(summary, body);
+      details.addEventListener('toggle', async () => {
+        if (!details.open || body.dataset.done) return;
+        try {
+          const s = (await loadSteps())[`${row.brand}|${row.model}`] ?? {};
+          const ol = document.createElement('ol');
+          ol.className = 'pairing';
+          for (const [label, text] of [['Remove it from the old hub', s.remove], ['Pair it', s.pair], ['If that fails, reset it', s.reset]]) {
+            if (!text) continue;
+            const li = document.createElement('li');
+            const strong = document.createElement('strong');
+            strong.textContent = `${label}.`;
+            const what = document.createElement('span');
+            what.textContent = text;
+            li.append(strong, what);
+            ol.append(li);
+          }
+          const note = document.createElement('p');
+          note.className = 'region';
+          note.textContent = 'These come from the open Z-Wave device list. Steps can differ between versions, so check the manual if they don\'t match. ';
+          if (s.manual) note.append(external(s.manual, 'Manual'));
+          body.replaceChildren(ol, note);
+          body.dataset.done = 'yes';
+        } catch {
+          body.textContent = "The steps didn't load. Close this and open it again to retry.";
+        }
+      });
+      return details;
+    };
+
     const item = (row: Row) => {
       const li = document.createElement('li');
       const name = document.createElement('strong');
@@ -226,6 +318,7 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
         note.textContent = 'Z-Wave devices are made for one region. Make sure you buy the US version.';
         li.append(note);
       }
+      if (row.help) li.append(pairingHelp(row));
       return li;
     };
 
@@ -276,6 +369,20 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       if (!rows) load();
       update();
     });
+    // A link like #find=zen71 opens the page with that search filled in.
+    const fromLink = () => {
+      const wanted = /^#find=(.+)$/.exec(location.hash)?.[1];
+      if (!wanted) return;
+      try {
+        input.value = decodeURIComponent(wanted);
+      } catch {
+        return;
+      }
+      load();
+      update();
+    };
+    window.addEventListener('hashchange', fromLink);
+    fromLink();
     if (input.value) load();
   }
 </script>

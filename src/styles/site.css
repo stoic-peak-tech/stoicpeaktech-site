@@ -124,6 +124,13 @@ main.doc h2[id]{scroll-margin-top:84px}
 .results span{display:block}
 .results .answers{margin-top:4px;font-weight:600;font-size:15px}
 .results .region{color:var(--stone);font-size:14px}
+.results .help{margin-top:6px;font-size:15px}
+.results summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0;color:var(--teal-dark)}
+.pairing{margin:8px 0;padding-left:22px;font-size:15px}
+.results .pairing li{padding:6px 0;border:0}
+.pairing li{padding:4px 0;overflow-wrap:anywhere}
+.results .pairing span{white-space:pre-line}
+.about h2[id]{scroll-margin-top:84px}
 .about h2:not(:first-child){margin-top:34px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
