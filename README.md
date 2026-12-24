@@ -60,13 +60,28 @@ The script needs git and an internet connection, because it checks which Zigbee2
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
 
-To compare the brands with the US government's list of flaws used in real attacks:
+### Weekly check
+
+`.github/workflows/weekly-check.yml` runs every Monday. It looks for:
+
+- brands on the US government's list of flaws used in real attacks
+- Home Assistant integrations that moved between local and cloud, or were removed
+- GitHub projects we link to that are archived or gone
+- links that stopped working
+- cards not checked in 180 days
+- 100 or more changes in the Zigbee and Z-Wave lists
+
+If it finds something, it opens one issue called "Device checker needs a review" and keeps it up to date. It closes the issue when nothing is left. It never changes the site. You can also start it from the Actions tab.
+
+To run it yourself:
 
 ```sh
-node tools/security-check/check.mjs
+node tools/weekly-check/check.mjs
 ```
 
-It prints matches to review by hand. Record the ones that apply in `security.known_attacks`, and update `security.checked`.
+After a review, update the entry in `devices.json` and its `checked` dates. If a flaw doesn't apply to anything we cover, add it to `not_covered` in `tools/weekly-check/known.json`. If an archived project is still fine to recommend, add it to `archived`. To record new Home Assistant connection types, run the check with `--accept`.
+
+GitHub turns off scheduled jobs in a public repository after 60 days with no activity, and sends an email first. News about breaches still needs a separate look.
 
 ## Deployment
 

@@ -1,0 +1,38 @@
+{
+  "not_covered": [
+    "CVE-2023-50224",
+    "CVE-2025-9377",
+    "CVE-2020-24363",
+    "CVE-2023-33538",
+    "CVE-2023-1389",
+    "CVE-2015-3035"
+  ],
+  "archived": [],
+  "home_assistant": {
+    "alexa_devices": "cloud_polling",
+    "august": "cloud_push",
+    "blink": "cloud_polling",
+    "bond": "local_push",
+    "decora_wifi": "cloud_polling",
+    "ecobee": "cloud_polling",
+    "govee_light_local": "local_push",
+    "homekit_controller": "local_push",
+    "honeywell": "cloud_polling",
+    "hue": "local_push",
+    "lifx": "local_polling",
+    "lutron_caseta": "local_push",
+    "matter": "local_push",
+    "nest": "cloud_push",
+    "nexia": "cloud_polling",
+    "reolink": "local_push",
+    "ring": "cloud_polling",
+    "schlage": "cloud_polling",
+    "shelly": "local_push",
+    "tplink": "local_polling",
+    "wiz": "local_push",
+    "yale": "cloud_push",
+    "yalexs_ble": "local_push",
+    "zha": "local_polling",
+    "zwave_js": "local_push"
+  }
+}
