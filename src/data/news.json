@@ -1,0 +1,16 @@
+{
+  "checked": "2026-12-24",
+  "items": [
+    {
+      "date": "2026-12-11",
+      "about": "Home Assistant",
+      "text": "Home Assistant fixed critical flaws in a code library it uses. In some conditions they could let an attacker run code. Home Assistant says it has no evidence of attacks on its users. Its cloud remote access stays off for older versions until you update.",
+      "source": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "alert": {
+        "title": "Update Home Assistant to 2026.12.2 or later",
+        "affects": "Home Assistant 2026.12.1 and older",
+        "status": "Fixed in 2026.12.2. ESPHome and Music Assistant need their own updates."
+      }
+    }
+  ]
+}

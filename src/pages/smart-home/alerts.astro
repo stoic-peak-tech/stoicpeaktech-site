@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { alerts, checked, longDate } from '../../data/alerts';
+
+const title = "Smart Device Alerts | Stoic Peak Tech";
+const description =
+  "Security flaws, data breaches and support changes for the smart home devices on the Smart Device Checker, with what's affected and what to do.";
+---
+
+<Layout title={title} description={description}>
+<link slot="head" rel="alternate" type="application/rss+xml" title="Smart Device Alerts" href="/smart-home/alerts.xml">
+<main id="top">
+<div class="hero short">
+  <div class="wrap">
+    <h1>Smart Device Alerts</h1>
+    <p>Security flaws, breaches and support changes for the devices on the Smart Device Checker, and what to do about them.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="lead">Last checked {longDate(checked)}. I look for news about once a month, so this isn't a live warning service. For urgent news, follow the company that makes your device.</p>
+    <div class="alerts">
+      {alerts.map((a) => (
+        <article class="card" id={a.id}>
+          <span class="tag">{a.about}</span>
+          <h2>{a.title}</h2>
+          <time datetime={a.date}>{longDate(a.date)}</time>
+          <dl>
+            <div><dt>Affects</dt><dd>{a.affects}</dd></div>
+            <div><dt>Status</dt><dd>{a.status}</dd></div>
+          </dl>
+          <p>{a.text} <a href={a.source} target="_blank" rel="noopener">Source<span class="sr"> for {a.title}</span></a></p>
+          {a.cards.length > 0 && (
+            <p class="more">On the checker: {a.cards.map((c, i) => <>{i > 0 && ', '}<a href={`/smart-home/device-checker/#${c.id}`}>{c.label}</a></>)}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap about">
+    <div>
+      <h2>What gets listed</h2>
+      <p>I list news that affects devices on the <a href="/smart-home/device-checker/">Smart Device Checker</a>, or Home Assistant itself. That means security flaws, data breaches, and changes to support, apps or accounts.</p>
+      <p>I leave out rumors and routine bug fixes. Each alert links to its source. If your device isn't here, that doesn't prove it's safe.</p>
+      <p>To follow along, add the <a href="/smart-home/alerts.xml">RSS feed</a> to a feed reader. If something is wrong or missing, <a href="mailto:support@stoicpeaktech.com?subject=Smart%20device%20alert">tell me</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+</Layout>

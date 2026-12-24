@@ -13,6 +13,7 @@ The site is a small static site built with [Astro](https://astro.build). It has 
 | `/mintyview/` | `src/pages/mintyview/index.astro` | Minty View support page |
 | `/mintyview/privacy/` | `src/pages/mintyview/privacy.astro` | Minty View privacy policy |
 | `/smart-home/device-checker/` | `src/pages/smart-home/device-checker.astro` | Smart Device Checker, built from `src/data/devices.json` |
+| `/smart-home/alerts/` | `src/pages/smart-home/alerts.astro` | Smart Device Alerts, with an RSS feed at `/smart-home/alerts.xml` |
 | `/smart-home/samsung-tablet-wall-panel/` | `src/pages/smart-home/samsung-tablet-wall-panel.astro` | Guide: Samsung tablet as a Home Assistant wall panel |
 
 Shared pieces live in `src/layouts/Layout.astro` and `src/components/` (`Header.astro`, `Footer.astro`). All styling is in `src/styles/site.css`.
@@ -59,6 +60,16 @@ npm run import
 The script needs git and an internet connection, because it checks which Zigbee2MQTT pages have pairing steps. The site links to those pages and doesn't copy them, because their license is GPL. The Z-Wave steps are MIT.
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
+
+### Alerts
+
+The alerts page, its RSS feed and the "Latest alerts" box on the checker all use the same list, built in `src/data/alerts.ts`.
+
+- **News about a device on the checker:** add it to that card's `history` in `devices.json`. It shows on the card as "Worth knowing". Add an `alert` with a `title`, `affects` and `status` to show it on the alerts page too.
+- **News with no card**, such as Home Assistant itself: add it to `items` in `src/data/news.json`.
+- **If one alert covers several cards,** use the same date, title and text on each. It shows once and links to every card.
+
+After each news check, change `checked` in `news.json`, even if nothing was found. The page shows that date.
 
 ### Weekly check
 
