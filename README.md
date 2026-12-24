@@ -12,6 +12,7 @@ The site is a small static site built with [Astro](https://astro.build). It has 
 | `/projects/` | `src/pages/projects.astro` | Software released by Stoic Peak Tech |
 | `/mintyview/` | `src/pages/mintyview/index.astro` | Minty View support page |
 | `/mintyview/privacy/` | `src/pages/mintyview/privacy.astro` | Minty View privacy policy |
+| `/smart-home/device-checker/` | `src/pages/smart-home/device-checker.astro` | Smart Device Checker, built from `src/data/devices.json` |
 | `/smart-home/samsung-tablet-wall-panel/` | `src/pages/smart-home/samsung-tablet-wall-panel.astro` | Guide: Samsung tablet as a Home Assistant wall panel |
 
 Shared pieces live in `src/layouts/Layout.astro` and `src/components/` (`Header.astro`, `Footer.astro`). All styling is in `src/styles/site.css`.

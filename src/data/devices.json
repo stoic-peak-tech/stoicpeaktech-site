@@ -1,0 +1,373 @@
+{
+  "version": "0.1",
+  "updated": "2026-12-23",
+  "lock_in_weights": {
+    "smart_control_needs_cloud": 4,
+    "account_required": 2,
+    "no_open_standard_or_local_api": 2,
+    "core_features_need_subscription": 2
+  },
+  "partly_counts_as": "half",
+  "bands": {
+    "Low": [
+      0,
+      2
+    ],
+    "Medium": [
+      3,
+      5
+    ],
+    "High": [
+      6,
+      10
+    ]
+  },
+  "devices": [
+    {
+      "id": "sonoff-s31-lite-zb",
+      "level": "model",
+      "brand": "SONOFF",
+      "name": "S31 Lite zb smart plug",
+      "models": [
+        "S31ZB"
+      ],
+      "ha_integration": "zha",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/devices/S31ZB.html",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/devices/S31ZB.html",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/devices/S31ZB.html",
+          "checked": "2026-12-23",
+          "note": "Zigbee"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "Not checked against a vendor page"
+        }
+      },
+      "summary": "Zigbee plug that works without SONOFF's app or hub. Needs a Zigbee radio.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "outlet",
+        "zigbee",
+        "sonoff s31"
+      ]
+    },
+    {
+      "id": "schlage-be469",
+      "level": "model",
+      "brand": "Schlage",
+      "name": "Z-Wave touchscreen deadbolt",
+      "models": [
+        "BE469"
+      ],
+      "ha_integration": "zwave_js",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/zwave_js/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": false,
+          "note": "It pairs directly over Z-Wave"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://github.com/zwave-js/zwave-js/blob/master/packages/config/config/devices/0x003b/be469.json",
+          "checked": "2026-12-23",
+          "note": "Z-Wave"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "Not checked against a vendor page"
+        }
+      },
+      "summary": "Z-Wave lock with a keypad. Needs a Z-Wave radio.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "door lock",
+        "z-wave",
+        "zwave",
+        "connect"
+      ]
+    },
+    {
+      "id": "bond-bridge",
+      "level": "model",
+      "brand": "Bond",
+      "name": "Bond Bridge",
+      "models": [],
+      "ha_integration": "bond",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/bondhome/api-v2",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://forum.bondhome.io/t/open-wifi-and-internet-connectivity/3981",
+          "checked": "2026-12-23",
+          "note": "Based on a forum post, not a Bond page"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://github.com/bondhome/api-v2",
+          "checked": "2026-12-23",
+          "note": "Documented local API"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "Not checked against a vendor page"
+        }
+      },
+      "summary": "The maker documents a local API that needs no internet connection.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "hub",
+        "ceiling fan",
+        "shades",
+        "remote",
+        "rf"
+      ]
+    },
+    {
+      "id": "govee-lan-lights",
+      "level": "line",
+      "brand": "Govee",
+      "name": "Lights with LAN Control",
+      "models": [
+        "H6078",
+        "H6167",
+        "H60B3"
+      ],
+      "ha_integration": "govee_light_local",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://app-h5.govee.com/user-manual/wlan-guide",
+          "checked": "2026-12-23",
+          "note": "Only on models with LAN Control switched on"
+        },
+        "account_required": {
+          "value": "unknown"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://app-h5.govee.com/user-manual/wlan-guide",
+          "checked": "2026-12-23",
+          "note": "Published LAN API"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "Not checked against a vendor page"
+        }
+      },
+      "summary": "Works locally after LAN Control is turned on in the Govee app. Not every Govee light has it, and some features still need the cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "lamp",
+        "led",
+        "bulb"
+      ]
+    },
+    {
+      "id": "eufy-e340-homebase-3",
+      "level": "model",
+      "brand": "eufy",
+      "name": "Video Doorbell E340 with HomeBase 3",
+      "models": [
+        "T8214",
+        "T8030"
+      ],
+      "ha_integration": "eufy_event_gateway (community: Eufy Mega Security)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 6,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/mscodemonkey/eufy-mega-security/blob/HEAD/docs/MEGA_PLATFORM.md",
+          "checked": "2026-12-23",
+          "note": "Sign-in, ring and motion events need eufy's cloud and Google's push service. Live video runs on the home network, but uses keys from the cloud that expire. Offline behavior is not documented"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-23",
+          "note": "The project says eufy's protocols are undocumented and can change without notice"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.eufy.com/products/t821411c",
+          "checked": "2026-12-23"
+        }
+      },
+      "summary": "Stores video at home with no subscription, but ring and motion events in Home Assistant depend on eufy's cloud.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "Yes",
+        "note": "Recordings are stored on the HomeBase. Pictures sent with alerts may pass through eufy's cloud.",
+        "sources": [
+          "https://support.eufy.com/s/article/Does-the-Video-Doorbell-E340-Require-a-HomeBase-to-Work",
+          "https://github.com/mscodemonkey/eufy-mega-security/blob/HEAD/docs/MEGA_PLATFORM.md"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "camera",
+        "security",
+        "homebase"
+      ]
+    },
+    {
+      "id": "dyson-520",
+      "level": "model",
+      "brand": "Dyson",
+      "name": "Wi-Fi air purifier, type 520",
+      "models": [
+        "520"
+      ],
+      "ha_integration": "hass_dyson (community)",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Medium",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 4,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/cmgrayb/hass-dyson",
+          "checked": "2026-12-23",
+          "note": "Local-only mode in the community add-on"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/libdyson-wg/ha-dyson",
+          "checked": "2026-12-23",
+          "note": "Older models with a Wi-Fi sticker may not need one"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published documentation found from Dyson"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "Not checked against a vendor page"
+        }
+      },
+      "summary": "Can run locally through a community add-on. Dyson does not support that, so an update could break it.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "fan",
+        "air cleaner"
+      ]
+    },
+    {
+      "id": "trane-xl824",
+      "level": "model",
+      "brand": "Trane",
+      "name": "XL824 thermostat",
+      "models": [
+        "XL824"
+      ],
+      "ha_integration": "nexia",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/nexia/manifest.json",
+          "checked": "2026-12-23",
+          "note": "iot_class is cloud_polling"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.manualslib.com/manual/2510528/Trane-Xl824.html",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No documented local API found"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.manualslib.com/manual/2510528/Trane-Xl824.html",
+          "checked": "2026-12-23",
+          "note": "Basic account included"
+        }
+      },
+      "summary": "The thermostat can be set at the wall, but app and Home Assistant control go through Trane's cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "hvac",
+        "heating",
+        "cooling"
+      ]
+    }
+  ]
+}
