@@ -1,0 +1,14 @@
+Copyright (c) 2026 Stoic Peak Tech LLC. All rights reserved.
+
+You're welcome to read this code and see how it works. You may not copy,
+change, publish, sell or reuse the code, writing or design in this repository,
+in whole or in part, without written permission from
+Stoic Peak Tech LLC, except where the law or GitHub's Terms of Service
+allow it.
+
+Parts that belong to other projects keep their own licenses. The Zigbee and
+Z-Wave device lists and pairing steps in public/data come from
+zigbee-herdsman-converters and Z-Wave JS, both under the MIT license. Their
+notices are in public/data/LICENSES.txt.
+
+To ask for permission, visit https://stoicpeaktech.com.
