@@ -5,6 +5,7 @@ import index from '../../../public/data/device-index.json';
 
 type History = { date: string; text: string; source: string };
 type Setup = { links: { label: string; url: string }[]; steps?: Partial<Record<'remove' | 'pair' | 'reset', string>> };
+type Security = { known_attacks: string[]; checked: string; updates?: string; updates_source?: string };
 type Fact = { value: boolean | string; source?: string; checked?: string; note?: string };
 
 const title = "Smart Device Checker | Stoic Peak Tech";
@@ -30,6 +31,7 @@ const devices = [...data.devices]
     ...d,
     history: d.history as History[],
     setup: d.setup as Setup,
+    security: d.security as Security,
     search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
     factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
       label: factLabels[key] ?? key,
@@ -49,6 +51,7 @@ const stepLabels: ['remove' | 'pair' | 'reset', string][] = [
   ['reset', 'If that fails'],
 ];
 
+const longDate = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
 });
@@ -107,6 +110,19 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
             </ul>
           </details>
           <details>
+            <summary>Security updates</summary>
+            <ul>
+              <li>
+                <strong>Known attacks:</strong> {d.security.known_attacks.length > 0
+                  ? <>Some models are on the US government's list of flaws used in real attacks: {d.security.known_attacks.map((c, i) => <>{i > 0 && ', '}<a href={`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=${c}`} target="_blank" rel="noopener">{c}</a></>)}.</>
+                  : "None on the US government's list of flaws used in real attacks."} Checked {longDate(d.security.checked)}.
+              </li>
+              <li>
+                <strong>Updates:</strong> {d.security.updates ?? "We haven't looked up the company's update policy yet."}{d.security.updates_source && <> <a href={d.security.updates_source} target="_blank" rel="noopener">Source<span class="sr"> for security updates, {d.name}</span></a></>}
+              </li>
+            </ul>
+          </details>
+          <details>
             <summary>How to add it to Home Assistant</summary>
             {d.setup.steps && (
               <ol class="pairing">
@@ -140,6 +156,7 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
       <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
       <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, or only with a community add-on.</p>
+      <p><strong>Security updates</strong> shows two things: whether a product is on the US government's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">list of flaws used in real attacks</a>, and what the company says about updates. Not being on the list doesn't prove a device is safe. This never changes the lock-in score.</p>
       <h2 id="moving">Moving a device from another hub</h2>
       <p><strong>Z-Wave:</strong> remove it from the old hub before you add it to Home Assistant. It can't join a new hub while it still belongs to the old one. If the old hub is gone, Home Assistant can do the removal: go to Settings, Connectivity, Z-Wave, Options, and next to "Remove foreign device" choose Remove, then Start exclusion. Then do the device's removal step.</p>
       <p><strong>Zigbee:</strong> reset the device, then start adding a device in Home Assistant. The reset clears its old hub.</p>

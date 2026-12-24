@@ -35,7 +35,7 @@ fs.rmSync(dbFile, { force: true });
 const db = new DatabaseSync(dbFile);
 db.exec(`
   CREATE TABLE raw (standard TEXT, brand TEXT, model TEXT, description TEXT, model_key TEXT, brand_key TEXT, help TEXT);
-  CREATE TABLE reviewed (model_key TEXT PRIMARY KEY);
+  CREATE TABLE reviewed (model_key TEXT, brand_key TEXT, PRIMARY KEY (model_key, brand_key));
 `);
 const insert = db.prepare('INSERT INTO raw VALUES (?, ?, ?, ?, ?, ?, ?)');
 const add = (standard, brand, model, description, help) => {
@@ -109,20 +109,23 @@ for (const file of fs.readdirSync(zwaveDir, { recursive: true })) {
 
 // Devices already checked by hand keep their own entry.
 const reviewed = JSON.parse(fs.readFileSync(path.join(root, 'src/data/devices.json'), 'utf8'));
-const insertReviewed = db.prepare('INSERT OR IGNORE INTO reviewed VALUES (?)');
-for (const d of reviewed.devices) for (const m of d.models) insertReviewed.run(squash(m));
+const insertReviewed = db.prepare('INSERT OR IGNORE INTO reviewed VALUES (?, ?)');
+for (const d of reviewed.devices) for (const m of d.models) insertReviewed.run(squash(m), squash(d.brand));
 db.exec('COMMIT');
 
 const rows = db.prepare(`
   SELECT standard, brand, model, description, help FROM (
-    SELECT standard, brand, model, description, model_key,
+    SELECT standard, brand, model, description, model_key, brand_key,
       -- The same model can appear in several files. Keep the fullest set of steps.
       FIRST_VALUE(help) OVER (PARTITION BY standard, brand_key, model_key ORDER BY LENGTH(help) DESC) AS help,
       ROW_NUMBER() OVER (
       PARTITION BY standard, brand_key, model_key ORDER BY LENGTH(description) DESC, brand, model
     ) AS n FROM raw
+  ) AS listed
+  WHERE n = 1 AND NOT EXISTS (
+    -- Two brands can use the same short model number, so the brand has to agree.
+    SELECT 1 FROM reviewed r WHERE r.model_key = listed.model_key AND instr(listed.brand_key, r.brand_key) > 0
   )
-  WHERE n = 1 AND model_key NOT IN (SELECT model_key FROM reviewed)
   ORDER BY brand COLLATE NOCASE, model COLLATE NOCASE, standard
 `).all();
 

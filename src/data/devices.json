@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "updated": "2026-12-23",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -83,6 +83,10 @@
         "steps": {
           "pair": "A new plug starts in pairing mode when you plug it in. If it was on another hub, hold its button for 5 seconds until the light repeats two short flashes and one long one, then let go."
         }
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -151,6 +155,12 @@
           "pair": "Start adding a device in Home Assistant, then do the same thing on the lock: Schlage button, programming code, 0.",
           "reset": "Resetting the lock does not remove it from the old hub, so do the removal step first. The programming code is on a sticker on the inside half of the lock and on the back of the user guide."
         }
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Schlage has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://us.allegion.com/home/solutions/cybersecurity"
       }
     },
     {
@@ -207,6 +217,10 @@
             "url": "https://www.home-assistant.io/integrations/bond/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -252,7 +266,13 @@
       },
       "summary": "Works locally after LAN Control is turned on in the Govee app. Not every Govee light has it, and some features still need the cloud.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "text": "A researcher found a flaw in Govee's app that could have let someone control devices on 14.8 million accounts. Govee says it fixed the problems by December 14, 2026 and found no sign anyone used them.",
+          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control"
+        }
+      ],
       "keywords": [
         "light",
         "lamp",
@@ -266,6 +286,12 @@
             "url": "https://www.home-assistant.io/integrations/govee_light_local/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Govee publishes security notices. No promised end date found.",
+        "updates_source": "https://shiftdelete.net/en/govee-smart-home-flaws-37-million-devices-cve-2026-127225"
       }
     },
     {
@@ -333,6 +359,10 @@
             "url": "https://github.com/mscodemonkey/eufy-mega-security"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -387,6 +417,10 @@
             "url": "https://github.com/cmgrayb/hass-dyson"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -443,6 +477,10 @@
             "url": "https://www.home-assistant.io/integrations/nexia/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -506,6 +544,12 @@
             "url": "https://www.home-assistant.io/integrations/ring/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Ring lists an end date for each model. If you buy new from Ring or Amazon, it promises at least four years from that day.",
+        "updates_source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates"
       }
     },
     {
@@ -568,6 +612,12 @@
             "url": "https://www.home-assistant.io/integrations/nest/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Google promises at least five years from when it starts selling a model in the US, and lists an end date for each one.",
+        "updates_source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
       }
     },
     {
@@ -595,7 +645,7 @@
           "value": true,
           "source": "https://store.google.com/us/product/nest_learning_thermostat_4th_gen_specs",
           "checked": "2026-12-23",
-          "note": "Setup requires the Google Home app"
+          "note": "Google says setup needs the Google Home app. An April 2026 update added setup on the thermostat itself, but it isn't confirmed that Matter works without the app"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -630,6 +680,12 @@
             "url": "https://www.home-assistant.io/integrations/matter/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Google promises security updates until at least August 20, 2029.",
+        "updates_source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
       }
     },
     {
@@ -693,6 +749,12 @@
             "url": "https://www.home-assistant.io/integrations/blink/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Blink lists an end date for each model, and some older ones have already ended. If you buy new from Amazon, it promises at least four years from that day.",
+        "updates_source": "https://support.blinkforhome.com/en_GB/blink-device-software-security-updates"
       }
     },
     {
@@ -755,6 +817,10 @@
             "url": "https://github.com/twrecked/hass-aarlo"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -817,6 +883,10 @@
             "url": "https://github.com/mrlt8/docker-wyze-bridge"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -859,7 +929,13 @@
       },
       "summary": "Works fully on your own network with no account or plan, and Reolink authorizes the Home Assistant integration. Battery cameras need a Reolink hub or recorder for that, and the 4G models don't support it.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2024-12-18",
+          "text": "The US government lists flaws in five older Reolink cameras as used in real attacks: RLC-410W, RLC-422W, RLC-511W, C1 Pro and C2 Pro. If you have one, update it, or replace it if there's no update.",
+          "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-11001"
+        }
+      ],
       "video_at_home": {
         "verdict": "Yes",
         "note": "Records to a microSD card or a Reolink recorder.",
@@ -882,6 +958,13 @@
             "url": "https://www.home-assistant.io/integrations/reolink/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [
+          "CVE-2019-11001",
+          "CVE-2021-40407"
+        ],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -942,6 +1025,10 @@
             "url": "https://www.home-assistant.io/integrations/ecobee/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -996,6 +1083,10 @@
             "url": "https://www.home-assistant.io/integrations/honeywell/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1055,6 +1146,10 @@
             "url": "https://www.home-assistant.io/integrations/matter/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1119,6 +1214,10 @@
             "url": "https://www.home-assistant.io/integrations/matter/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1174,6 +1273,10 @@
             "url": "https://www.home-assistant.io/integrations/tplink/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1214,7 +1317,13 @@
       },
       "summary": "Set it up and run it from a web browser on your own network. No cloud or account needed.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. If you have a Shelly Cloud account, change that password. Using a Shelly without the cloud isn't affected.",
+          "source": "https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/"
+        }
+      ],
       "keywords": [
         "smart plug",
         "relay",
@@ -1229,6 +1338,10 @@
             "url": "https://www.home-assistant.io/integrations/shelly/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1294,6 +1407,10 @@
             "url": "https://www.home-assistant.io/integrations/hue/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1355,6 +1472,10 @@
             "url": "https://www.home-assistant.io/integrations/lutron_caseta/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1410,6 +1531,10 @@
             "url": "https://www.home-assistant.io/integrations/lifx/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1468,6 +1593,10 @@
             "url": "https://www.home-assistant.io/integrations/wiz/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1532,6 +1661,10 @@
             "url": "https://www.home-assistant.io/integrations/homekit_controller/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1584,6 +1717,10 @@
             "url": "https://github.com/krahabb/meross_lan"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1647,6 +1784,10 @@
             "url": "https://www.home-assistant.io/integrations/august/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     },
     {
@@ -1710,6 +1851,742 @@
             "url": "https://www.home-assistant.io/integrations/yale/"
           }
         ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "kwikset-halo-wifi",
+      "level": "line",
+      "brand": "Kwikset",
+      "name": "Halo and Halo Touch Wi-Fi locks",
+      "models": [],
+      "ha_integration": "kwikset (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/explosivo22/kwikset-ha",
+          "checked": "2026-12-23",
+          "note": "The community add-on works only through Kwikset's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.kwikset.com/support/answers/smart-home-integration-guide",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No open standard or published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "The keypad and key work at the door, but app and Home Assistant control go through Kwikset's cloud. The newer Halo Select has Matter.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2021-12-16",
+          "text": "In 2021, Bitdefender found that a harmful app on an Android phone could use Kwikset's app to take control of a Halo lock. Kwikset fixed its app that December. The lock itself wasn't the problem.",
+          "source": "https://www.tomsguide.com/news/kwikset-halo-smart-lock-security-flaw"
+        }
+      ],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Kwikset (community)",
+            "url": "https://github.com/explosivo22/kwikset-ha"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "kwikset-halo-select",
+      "level": "line",
+      "brand": "Kwikset",
+      "name": "Halo Select locks with Matter",
+      "models": [],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.kwikset.com/halo-select",
+          "checked": "2026-12-23",
+          "note": "You choose Matter or Wi-Fi. Matter is the local one"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/kwikset-halo-select-thread-connection-issue/1005644",
+          "checked": "2026-12-23",
+          "note": "Owners switch it to Matter in Kwikset's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.kwikset.com/halo-select",
+          "checked": "2026-12-23",
+          "note": "Matter over Thread"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Can run locally over Matter, but you give up some features that only work over Wi-Fi. You also need a Thread border router, and some owners report trouble pairing.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "matter",
+        "thread"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          },
+          {
+            "label": "Kwikset: Matter setup",
+            "url": "https://www.kwikset.com/support/answers/how-can-i-troubleshoot-matter-connectivity-on-my-halo-select-smart-lock"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "schlage-encode",
+      "level": "line",
+      "brand": "Schlage",
+      "name": "Encode Wi-Fi locks",
+      "models": [
+        "BE489WB"
+      ],
+      "ha_integration": "schlage",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/schlage/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant works only through Schlage's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/schlage/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No open standard or published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "The keypad works at the door, but app and Home Assistant control stop when the internet or Schlage's service is down. The Encode Plus and the Z-Wave Connect lock are better for local control.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "lever"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Schlage",
+            "url": "https://www.home-assistant.io/integrations/schlage/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Schlage has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://us.allegion.com/home/solutions/cybersecurity"
+      }
+    },
+    {
+      "id": "schlage-encode-plus",
+      "level": "model",
+      "brand": "Schlage",
+      "name": "Encode Plus",
+      "models": [
+        "BE499WB"
+      ],
+      "ha_integration": "homekit_controller or schlage",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/schlage-encode-plus-in-apple-home-w-homekey-and-home-assistant/684159",
+          "checked": "2026-12-23",
+          "note": "Local through Apple HomeKit, according to owners. Schlage's own app uses the cloud"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/schlage-encode-plus/413694",
+          "checked": "2026-12-23",
+          "note": "Owners pair it straight to Apple Home"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/schlage-encode-plus/413694",
+          "checked": "2026-12-23",
+          "note": "Apple HomeKit. It doesn't have Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Works locally through Apple HomeKit, including over Thread. Getting it into both Apple Home and Home Assistant takes some extra work.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "homekit",
+        "thread"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "HomeKit Device, for local control",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          },
+          {
+            "label": "Schlage, through the cloud",
+            "url": "https://www.home-assistant.io/integrations/schlage/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Schlage has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://us.allegion.com/home/solutions/cybersecurity"
+      }
+    },
+    {
+      "id": "leviton-decora-wifi-2nd-gen",
+      "level": "line",
+      "brand": "Leviton",
+      "name": "Decora Smart Wi-Fi, 2nd generation",
+      "models": [
+        "D26HD",
+        "D215S",
+        "D23LP",
+        "D215P",
+        "D215R",
+        "D2MSD",
+        "D2SCS",
+        "D24SF"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://leviton.com/products/residential/smart-lighting/matter",
+          "checked": "2026-12-23",
+          "note": "Local through Matter"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/decora-smart-wi-fi-2nd-gen-matter-support",
+          "checked": "2026-12-23",
+          "note": "Older stock needs a My Leviton account to get the Matter update"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://leviton.com/products/residential/smart-lighting/matter",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Works locally over Matter. You may need Leviton's app and an account first, to install the update that adds it.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "switch",
+        "dimmer",
+        "plug",
+        "outlet",
+        "fan",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          },
+          {
+            "label": "Leviton: adding Matter",
+            "url": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/how-do-i-update-my-decora-smart-wi-fi-2nd-gen-device-to-support-matter"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Leviton publishes release notes for its updates. No promised end date found.",
+        "updates_source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/decora-smart-wi-fi-2nd-generation-firmware-release-notes"
+      }
+    },
+    {
+      "id": "leviton-decora-wifi-1st-gen",
+      "level": "line",
+      "brand": "Leviton",
+      "name": "Decora Smart Wi-Fi, 1st generation",
+      "models": [
+        "DW15S",
+        "DW6HD",
+        "DW15P"
+      ],
+      "ha_integration": "decora_wifi",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/decora_wifi/manifest.json",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects through Leviton's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/decora_wifi/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://leviton.com/products/residential/smart-lighting/matter",
+          "checked": "2026-12-23",
+          "note": "Leviton says it won't add Matter to these"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "The switch works at the wall, but smart control goes through Leviton's cloud. The model number starts with DW. Look for the 2nd generation instead.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "switch",
+        "dimmer",
+        "plug",
+        "outlet"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Leviton Decora Wi-Fi",
+            "url": "https://www.home-assistant.io/integrations/decora_wifi/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "tapo-cameras",
+      "level": "line",
+      "brand": "TP-Link",
+      "name": "Tapo cameras",
+      "models": [
+        "C100",
+        "C101",
+        "C110",
+        "C120",
+        "C200",
+        "C210",
+        "C220",
+        "C225",
+        "C325WB",
+        "C460",
+        "C520WS",
+        "C720",
+        "TC65",
+        "TC70"
+      ],
+      "ha_integration": "tplink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects directly to the camera"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.tp-link.com/au/support/faq/2742",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.tp-link.com/uk-ua/support/faq/4465/",
+          "checked": "2026-12-23",
+          "note": "RTSP and ONVIF, except on battery models"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://us.store.tapo.com/blogs/guides/no-subscription-security-cameras-buyers-guide",
+          "checked": "2026-12-23",
+          "note": "A microSD card records without a plan"
+        }
+      },
+      "summary": "Records to a microSD card with no plan and connects to Home Assistant directly. You need a TP-Link account, and an internet connection to set it up.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2026-08-27",
+          "text": "In 2026, researchers found flaws in the Tapo C200 and C120 that could let someone on your network into the camera. TP-Link has fixed them, so install the latest update.",
+          "source": "https://tp-link.com/us/support/faq/5248"
+        }
+      ],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "Clips stay on a microSD card in the camera unless you pay for Tapo Care.",
+        "sources": [
+          "https://www.tp-link.com/hu/support/faq/2742/"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "tplink",
+        "camera",
+        "security",
+        "indoor",
+        "outdoor"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "TP-Link Smart Home",
+            "url": "https://www.home-assistant.io/integrations/tplink/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
+        "updates_source": "https://tp-link.com/us/support/faq/5248"
+      }
+    },
+    {
+      "id": "govee-plugs",
+      "level": "line",
+      "brand": "Govee",
+      "name": "Smart plugs without Matter",
+      "models": [
+        "H5080",
+        "H5083"
+      ],
+      "ha_integration": "govee (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/govee-integration/228516?page=56",
+          "checked": "2026-12-23",
+          "note": "An owner reports the community add-on uses Govee's cloud, with a daily limit"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/govee-integration/228516?page=56",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "Govee's local control covers lights. None found for these plugs"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "The button on the plug works, but smart control goes through Govee's cloud. A plug with Matter, Zigbee or Z-Wave is a better pick.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2026-12-17",
+          "text": "A researcher found a flaw in Govee's app that could have let someone control devices on 14.8 million accounts. Govee says it fixed the problems by December 14, 2026 and found no sign anyone used them.",
+          "source": "https://www.matteralpha.com/industry-news/shelly-govee-security-breach-matter-local-control"
+        }
+      ],
+      "keywords": [
+        "smart plug",
+        "outlet"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Govee to MQTT (community)",
+            "url": "https://github.com/wez/govee2mqtt"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Govee publishes security notices. No promised end date found.",
+        "updates_source": "https://shiftdelete.net/en/govee-smart-home-flaws-37-million-devices-cve-2026-127225"
+      }
+    },
+    {
+      "id": "google-nest-thermostat-2020",
+      "level": "model",
+      "brand": "Google Nest",
+      "name": "Nest Thermostat (2020)",
+      "models": [
+        "G4CVZ"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://9to5google.com/2023/04/18/nest-thermostat-matter-update/",
+          "checked": "2026-12-23",
+          "note": "Basic control works over Matter"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.googlenestcommunity.com/t5/Nest-Thermostats/Matter-Thermostat-doesn-t-work-without-being-linked-to-Google-Home/m-p/445405",
+          "checked": "2026-12-23",
+          "note": "It has to be added to Google Home first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://9to5google.com/2023/04/18/nest-thermostat-matter-update/",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Matter gives Home Assistant basic local control, but you have to set it up in Google Home first.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23",
+        "updates": "Google's guaranteed updates ended October 30, 2025. Google's list says it was still getting them.",
+        "updates_source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
+      }
+    },
+    {
+      "id": "amazon-smart-plug",
+      "level": "model",
+      "brand": "Amazon",
+      "name": "Smart Plug",
+      "models": [],
+      "ha_integration": "alexa_devices",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/alexa_devices/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects through your Amazon account"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/alexa_devices/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.engadget.com/best-smart-plug-131542429.html",
+          "checked": "2026-12-23",
+          "note": "Works only with Alexa. It has no Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Made to work only with Alexa. The cheaper Amazon Basics plug with Matter works with Home Assistant locally.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet",
+        "alexa"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Alexa Devices",
+            "url": "https://www.home-assistant.io/integrations/alexa_devices/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "amazon-basics-matter-plug",
+      "level": "model",
+      "brand": "Amazon Basics",
+      "name": "Smart plug with Matter",
+      "models": [
+        "HPP-A11X-MW"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://9to5mac.com/2026/07/25/the-amazon-basics-matter-plug-delivers-apple-home-control-for-under-10/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": "unknown",
+          "note": "Not confirmed whether you can skip the Alexa app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://csa-iot.org/csa_product/amazon-basics-smart-indoor-plug-single-outlet-3/",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "A low-cost plug that works locally with any Matter hub, including Home Assistant. Look for the Matter logo, because older Amazon Basics plugs work only with Alexa.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet",
+        "matter",
+        "alexa"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-23"
       }
     }
   ]

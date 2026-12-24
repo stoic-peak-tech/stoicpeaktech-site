@@ -60,6 +60,14 @@ The script needs git and an internet connection, because it checks which Zigbee2
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
 
+To compare the brands with the US government's list of flaws used in real attacks:
+
+```sh
+node tools/security-check/check.mjs
+```
+
+It prints matches to review by hand. Record the ones that apply in `security.known_attacks`, and update `security.checked`.
+
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`. It installs dependencies, runs `npm run check` and `npm run build`, and publishes `dist/` to GitHub Pages. The workflow can also be started by hand from the Actions tab.
