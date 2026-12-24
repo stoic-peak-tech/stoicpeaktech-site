@@ -98,4 +98,4 @@ Make changes on a branch and open a pull request into `main`. Check that `npm ru
 - `public/sitemap.xml` is maintained by hand. When you add or remove a page, update it.
 - The service request form on the home page posts to [Formspree](https://formspree.io). The form's endpoint is set in `src/pages/index.astro`.
 - The site has no analytics or tracking scripts. Its only third-party requests are Google Fonts (loaded in `src/layouts/Layout.astro`) and the Formspree form submission.
-- There is no license file in this repository. All rights are reserved unless a license is added.
+- This site is not open source. All rights are reserved, except for parts that belong to other projects. See `LICENSE`.
