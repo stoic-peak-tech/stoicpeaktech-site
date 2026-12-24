@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import data from '../../data/devices.json';
+import index from '../../../public/data/device-index.json';
 
 type Fact = { value: boolean | string; source?: string; checked?: string; note?: string };
 
@@ -35,6 +36,8 @@ const devices = [...data.devices]
     video: 'video_at_home' in d ? d.video_at_home : undefined,
   }));
 
+const listed = index.items.length.toLocaleString('en-US');
+
 const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
 });
@@ -54,14 +57,15 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
     <div class="checker-search">
       <label for="q">Find a device by brand, name or model number</label>
       <input id="q" type="search" autocomplete="off" placeholder="Try eufy, thermostat or BE469">
-      <p id="count" class="note" role="status" aria-live="polite">{devices.length} devices so far. Updated {updated}.</p>
+      <p id="count" class="note" role="status" aria-live="polite">Search {listed} Zigbee and Z-Wave devices, plus {devices.length} checked by hand. Updated {updated}.</p>
     </div>
 
+    <h2 id="reviewed-title">Checked by hand</h2>
     <div class="grid checker" id="devices">
       {devices.map((d) => (
         <article class="card" id={d.id} data-search={d.search}>
           <span class="tag">{d.brand}</span>
-          <h2>{d.name}</h2>
+          <h3>{d.name}</h3>
           {d.models.length > 0 && <p class="models">{d.level === 'line' ? 'Models checked: ' : 'Model: '}{d.models.join(', ')}</p>}
           <dl>
             {d.video && <div><dt>Video stays at home?</dt><dd>{d.video.verdict}</dd></div>}
@@ -92,6 +96,13 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       ))}
     </div>
 
+    <div id="listed" hidden>
+      <h2>From the open device lists</h2>
+      <p class="lead">These answers are based on how the device connects. I haven't checked each one by hand. The lists cover Zigbee and Z-Wave only, so a brand's Wi-Fi products may get very different answers.</p>
+      <ul id="results" class="results"></ul>
+      <p id="more" class="note" hidden></p>
+    </div>
+
     <p id="none" class="callout" hidden>That one isn't here yet. <a href="mailto:support@stoicpeaktech.com?subject=Device%20checker%20request">Tell me which device you're looking at</a> and I'll add it to the list.</p>
   </div>
 </section>
@@ -104,6 +115,10 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
       <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
       <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
       <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, or only with a community add-on.</p>
+      <h2>Two kinds of answers</h2>
+      <p><strong>Checked by hand</strong> means I looked up that device and listed the sources.</p>
+      <p><strong>From the open device lists</strong> means the answer comes from the standard it uses. Zigbee and Z-Wave devices can pair directly with Home Assistant, with no company cloud or account. You need a Zigbee or Z-Wave radio, and if you use the maker's own hub or app instead, its rules apply. I haven't checked these for subscriptions.</p>
+      <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
       <p>Commission never affects an answer. There are no affiliate links on this page.</p>
     </div>
     <dl class="facts">
@@ -118,26 +133,145 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
 </main>
 
 <script>
+  type Row = { brand: string; model: string; description: string; zwave: boolean; text: string; key: string };
+  type Index = { brands: string[]; items: [number, string, string, number][] };
+
+  const LIMIT = 25;
   const input = document.getElementById('q') as HTMLInputElement | null;
   const count = document.getElementById('count');
   const none = document.getElementById('none');
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('#devices [data-search]'));
+  const listed = document.getElementById('listed');
+  const results = document.getElementById('results');
+  const more = document.getElementById('more');
+  const devices = document.getElementById('devices');
+  const reviewedTitle = document.getElementById('reviewed-title');
 
-  if (input && count && none) {
+  const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+  if (input && count && none && listed && results && more && devices && reviewedTitle) {
+    const cards = Array.from(devices.querySelectorAll<HTMLElement>('[data-search]'));
     const initial = count.textContent ?? '';
-    const update = () => {
+    let rows: Row[] | null = null;
+    let loading: Promise<void> | null = null;
+    let failed = false;
+
+    // The list loads only when someone uses the search box.
+    const load = () => {
+      loading ??= fetch('/data/device-index.json')
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json() as Promise<Index>;
+        })
+        .then((d) => {
+          rows = d.items.map(([b, model, description, s]) => {
+            const brand = d.brands[b];
+            const zwave = s === 1;
+            return {
+              brand, model, description, zwave,
+              text: `${brand} ${model} ${description} ${zwave ? 'z-wave zwave' : 'zigbee'}`.toLowerCase(),
+              key: squash(model),
+            };
+          });
+          failed = false;
+        })
+        .catch(() => {
+          failed = true;
+          loading = null;
+        })
+        .finally(update);
+      return loading;
+    };
+
+    const startsWord = (text: string, w: string) => {
+      for (let at = text.indexOf(w); at !== -1; at = text.indexOf(w, at + 1)) {
+        if (at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1])) return true;
+      }
+      return false;
+    };
+
+    const score = (row: Row, words: string[], whole: string) => {
+      if (row.key === whole) return 100;
+      let total = 0;
+      for (const w of words) {
+        const k = squash(w);
+        if (k && row.key === k) total += 50;
+        else if (k.length > 2 && row.key.startsWith(k)) total += 20;
+        else if (row.text.startsWith(w)) total += 12;
+        // Match the start of a word, so "ring" doesn't find "metering".
+        else if (startsWord(row.text, w)) total += 8;
+        else if (/\d/.test(k) && k.length > 2 && row.key.includes(k)) total += 2;
+        else return 0;
+      }
+      return total;
+    };
+
+    const item = (row: Row) => {
+      const li = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = `${row.brand} ${row.model}`;
+      const what = document.createElement('span');
+      what.textContent = row.description;
+      const verdict = document.createElement('span');
+      verdict.className = 'answers';
+      verdict.textContent = `Works offline: Yes. Lock-in: Low. Home Assistant: Locally, with a ${row.zwave ? 'Z-Wave' : 'Zigbee'} radio.`;
+      li.append(name, what, verdict);
+      if (row.zwave) {
+        const note = document.createElement('span');
+        note.className = 'region';
+        note.textContent = 'Z-Wave devices are made for one region. Make sure you buy the US version.';
+        li.append(note);
+      }
+      return li;
+    };
+
+    function update() {
+      if (!input || !count || !none || !listed || !results || !more || !devices || !reviewedTitle) return;
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const searching = words.length > 0;
       let shown = 0;
       for (const card of cards) {
         const match = words.every((w) => (card.dataset.search ?? '').includes(w));
         card.hidden = !match;
         if (match) shown += 1;
       }
-      none.hidden = shown > 0;
-      count.textContent = words.length === 0 ? initial : shown === 1 ? '1 device found.' : `${shown} devices found.`;
-    };
-    input.addEventListener('input', update);
-    update();
+      devices.hidden = shown === 0;
+      reviewedTitle.hidden = shown === 0;
+
+      if (!searching) {
+        listed.hidden = true;
+        none.hidden = true;
+        count.textContent = initial;
+        return;
+      }
+      if (!rows) {
+        listed.hidden = true;
+        none.hidden = true;
+        count.textContent = failed
+          ? "The full device list didn't load. Showing only devices checked by hand."
+          : 'Loading the full device list...';
+        return;
+      }
+
+      const whole = squash(input.value);
+      const found = rows
+        .map((row) => ({ row, points: score(row, words, whole) }))
+        .filter((m) => m.points > 0)
+        .sort((a, b) => b.points - a.points);
+      results.replaceChildren(...found.slice(0, LIMIT).map((m) => item(m.row)));
+      listed.hidden = found.length === 0;
+      more.hidden = found.length <= LIMIT;
+      more.textContent = `Showing ${LIMIT} of ${found.length.toLocaleString('en-US')}. Add a model number to narrow it down.`;
+      none.hidden = shown + found.length > 0;
+      const total = shown + found.length;
+      count.textContent = `${total.toLocaleString('en-US')} ${total === 1 ? 'device' : 'devices'} found, ${shown} checked by hand.`;
+    }
+
+    input.addEventListener('focus', load, { once: true });
+    input.addEventListener('input', () => {
+      if (!rows) load();
+      update();
+    });
+    if (input.value) load();
   }
 </script>
 </Layout>

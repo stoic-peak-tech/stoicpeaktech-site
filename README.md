@@ -40,6 +40,23 @@ The dev server prints its local address, usually `http://localhost:4321`.
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the contents of `dist/` locally |
 
+## Device checker data
+
+The checker uses two files:
+
+- `src/data/devices.json` holds the devices checked by hand.
+- `public/data/device-index.json` is generated from the open Zigbee and Z-Wave device lists. Don't edit it by hand.
+
+To rebuild the generated file:
+
+```sh
+cd tools/device-import
+npm ci
+npm run import
+```
+
+The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
+
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`. It installs dependencies, runs `npm run check` and `npm run build`, and publishes `dist/` to GitHub Pages. The workflow can also be started by hand from the Actions tab.
