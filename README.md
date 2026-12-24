@@ -42,10 +42,11 @@ The dev server prints its local address, usually `http://localhost:4321`.
 
 ## Device checker data
 
-The checker uses two files:
+The checker uses three files:
 
 - `src/data/devices.json` holds the devices checked by hand.
 - `public/data/device-index.json` is generated from the open Zigbee and Z-Wave device lists. Don't edit it by hand.
+- `public/data/pairing.json` is generated too. It holds the Z-Wave removal, pairing and reset steps, and loads only when someone opens them.
 
 To rebuild the generated file:
 
@@ -54,6 +55,8 @@ cd tools/device-import
 npm ci
 npm run import
 ```
+
+The script needs git and an internet connection, because it checks which Zigbee2MQTT pages have pairing steps. The site links to those pages and doesn't copy them, because their license is GPL. The Z-Wave steps are MIT.
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
 
