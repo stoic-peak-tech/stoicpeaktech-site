@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "updated": "2026-12-23",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -895,6 +895,557 @@
         "cooling",
         "resideo",
         "matter"
+      ]
+    },
+    {
+      "id": "tp-link-kasa-tapo-matter",
+      "level": "line",
+      "brand": "TP-Link",
+      "name": "Kasa and Tapo with Matter",
+      "models": [
+        "KP125M"
+      ],
+      "ha_integration": "matter or tplink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects directly to the device"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.tp-link.com/nl/support/faq/3520/",
+          "checked": "2026-12-23",
+          "note": "Can be set up straight in a Matter app. TP-Link recommends its own app first, which gives you every feature"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.tp-link.com/nl/support/faq/3520/",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Look for the Matter logo on the box. You can set these up without TP-Link's app, though Matter alone gives you fewer features.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "tplink",
+        "smart plug",
+        "switch",
+        "bulb",
+        "light",
+        "outlet",
+        "matter"
+      ]
+    },
+    {
+      "id": "tp-link-kasa-tapo",
+      "level": "line",
+      "brand": "TP-Link",
+      "name": "Kasa and Tapo plugs, switches and bulbs without Matter",
+      "models": [],
+      "ha_integration": "tplink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Medium",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 4,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects directly to the device"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-23",
+          "note": "Tapo and newer Kasa devices need your TP-Link login, even for local control"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No open standard or published local API found"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Works locally, but newer models need a TP-Link account to unlock it. You may also have to turn on Third-Party Compatibility in the app.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "tplink",
+        "smart plug",
+        "switch",
+        "bulb",
+        "light",
+        "outlet"
+      ]
+    },
+    {
+      "id": "shelly-wifi",
+      "level": "line",
+      "brand": "Shelly",
+      "name": "Wi-Fi relays, plugs and switches",
+      "models": [],
+      "ha_integration": "shelly",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/shelly/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.shelly.com/fr/blogs/documentation/shelly-em-gen4-web-interface-guide",
+          "checked": "2026-12-23",
+          "note": "Each device has its own web page, with no cloud needed. Shelly's phone app does need an account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://shelly-api-docs.shelly.cloud/gen1/",
+          "checked": "2026-12-23",
+          "note": "Published local API"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Set it up and run it from a web browser on your own network. No cloud or account needed.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "relay",
+        "switch",
+        "dimmer",
+        "outlet"
+      ]
+    },
+    {
+      "id": "philips-hue-bridge",
+      "level": "line",
+      "brand": "Philips Hue",
+      "name": "Hue Bridge and lights",
+      "models": [],
+      "ha_integration": "hue",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/hue/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://www.philips-hue.com/account",
+          "checked": "2026-12-23",
+          "note": "Philips says an account will be needed soon, but its page doesn't say it is today"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.philips-hue.com/en-us/support/article/philips-hue-and-matter-complete-setup-and-support-guide/000010",
+          "checked": "2026-12-23",
+          "note": "Matter. The lights also use Zigbee, so they can work without the bridge"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Runs locally, and Philips says the lights stay under your control when the internet is down. The bulbs can also move to another Zigbee hub.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2023-09-21",
+          "text": "In 2023, Philips Hue said it would start requiring an account. Before that, you could use it at home without one.",
+          "source": "https://hueblog.com/2023/09/21/philips-hue-soon-only-usable-with-account-2/"
+        }
+      ],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "zigbee",
+        "bridge",
+        "signify",
+        "matter"
+      ]
+    },
+    {
+      "id": "lutron-caseta",
+      "level": "line",
+      "brand": "Lutron",
+      "name": "Caseta switches and dimmers with the Smart Hub",
+      "models": [
+        "L-BDG2-WH",
+        "L-BDGPRO2-WH"
+      ],
+      "ha_integration": "lutron_caseta",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/lutron_caseta/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant is local. Lutron's own app needs the internet"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://support.lutron.com/us/en/product/casetawireless/l-bdg2/faqs/did-you-know",
+          "checked": "2026-12-23",
+          "note": "You create one when you set up the hub"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.lowes.com/pd/Lutron-Claro-Smart-Switch-Ivory/5014448943",
+          "checked": "2026-12-23",
+          "note": "Works with Apple Home. The switches talk to the hub over Lutron's own wireless system"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Switches and remotes keep working without the internet, and so does Home Assistant. You need Lutron's hub and an account to set it up.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "caséta",
+        "light",
+        "switch",
+        "dimmer",
+        "pico",
+        "shade",
+        "smart bridge"
+      ]
+    },
+    {
+      "id": "lifx-lights",
+      "level": "line",
+      "brand": "LIFX",
+      "name": "Wi-Fi lights",
+      "models": [],
+      "ha_integration": "lifx",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/lifx/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://cdn.shopify.com/s/files/1/0219/0638/files/LIFX_SuperColor_A21_Manual_US.pdf",
+          "checked": "2026-12-23",
+          "note": "The manual starts with signing in to the app. Matter models may not need it"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://lan.developer.lifx.com/docs/introduction",
+          "checked": "2026-12-23",
+          "note": "Published local protocol, plus Matter on most new models"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "LIFX publishes how to control its lights locally, and on/off, brightness and color keep working without the internet.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "strip",
+        "matter"
+      ]
+    },
+    {
+      "id": "wiz-lights",
+      "level": "line",
+      "brand": "WiZ",
+      "name": "Wi-Fi lights and plugs",
+      "models": [],
+      "ha_integration": "wiz",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 1,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/wiz/",
+          "checked": "2026-12-23",
+          "note": "Keep Allow local turned on in the WiZ app. It's on by default"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://faq.wizconnected.com/hc/en/7-wiz-v2/faq/515-3rd-party-sign-in",
+          "checked": "2026-12-23",
+          "note": "No sign-in needed, though the app creates an anonymous account in WiZ's cloud"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://www.macrumors.com/2023/04/26/wiz-smart-lights-apple-home-support/",
+          "checked": "2026-12-23",
+          "note": "Matter on newer models only"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Low cost, no sign-in, and works locally. Check for the Matter logo, because older models don't have it.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "plug",
+        "philips",
+        "signify",
+        "matter"
+      ]
+    },
+    {
+      "id": "meross-matter-homekit",
+      "level": "line",
+      "brand": "Meross",
+      "name": "Plugs and switches with Matter or HomeKit",
+      "models": [
+        "MSS115",
+        "MSS315"
+      ],
+      "ha_integration": "matter or homekit_controller",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.meross.com/en-gc/explore/meross-matter-plug-sale-on-Amazon/25",
+          "checked": "2026-12-23",
+          "note": "Meross says there is no cloud dependency"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://appleinsider.com/articles/21/08/04/meross-wi-fi-smart-plug-review-a-low-cost-way-into-homekit-automation",
+          "checked": "2026-12-23",
+          "note": "A reviewer found the app isn't needed with HomeKit"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.meross.com/en-gc/explore/meross-matter-plug-sale-on-Amazon/25",
+          "checked": "2026-12-23",
+          "note": "Matter or HomeKit, depending on the model"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Pairs directly with Home Assistant, with no Meross account. Look for the Matter or HomeKit logo on the box.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet",
+        "switch",
+        "power strip",
+        "matter",
+        "homekit"
+      ]
+    },
+    {
+      "id": "meross-wifi",
+      "level": "line",
+      "brand": "Meross",
+      "name": "Plugs and switches without Matter or HomeKit",
+      "models": [],
+      "ha_integration": "meross_lan (community)",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Medium",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 4,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/krahabb/meross_lan",
+          "checked": "2026-12-23",
+          "note": "The add-on talks to the device directly"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/krahabb/meross_lan",
+          "checked": "2026-12-23",
+          "note": "Normal setup uses the Meross app and account. There is a do-it-yourself way around it"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No open standard or published local API found"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Can run locally, but only with a community add-on. The Matter and HomeKit versions are a safer buy.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet",
+        "switch"
+      ]
+    },
+    {
+      "id": "august-wifi-smart-lock",
+      "level": "model",
+      "brand": "August",
+      "name": "Wi-Fi Smart Lock (4th gen)",
+      "models": [
+        "ASL-05",
+        "AUG-SL05"
+      ],
+      "ha_integration": "yalexs_ble or august",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/yalexs_ble/",
+          "checked": "2026-12-23",
+          "note": "Local over Bluetooth. Remote control uses August's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/yalexs_ble/",
+          "checked": "2026-12-23",
+          "note": "The key for local Bluetooth control comes from your August account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://support.august.com/en_us/setting-up-homekit-on-your-august-smart-lock-homekit-enabled-lock-SJMDUkA_f",
+          "checked": "2026-12-23",
+          "note": "Apple HomeKit"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Home Assistant can work this lock over Bluetooth, but it has to get a key from your August account first. The computer or a Bluetooth relay needs to be near the door.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "yale",
+        "homekit"
+      ]
+    },
+    {
+      "id": "yale-assure-lock-2",
+      "level": "model",
+      "brand": "Yale",
+      "name": "Assure Lock 2, Bluetooth or Wi-Fi version",
+      "models": [
+        "YRD420",
+        "YRD450"
+      ],
+      "ha_integration": "yalexs_ble or yale",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/yalexs_ble/",
+          "checked": "2026-12-23",
+          "note": "Local over Bluetooth. Remote control uses Yale's cloud"
+        },
+        "account_required": {
+          "value": "unknown",
+          "note": "Owners disagree on whether you can skip the account by using HomeKit"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.consumerreports.org/home-garden/door-locks/yale-assure-lock-2-smart-lock-review-a8409871680",
+          "checked": "2026-12-23",
+          "note": "Apple Home is built in"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Works locally over Bluetooth. For Home Assistant, the Z-Wave version is simpler because it doesn't need Yale's app or cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "august",
+        "homekit"
       ]
     }
   ]
