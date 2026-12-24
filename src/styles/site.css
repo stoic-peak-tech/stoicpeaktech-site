@@ -91,6 +91,15 @@ main.doc code{font-size:.92em;background:rgba(127,127,127,.15);padding:1px 6px;b
 .card .links li{margin:0}
 .card .links a{display:inline-block;padding:10px 0;font-weight:600}
 .closing{margin:0;font-size:18px}
+/* Guides: tables and callouts inside long-form pages */
+main.doc .table-scroll{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+main.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.5}
+main.doc th,main.doc td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+main.doc tbody tr:last-child>*{border-bottom:0}
+main.doc thead th{font-size:13px;color:var(--stone)}
+main.doc tbody th{font-weight:600}
+main.doc .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:22px 0}
+main.doc h2[id]{scroll-margin-top:84px}
 /* Dark mode: follows the visitor's system setting. Light styles above are unchanged. */
 @media (prefers-color-scheme: dark){
   :root{
