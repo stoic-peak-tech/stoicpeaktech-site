@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import data from '../../data/devices.json';
 import index from '../../../public/data/device-index.json';
 
+type History = { date: string; text: string; source: string };
 type Fact = { value: boolean | string; source?: string; checked?: string; note?: string };
 
 const title = "Smart Device Checker | Stoic Peak Tech";
@@ -26,6 +27,7 @@ const devices = [...data.devices]
   .sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, 'en', { sensitivity: 'base' }))
   .map((d) => ({
     ...d,
+    history: d.history as History[],
     search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
     factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
       label: factLabels[key] ?? key,
@@ -75,6 +77,9 @@ const updated = new Date(`${data.updated}T12:00:00Z`).toLocaleDateString('en-US'
           </dl>
           <p>{d.summary}</p>
           {d.video && <p>{d.video.note}</p>}
+          {d.history.map((h) => (
+            <p class="history"><strong>Worth knowing:</strong> {h.text} <a href={h.source} target="_blank" rel="noopener">Source<span class="sr"> for {d.name} history</span></a></p>
+          ))}
           <details>
             <summary>Why it got these answers</summary>
             <ul>

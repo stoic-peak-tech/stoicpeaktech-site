@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "updated": "2026-12-23",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -367,6 +367,534 @@
         "hvac",
         "heating",
         "cooling"
+      ]
+    },
+    {
+      "id": "ring-doorbells-cameras",
+      "level": "line",
+      "brand": "Ring",
+      "name": "Doorbells and cameras",
+      "models": [],
+      "ha_integration": "ring",
+      "verdicts": {
+        "offline": "No",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 10,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/ring/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant's Ring integration has no local connection"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/ring/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": true,
+          "source": "https://ring.com/gb/en/support/articles/lw54x/comparing-ring-home-plans",
+          "checked": "2026-12-23",
+          "note": "Live view and alerts are free, but recordings need a paid plan"
+        }
+      },
+      "summary": "Live view and alerts work without a plan. Saved recordings don't, and everything goes through Ring's cloud.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "No",
+        "note": "Recordings go to Ring's cloud.",
+        "sources": [
+          "https://ring.com/gb/en/support/articles/lw54x/comparing-ring-home-plans"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "video doorbell",
+        "camera",
+        "security",
+        "amazon"
+      ]
+    },
+    {
+      "id": "google-nest-doorbells-cameras",
+      "level": "line",
+      "brand": "Google Nest",
+      "name": "Doorbells and cameras",
+      "models": [],
+      "ha_integration": "nest",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 9,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/nest/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/nest/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": "partly",
+          "source": "https://support.google.com/googlehome/answer/9681538",
+          "checked": "2026-12-23",
+          "note": "Without a plan you get a few hours of event clips, depending on the model"
+        }
+      },
+      "summary": "Keeps only a few hours of clips without a paid plan. Connecting it to Home Assistant takes a one-time $5 fee to Google and a long setup.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "No",
+        "note": "Recordings go to Google's cloud. Many models hold up to an hour of events during an outage, then upload and delete them.",
+        "sources": [
+          "https://support.google.com/googlehome/answer/9242083"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "video doorbell",
+        "camera",
+        "security",
+        "nest cam"
+      ]
+    },
+    {
+      "id": "google-nest-learning-thermostat-4",
+      "level": "model",
+      "brand": "Google Nest",
+      "name": "Learning Thermostat (4th gen)",
+      "models": [],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://9to5google.com/2024/08/06/nest-learning-thermostat-google-home-app-matter/",
+          "checked": "2026-12-23",
+          "note": "Basic control works over Matter"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://store.google.com/us/product/nest_learning_thermostat_4th_gen_specs",
+          "checked": "2026-12-23",
+          "note": "Setup requires the Google Home app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://store.google.com/us/product/nest_learning_thermostat_4th_gen_specs",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Matter gives Home Assistant basic local control, but you need Google's app to set it up. Older Nest thermostats don't have Matter.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2025-10-25",
+          "text": "Google ended support for the 1st and 2nd gen Nest Learning Thermostats.",
+          "source": "https://www.techadvisor.com/article/2420822/google-nest-thermostat-4th-gen-price-release-features.html"
+        }
+      ],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "matter"
+      ]
+    },
+    {
+      "id": "blink-cameras",
+      "level": "line",
+      "brand": "Blink",
+      "name": "Cameras and doorbells",
+      "models": [],
+      "ha_integration": "blink",
+      "verdicts": {
+        "offline": "No",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/blink/manifest.json",
+          "checked": "2026-12-23",
+          "note": "Home Assistant connects through Blink's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/blink/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://support.blinkforhome.com/faq-sync-module-2",
+          "checked": "2026-12-23",
+          "note": "A Sync Module 2 with a USB drive saves clips without a plan"
+        }
+      },
+      "summary": "You can save clips at home without a plan, but Blink says its cameras need an always-on internet connection.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With extra hardware",
+        "note": "Clips save to a USB drive in a Sync Module 2 when you don't have a plan. With a plan, they go to Blink's cloud.",
+        "sources": [
+          "https://support.blinkforhome.com/faq-sync-module-2"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "amazon"
+      ]
+    },
+    {
+      "id": "arlo-cameras",
+      "level": "line",
+      "brand": "Arlo",
+      "name": "Cameras and doorbells",
+      "models": [],
+      "ha_integration": "aarlo (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 9,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/twrecked/hass-aarlo",
+          "checked": "2026-12-23",
+          "note": "The community add-on signs in to Arlo's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/twrecked/hass-aarlo",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": "partly",
+          "source": "https://community.arlo.com/t5/Arlo-Secure/Arlo-Subscription-Vs-Local-Storage/m-p/2447968",
+          "checked": "2026-12-23",
+          "note": "Owners report local recording without a plan, but only through a hub and with limits"
+        }
+      },
+      "summary": "Some models can record to a hub at home. The rest depend on Arlo's cloud, and there's no official Home Assistant integration.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With extra hardware",
+        "note": "Only cameras connected directly to an Arlo hub with storage can record at home, according to owners on Arlo's forum.",
+        "sources": [
+          "https://community.arlo.com/t5/Arlo-Ultra/Power-WiFi-internet-outage-recording/m-p/1754907"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security"
+      ]
+    },
+    {
+      "id": "wyze-cameras",
+      "level": "line",
+      "brand": "Wyze",
+      "name": "Cameras",
+      "models": [],
+      "ha_integration": "docker-wyze-bridge (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/mrlt8/docker-wyze-bridge",
+          "checked": "2026-12-23",
+          "note": "The community bridge streams locally, but says cameras will probably stop after a while without the cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/mrlt8/docker-wyze-bridge",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://support.wyze.com/hc/en-us/articles/32776621952539-Is-24-7-Local-Recording-going-away",
+          "checked": "2026-12-23",
+          "note": "A microSD card records around the clock without a plan"
+        }
+      },
+      "summary": "Records to a microSD card with no plan, but the app and live view depend on Wyze's cloud.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "The card stays in the camera, so a thief who takes the camera takes the video too.",
+        "sources": [
+          "https://support.wyze.com/hc/en-us/articles/7372980709275"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "camera",
+        "wyze cam",
+        "security"
+      ]
+    },
+    {
+      "id": "reolink-cameras",
+      "level": "line",
+      "brand": "Reolink",
+      "name": "Wired and plug-in cameras",
+      "models": [],
+      "ha_integration": "reolink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/reolink/",
+          "checked": "2026-12-23"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/reolink/",
+          "checked": "2026-12-23",
+          "note": "Some owners say the app pushes you toward an account during setup"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://support.reolink.com/hc/en-us/articles/900000617826-Which-Reolink-Products-Support-CGI_RTSP_ONVIF/",
+          "checked": "2026-12-23",
+          "note": "RTSP and ONVIF, on models that support them"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/reolink/",
+          "checked": "2026-12-23"
+        }
+      },
+      "summary": "Works fully on your own network with no account or plan, and Reolink authorizes the Home Assistant integration. Battery cameras need a Reolink hub or recorder for that, and the 4G models don't support it.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "Yes",
+        "note": "Records to a microSD card or a Reolink recorder.",
+        "sources": [
+          "https://support.reolink.com/hc/en-us/articles/900000599163"
+        ],
+        "checked": "2026-12-23"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "nvr",
+        "poe"
+      ]
+    },
+    {
+      "id": "ecobee-thermostats",
+      "level": "line",
+      "brand": "ecobee",
+      "name": "Smart thermostats with HomeKit",
+      "models": [],
+      "ha_integration": "homekit_controller or ecobee",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-23",
+          "note": "Local through HomeKit. Home Assistant's ecobee integration uses the cloud and offers more features. Restart report: community.home-assistant.io/t/711817"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/the-difference-of-an-ecobee-thermostat-integration-via-the-cloud-vs-local/386116",
+          "checked": "2026-12-23",
+          "note": "An owner reports needing to register it before HomeKit pairing works"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-23",
+          "note": "Apple HomeKit"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Pairs with Home Assistant locally through HomeKit, with basic controls. The full set of features goes through ecobee's cloud. One owner reports it needs the internet again after a restart.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "homekit"
+      ]
+    },
+    {
+      "id": "honeywell-total-connect-comfort",
+      "level": "line",
+      "brand": "Honeywell Home",
+      "name": "Thermostats that use Total Connect Comfort",
+      "models": [],
+      "ha_integration": "honeywell",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/honeywell/",
+          "checked": "2026-12-23",
+          "note": "Home Assistant says it offers no local control"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/honeywell/",
+          "checked": "2026-12-23"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "note": "No published local control found"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "You can set it at the wall, but app and Home Assistant control go through the company's cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "resideo",
+        "wi-fi 9000"
+      ]
+    },
+    {
+      "id": "honeywell-x8s",
+      "level": "model",
+      "brand": "Honeywell Home",
+      "name": "X8S Smart Thermostat",
+      "models": [
+        "X8S"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://docs.honeywellhome.com/x8s-iug/Features.htm",
+          "checked": "2026-12-23",
+          "note": "Matter pairing starts at the thermostat"
+        },
+        "account_required": {
+          "value": "unknown",
+          "note": "Not confirmed whether Matter works without the company's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://docs.honeywellhome.com/x8s-iug/Features.htm",
+          "checked": "2026-12-23",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false
+        }
+      },
+      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "resideo",
+        "matter"
       ]
     }
   ]
