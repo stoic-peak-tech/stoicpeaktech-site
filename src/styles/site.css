@@ -41,6 +41,11 @@ h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.01em}
 .card li{margin:5px 0}
 .note{font-size:14px;color:var(--stone);margin-top:16px}
 .band{background:#ece7dd;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tool{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:22px;padding:28px;border-radius:10px;background:#3f6b6b;color:#fff}
+.tool h3{margin:0 0 6px;font-size:21px}
+.tool p{margin:0;max-width:62ch}
+.tool .btn{flex:none;background:#f7f4ef;color:#22262b}
+.tool .btn:hover{background:#fff}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
 .step{counter-increment:s}
 .step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:12px}
@@ -65,7 +70,13 @@ form .btn{margin-top:22px;border:0}
 footer{background:var(--ink);color:#c9c4ba;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#e8e3d9}
+@media(max-width:920px){
+  nav a{margin-left:15px;font-size:14px}
+  nav a.cta{padding:9px 12px}
+}
 @media(max-width:760px){
+  .tool{display:block}
+  .tool .btn{margin-top:18px}
   nav a:not(.cta){display:none}
   .grid,.steps,.about,.row{grid-template-columns:1fr}
   .hero{padding:60px 0 54px}
