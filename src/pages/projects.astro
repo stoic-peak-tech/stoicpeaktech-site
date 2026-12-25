@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const title = "Projects | Stoic Peak Tech";
 const description =
-  "Software released by Stoic Peak Tech: Minty View, an Apple TV app for Home Assistant, MintyLink, a browser extension that removes tracking parameters from copied links, and Quick Timer, a Home Assistant auto-off blueprint.";
+  "Software released by Stoic Peak Tech: Minty View, an Apple TV app for Home Assistant, MintyLink, a browser extension that removes tracking parameters from copied links, Smart Device Checker, a browser extension that checks smart home products before you buy, and Quick Timer, a Home Assistant auto-off blueprint.";
 
 type Link = { label: string; href: string; internal?: boolean };
 type Project = {
@@ -40,6 +40,20 @@ const projects: Project[] = [
       { label: "MintyLink on Firefox Add-ons", href: "https://addons.mozilla.org/en-US/firefox/addon/mintylink/" },
       { label: "MintyLink on Chrome Web Store", href: "https://chromewebstore.google.com/detail/ofiifokhgagjipcecifomkgblgmikfgd" },
       { label: "MintyLink source on GitHub", href: "https://github.com/stoic-peak-tech/mintylink" },
+    ],
+  },
+  {
+    kind: "Browser extension",
+    name: "Smart Device Checker",
+    summary:
+      "Checks a smart home product while you're looking at it in an online store. It tells you if the product works offline, how locked in you'd be, and if it works with Home Assistant.",
+    status: "Free. It reads a page only when you click the button, makes no network requests and collects no data.",
+    note: "Chrome and Firefox versions are on the way. It is independent and not affiliated with Home Assistant, any store or any device maker.",
+    links: [
+      { label: "Smart Device Checker on Edge Add-ons", href: "https://microsoftedge.microsoft.com/addons/detail/smart-device-checker/habdikhgbmobgmmndlnepljpofananja" },
+      { label: "Use the checker on this site", href: "/smart-home/device-checker/", internal: true },
+      { label: "Smart Device Checker privacy policy", href: "/smart-home/device-checker/privacy/", internal: true },
+      { label: "Smart Device Checker code on GitHub", href: "https://github.com/stoic-peak-tech/smart-device-checker" },
     ],
   },
   {
