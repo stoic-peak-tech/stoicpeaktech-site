@@ -26,6 +26,19 @@ function answer(f: Fact): string {
   return f.source ? text : `${text} (not confirmed yet)`;
 }
 
+type Alternatives = { ids: string[]; note?: string };
+
+/** Similar products with low lock-in. The build stops if a suggestion no longer deserves its place. */
+function alternatives(id: string, points: number, a?: Alternatives) {
+  return a?.ids.map((other) => {
+    const d = data.devices.find((x) => x.id === other);
+    if (!d || d.verdicts.lock_in !== 'Low' || d.lock_in_points >= points) {
+      throw new Error(`${id} suggests ${other}, which is missing or doesn't have low lock-in.`);
+    }
+    return { id: d.id, label: `${d.brand} ${d.name}`, points: d.lock_in_points };
+  });
+}
+
 const devices = [...data.devices]
   .sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, 'en', { sensitivity: 'base' }))
   .map((d) => ({
@@ -33,6 +46,8 @@ const devices = [...data.devices]
     history: d.history as History[],
     setup: d.setup as Setup,
     security: d.security as Security,
+    instead: alternatives(d.id, d.lock_in_points, 'alternatives' in d ? (d.alternatives as Alternatives) : undefined),
+    insteadNote: 'alternatives' in d ? (d.alternatives as Alternatives).note : undefined,
     search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
     factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
       label: factLabels[key] ?? key,
@@ -102,6 +117,15 @@ const updated = longDate(data.updated);
           {d.history.map((h) => (
             <p class="history"><strong>Worth knowing:</strong> {h.text} <a href={h.source} target="_blank" rel="noopener">Source<span class="sr"> for {d.name} history</span></a></p>
           ))}
+          {d.instead && (
+            <div class="instead">
+              <h4>Similar, with less lock-in</h4>
+              <ul>
+                {d.instead.map((a) => <li><a href={`#${a.id}`}>{a.label}</a> <span class="pts">({a.points}&nbsp;of&nbsp;10)</span></li>)}
+              </ul>
+              {d.insteadNote && <p class="note">{d.insteadNote}</p>}
+            </div>
+          )}
           <details>
             <summary>Why it got these answers</summary>
             <ul>
@@ -177,7 +201,8 @@ const updated = longDate(data.updated);
       <p><strong>Checked by hand</strong> means I looked up that device and listed the sources.</p>
       <p><strong>From the open device lists</strong> means the answer comes from the standard it uses. Zigbee and Z-Wave devices can pair directly with Home Assistant, with no company cloud or account. You need a Zigbee or Z-Wave radio, and if you use the maker's own hub or app instead, its rules apply. I haven't checked these for subscriptions.</p>
       <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. The Z-Wave pairing steps come from Z-Wave JS too. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
-      <p>Commission never affects an answer. There are no affiliate links on this page.</p>
+      <p><strong>Similar, with less lock-in</strong> lists products of the same kind that I've checked and that have low lock-in. I pick them by hand from the answers here. It isn't a review of how well they work, so check that one fits your home before you buy.</p>
+      <p>Commission never affects an answer or a suggestion. There are no affiliate links on this page.</p>
     </div>
     <dl class="facts">
       <dt>Smart control needs their cloud</dt><dd>4 points, or 2 if only partly</dd>
@@ -397,6 +422,12 @@ const updated = longDate(data.updated);
     input.addEventListener('focus', load, { once: true });
     input.addEventListener('input', () => {
       if (!rows) load();
+      update();
+    });
+    // A suggested card may be hidden by the search, so clear the search before jumping to it.
+    devices.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element) || !e.target.closest('.instead a') || !input.value) return;
+      input.value = '';
       update();
     });
     // A link like #find=zen71 opens the page with that search filled in.

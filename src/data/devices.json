@@ -379,6 +379,12 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-cameras"
+        ],
+        "note": "Look at Reolink's wired doorbells. They have one camera, not two."
       }
     },
     {
@@ -503,6 +509,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "ecobee-thermostats",
+          "honeywell-x8s"
+        ],
+        "note": "Ask your installer first, because some Trane systems need a Trane thermostat. The X8S needs a C-wire, so check your wiring first."
       }
     },
     {
@@ -585,6 +598,13 @@
         "checked": "2026-12-23",
         "updates": "Ring lists an end date for each model. If you buy new from Ring or Amazon, it promises at least four years from that day.",
         "updates_source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-cameras",
+          "tapo-cameras"
+        ],
+        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
       }
     },
     {
@@ -666,6 +686,13 @@
         "checked": "2026-12-23",
         "updates": "Google promises at least five years from when it starts selling a model in the US, and lists an end date for each one.",
         "updates_source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-cameras",
+          "tapo-cameras"
+        ],
+        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
       }
     },
     {
@@ -808,6 +835,13 @@
         "checked": "2026-12-23",
         "updates": "Blink lists an end date for each model, and some older ones have already ended. If you buy new from Amazon, it promises at least four years from that day.",
         "updates_source": "https://support.blinkforhome.com/en_GB/blink-device-software-security-updates"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-cameras",
+          "tapo-cameras"
+        ],
+        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
       }
     },
     {
@@ -876,6 +910,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-cameras",
+          "tapo-cameras"
+        ],
+        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
       }
     },
     {
@@ -944,6 +985,12 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "tapo-cameras",
+          "reolink-cameras"
+        ]
       }
     },
     {
@@ -1159,6 +1206,14 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "honeywell-x8s",
+          "ecobee-thermostats",
+          "google-nest-thermostat-2020"
+        ],
+        "note": "The X8S needs a C-wire, so check your wiring first."
       }
     },
     {
@@ -1374,6 +1429,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "tp-link-kasa-tapo-matter",
+          "meross-matter-homekit",
+          "shelly-wifi"
+        ]
       }
     },
     {
@@ -1846,6 +1908,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "meross-matter-homekit",
+          "amazon-basics-matter-plug",
+          "tp-link-kasa-tapo-matter"
+        ]
       }
     },
     {
@@ -2054,6 +2123,14 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "schlage-be469",
+          "yale-assure-lock-2",
+          "kwikset-halo-select"
+        ],
+        "note": "The Schlage needs a Z-Wave radio. The Halo Select needs a Thread border router to run locally."
       }
     },
     {
@@ -2186,6 +2263,14 @@
         "checked": "2026-12-23",
         "updates": "Schlage has a way to report security problems and says it issues fixes. No promised end date found.",
         "updates_source": "https://us.allegion.com/home/solutions/cybersecurity"
+      },
+      "alternatives": {
+        "ids": [
+          "schlage-be469",
+          "schlage-encode-plus",
+          "yale-assure-lock-2"
+        ],
+        "note": "The Z-Wave deadbolt needs a Z-Wave radio."
       }
     },
     {
@@ -2403,6 +2488,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "leviton-decora-wifi-2nd-gen",
+          "lutron-caseta",
+          "tp-link-kasa-tapo-matter"
+        ]
       }
     },
     {
@@ -2588,6 +2680,13 @@
         "checked": "2026-12-23",
         "updates": "Govee publishes security notices. No promised end date found.",
         "updates_source": "https://shiftdelete.net/en/govee-smart-home-flaws-37-million-devices-cve-2026-127225"
+      },
+      "alternatives": {
+        "ids": [
+          "amazon-basics-matter-plug",
+          "meross-matter-homekit",
+          "tp-link-kasa-tapo-matter"
+        ]
       }
     },
     {
@@ -2713,6 +2812,13 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      },
+      "alternatives": {
+        "ids": [
+          "amazon-basics-matter-plug",
+          "meross-matter-homekit",
+          "tp-link-kasa-tapo-matter"
+        ]
       }
     },
     {
