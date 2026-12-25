@@ -170,6 +170,7 @@ const updated = longDate(data.updated);
       <h2 id="moving">Moving a device from another hub</h2>
       <p><strong>Z-Wave:</strong> remove it from the old hub before you add it to Home Assistant. It can't join a new hub while it still belongs to the old one. If the old hub is gone, Home Assistant can do the removal: go to Settings, Connectivity, Z-Wave, Options, and next to "Remove foreign device" choose Remove, then Start exclusion. Then do the device's removal step.</p>
       <p><strong>Zigbee:</strong> reset the device, then start adding a device in Home Assistant. The reset clears its old hub.</p>
+      <p><strong>Matter:</strong> it can belong to more than one system at a time. In the app it's in now, look for a setting to share it or link another Matter app. That gives you a new code to use in Home Assistant. If the old app is gone, reset the device and use the code printed on it. Devices that use Thread also need a Thread border router.</p>
       <p><strong>Wi-Fi:</strong> there's usually nothing to remove. Add its integration in Home Assistant using the setup page linked on its card.</p>
       <p><a href="https://www.home-assistant.io/integrations/zwave_js/" target="_blank" rel="noopener">Home Assistant's Z-Wave guide</a> and <a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener">Zigbee guide</a> have the full steps.</p>
       <h2>Two kinds of answers</h2>

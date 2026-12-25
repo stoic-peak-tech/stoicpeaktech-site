@@ -1,6 +1,6 @@
 {
-  "version": "0.4",
-  "updated": "2026-12-24",
+  "version": "0.5",
+  "updated": "2026-12-25",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -58,7 +58,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "Not checked against a vendor page"
+          "source": "https://www.zigbee2mqtt.io/devices/S31ZB.html",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Zigbee plug that works without SONOFF's app or hub. Needs a Zigbee radio.",
@@ -113,6 +115,8 @@
         },
         "account_required": {
           "value": false,
+          "source": "https://www.home-assistant.io/integrations/zwave_js/",
+          "checked": "2026-12-25",
           "note": "It pairs directly over Z-Wave"
         },
         "no_open_standard_or_local_api": {
@@ -123,7 +127,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "Not checked against a vendor page"
+          "source": "https://www.home-assistant.io/integrations/zwave_js/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Z-Wave lock with a keypad. Needs a Z-Wave radio.",
@@ -197,7 +203,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "Not checked against a vendor page"
+          "source": "https://docs-local.appbond.com/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "The maker documents a local API that needs no internet connection.",
@@ -239,10 +247,8 @@
         "lock_in": "Low",
         "home_assistant": "Locally"
       },
-      "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -251,7 +257,10 @@
           "note": "Only on models with LAN Control switched on"
         },
         "account_required": {
-          "value": "unknown"
+          "value": true,
+          "source": "https://www.androidpolice.com/govee-smart-plug-review/",
+          "checked": "2026-12-25",
+          "note": "You turn on LAN Control in the Govee Home app. A reviewer setting up a Govee plug had to create an account there"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -261,7 +270,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "Not checked against a vendor page"
+          "source": "https://app-h5.govee.com/user-manual/wlan-guide",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Works locally after LAN Control is turned on in the Govee app. Not every Govee light has it, and some features still need the cloud.",
@@ -401,11 +412,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published documentation found from Dyson"
+          "source": "https://github.com/cmgrayb/hass-dyson",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "Not checked against a vendor page"
+          "source": "https://github.com/cmgrayb/hass-dyson",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Can run locally through a community add-on. Dyson does not support that, so an update could break it.",
@@ -458,7 +473,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No documented local API found"
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/nexia/manifest.json",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": false,
@@ -516,7 +533,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://www.home-assistant.io/integrations/ring/",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": true,
@@ -595,7 +614,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://www.home-assistant.io/integrations/nest/",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": "partly",
@@ -681,7 +702,10 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://9to5google.com/2024/08/06/nest-learning-thermostat-google-home-app-matter/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Matter gives Home Assistant basic local control, but you need Google's app to set it up. Older Nest thermostats don't have Matter.",
@@ -743,7 +767,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/blink/manifest.json",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": false,
@@ -812,7 +838,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://github.com/twrecked/hass-aarlo",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": "partly",
@@ -878,7 +906,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://github.com/mrlt8/docker-wyze-bridge",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
           "value": false,
@@ -1035,7 +1065,10 @@
           "note": "Apple HomeKit"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Pairs with Home Assistant locally through HomeKit, with basic controls. The full set of features goes through ecobee's cloud. One owner reports it needs the internet again after a restart.",
@@ -1093,10 +1126,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No published local control found"
+          "source": "https://www.home-assistant.io/integrations/honeywell/",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://blog.supplyhouse.com/5-ways-to-make-your-life-easier-with-honeywell-total-connect/",
+          "checked": "2026-12-25",
+          "note": "A thermostat seller says the service and app are free"
         }
       },
       "summary": "You can set it at the wall, but app and Home Assistant control go through the company's cloud.",
@@ -1137,10 +1175,8 @@
         "lock_in": "Low",
         "home_assistant": "Locally"
       },
-      "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -1149,8 +1185,10 @@
           "note": "Matter pairing starts at the thermostat"
         },
         "account_required": {
-          "value": "unknown",
-          "note": "Not confirmed whether Matter works without the company's app"
+          "value": true,
+          "source": "https://www.matteralpha.com/review/honeywell-home-x8s-smart-thermostat-review",
+          "checked": "2026-12-25",
+          "note": "A reviewer had to set up the First Alert app before the thermostat would give a Matter code"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -1159,10 +1197,13 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://docs.honeywellhome.com/x8s-iug/Features.htm",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
-      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only.",
+      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only, and set it up in the First Alert app first.",
       "owner_review": null,
       "history": [],
       "keywords": [
@@ -1222,7 +1263,10 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Look for the Matter logo on the box. You can set these up without TP-Link's app, though Matter alone gives you fewer features.",
@@ -1283,10 +1327,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No open standard or published local API found"
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tplink/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Works locally, but newer models need a TP-Link account to unlock it. You may also have to turn on Third-Party Compatibility in the app.",
@@ -1360,7 +1409,10 @@
           "note": "Published local API"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/shelly/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Set it up and run it from a web browser on your own network. No cloud or account needed.",
@@ -1432,7 +1484,10 @@
           "note": "Matter. The lights also use Zigbee, so they can work without the bridge"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/hue/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Runs locally, and Philips says the lights stay under your control when the internet is down. The bulbs can also move to another Zigbee hub.",
@@ -1503,7 +1558,10 @@
           "note": "Works with Apple Home. The switches talk to the hub over Lutron's own wireless system"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/lutron_caseta/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Switches and remotes keep working without the internet, and so does Home Assistant. You need Lutron's hub and an account to set it up.",
@@ -1564,7 +1622,10 @@
           "note": "Published local protocol, plus Matter on most new models"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/lifx/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "LIFX publishes how to control its lights locally, and on/off, brightness and color keep working without the internet.",
@@ -1624,7 +1685,10 @@
           "note": "Matter on newer models only"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/wiz/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Low cost, no sign-in, and works locally. Check for the Matter logo, because older models don't have it.",
@@ -1689,7 +1753,10 @@
           "note": "Matter or HomeKit, depending on the model"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.meross.com/en-gc/explore/meross-matter-plug-sale-on-Amazon/25",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Pairs directly with Home Assistant, with no Meross account. Look for the Matter or HomeKit logo on the box.",
@@ -1749,10 +1816,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No open standard or published local API found"
+          "source": "https://github.com/krahabb/meross_lan",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://github.com/krahabb/meross_lan",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Can run locally, but only with a community add-on. The Matter and HomeKit versions are a safer buy.",
@@ -1813,7 +1885,10 @@
           "note": "Apple HomeKit"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/yalexs_ble/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Home Assistant can work this lock over Bluetooth, but it has to get a key from your August account first. The computer or a Bluetooth relay needs to be near the door.",
@@ -1871,7 +1946,9 @@
         },
         "account_required": {
           "value": "unknown",
-          "note": "Owners disagree on whether you can skip the account by using HomeKit"
+          "source": "https://pdf.lowes.com/productdocuments/a2817608-e124-48fc-b7d0-8a890cc0c31a/66150222.pdf",
+          "checked": "2026-12-25",
+          "note": "Yale's guide says to create one. Some buyers say they paired it with Apple Home without one"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -1880,7 +1957,10 @@
           "note": "Apple Home is built in"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/yalexs_ble/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Works locally over Bluetooth. For Home Assistant, the Z-Wave version is simpler because it doesn't need Yale's app or cloud.",
@@ -1938,10 +2018,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No open standard or published local control found"
+          "source": "https://github.com/explosivo22/kwikset-ha",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.target.com/p/-/A-87464750",
+          "checked": "2026-12-25",
+          "note": "The Target listing for the Halo Touch says it needs no subscription"
         }
       },
       "summary": "The keypad and key work at the door, but app and Home Assistant control go through Kwikset's cloud. The newer Halo Select has Matter.",
@@ -2005,7 +2090,10 @@
           "note": "Matter over Thread"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.kwikset.com/halo-select",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Can run locally over Matter, but you give up some features that only work over Wi-Fi. You also need a Thread border router, and some owners report trouble pairing.",
@@ -2065,10 +2153,15 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "note": "No open standard or published local control found"
+          "source": "https://www.home-assistant.io/integrations/schlage/",
+          "checked": "2026-12-25",
+          "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://www.reviews.org/home-security/schlage-encode-smart-wifi-deadbolt-review/",
+          "checked": "2026-12-25",
+          "note": "A reviewer says there's no monthly cost"
         }
       },
       "summary": "The keypad works at the door, but app and Home Assistant control stop when the internet or Schlage's service is down. The Encode Plus and the Z-Wave Connect lock are better for local control.",
@@ -2120,18 +2213,21 @@
         },
         "account_required": {
           "value": false,
-          "source": "https://community.home-assistant.io/t/schlage-encode-plus/413694",
-          "checked": "2026-12-23",
-          "note": "Owners pair it straight to Apple Home"
+          "source": "https://kc.allegion.com/kb/article/can-you-use-the-encode-plus-express-mode-feature-without-an-apple-home-hub",
+          "checked": "2026-12-25",
+          "note": "Schlage says you can pair it with Apple HomeKit without its own app"
         },
         "no_open_standard_or_local_api": {
           "value": false,
-          "source": "https://community.home-assistant.io/t/schlage-encode-plus/413694",
-          "checked": "2026-12-23",
+          "source": "https://kc.allegion.com/kb/article/how-to-pair-my-schlage-encode-plus-smart-lock-with-apple-homekit",
+          "checked": "2026-12-25",
           "note": "Apple HomeKit. It doesn't have Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://community.home-assistant.io/t/schlage-encode-plus-in-apple-home-w-homekey-and-home-assistant/684159",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Works locally through Apple HomeKit, including over Thread. Getting it into both Apple Home and Home Assistant takes some extra work.",
@@ -2206,7 +2302,10 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://leviton.com/products/residential/smart-lighting/matter",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Works locally over Matter. You may need Leviton's app and an account first, to install the update that adds it.",
@@ -2277,7 +2376,10 @@
           "note": "Leviton says it won't add Matter to these"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://apps.apple.com/us/app/my-leviton/id1133724539",
+          "checked": "2026-12-25",
+          "note": "Leviton's app is free, and its listing mentions no paid plan"
         }
       },
       "summary": "The switch works at the wall, but smart control goes through Leviton's cloud. The model number starts with DW. Look for the 2nd generation instead.",
@@ -2440,15 +2542,19 @@
         },
         "account_required": {
           "value": true,
-          "source": "https://community.home-assistant.io/t/govee-integration/228516?page=56",
-          "checked": "2026-12-23"
+          "source": "https://www.androidpolice.com/govee-smart-plug-review/",
+          "checked": "2026-12-25",
+          "note": "A reviewer had to create one to get started"
         },
         "no_open_standard_or_local_api": {
           "value": true,
+          "source": "https://app-h5.govee.com/user-manual/wlan-guide",
+          "checked": "2026-12-25",
           "note": "Govee's local control covers lights. None found for these plugs"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
         }
       },
       "summary": "The button on the plug works, but smart control goes through Govee's cloud. A plug with Matter, Zigbee or Z-Wave is a better pick.",
@@ -2520,7 +2626,10 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://9to5google.com/2023/04/18/nest-thermostat-matter-update/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "Matter gives Home Assistant basic local control, but you have to set it up in Google Home first.",
@@ -2581,7 +2690,8 @@
           "note": "Works only with Alexa. It has no Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
         }
       },
       "summary": "Made to work only with Alexa. The cheaper Amazon Basics plug with Matter works with Home Assistant locally.",
@@ -2620,9 +2730,7 @@
         "home_assistant": "Locally"
       },
       "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -2630,8 +2738,10 @@
           "checked": "2026-12-23"
         },
         "account_required": {
-          "value": "unknown",
-          "note": "Not confirmed whether you can skip the Alexa app"
+          "value": false,
+          "source": "https://9to5mac.com/2026/07/25/the-amazon-basics-matter-plug-delivers-apple-home-control-for-under-10/",
+          "checked": "2026-12-25",
+          "note": "A reviewer added it to Apple Home without a separate Amazon app"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2640,7 +2750,10 @@
           "note": "Matter"
         },
         "core_features_need_subscription": {
-          "value": false
+          "value": false,
+          "source": "https://9to5mac.com/2026/07/25/the-amazon-basics-matter-plug-delivers-apple-home-control-for-under-10/",
+          "checked": "2026-12-25",
+          "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
       "summary": "A low-cost plug that works locally with any Matter hub, including Home Assistant. Look for the Matter logo, because older Amazon Basics plugs work only with Alexa.",
