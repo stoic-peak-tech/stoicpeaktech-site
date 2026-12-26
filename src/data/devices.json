@@ -1,6 +1,6 @@
 {
-  "version": "0.5",
-  "updated": "2026-12-25",
+  "version": "0.6",
+  "updated": "2026-12-26",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -382,9 +382,88 @@
       },
       "alternatives": {
         "ids": [
+          "reolink-battery-doorbell-2nd-gen",
           "reolink-cameras"
         ],
-        "note": "Look at Reolink's wired doorbells. They have one camera, not two."
+        "note": "Reolink's doorbells have one camera, not two."
+      }
+    },
+    {
+      "id": "eufy-doorbell-c30",
+      "level": "model",
+      "brand": "eufy",
+      "name": "Video Doorbell C30",
+      "models": [
+        "T8224"
+      ],
+      "ha_integration": "eufy_event_gateway (community: Eufy Mega Security)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 6,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/mscodemonkey/eufy-mega-security/blob/HEAD/docs/MEGA_PLATFORM.md",
+          "checked": "2026-12-26",
+          "note": "Sign-in, ring and motion events need eufy's cloud and Google's push service. Live video runs on the home network, but uses keys from the cloud that expire. Offline behavior is not documented"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-26"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-26",
+          "note": "The project says eufy's protocols are undocumented and can change without notice"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.eufy.com/products/t8224111",
+          "checked": "2026-12-26",
+          "note": "A microSD card records without a plan"
+        }
+      },
+      "summary": "Records to a microSD card with no plan. In Home Assistant, the community add-on still treats it as experimental, and ring and motion events depend on eufy's cloud.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "Recordings are stored on a microSD card in the doorbell. Pictures sent with alerts may pass through eufy's cloud.",
+        "sources": [
+          "https://www.eufy.com/uk/blogs/video-doorbell/video-doorbell-no-subscription",
+          "https://github.com/mscodemonkey/eufy-mega-security/blob/HEAD/docs/MEGA_PLATFORM.md"
+        ],
+        "checked": "2026-12-26"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "battery",
+        "wireless"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Eufy Mega Security (community)",
+            "url": "https://github.com/mscodemonkey/eufy-mega-security"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-battery-doorbell-2nd-gen"
+        ]
       }
     },
     {
@@ -601,10 +680,11 @@
       },
       "alternatives": {
         "ids": [
+          "reolink-battery-doorbell-2nd-gen",
           "reolink-cameras",
           "tapo-cameras"
         ],
-        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
+        "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
       }
     },
     {
@@ -689,10 +769,11 @@
       },
       "alternatives": {
         "ids": [
+          "reolink-battery-doorbell-2nd-gen",
           "reolink-cameras",
           "tapo-cameras"
         ],
-        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
+        "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
       }
     },
     {
@@ -838,10 +919,11 @@
       },
       "alternatives": {
         "ids": [
+          "reolink-battery-doorbell-2nd-gen",
           "reolink-cameras",
           "tapo-cameras"
         ],
-        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
+        "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
       }
     },
     {
@@ -913,10 +995,11 @@
       },
       "alternatives": {
         "ids": [
+          "reolink-battery-doorbell-2nd-gen",
           "reolink-cameras",
           "tapo-cameras"
         ],
-        "note": "For a doorbell, look at Reolink's wired models. We haven't checked a battery doorbell we can suggest yet."
+        "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
       }
     },
     {
@@ -989,7 +1072,8 @@
       "alternatives": {
         "ids": [
           "tapo-cameras",
-          "reolink-cameras"
+          "reolink-cameras",
+          "reolink-battery-doorbell-2nd-gen"
         ]
       }
     },
@@ -1031,7 +1115,7 @@
           "checked": "2026-12-23"
         }
       },
-      "summary": "Works fully on your own network with no account or plan, and Reolink authorizes the Home Assistant integration. Battery cameras need a Reolink hub or recorder for that, and the 4G models don't support it.",
+      "summary": "Works fully on your own network with no account or plan, and Reolink authorizes the Home Assistant integration. Most battery cameras need a Reolink hub or recorder for that, and the 4G models don't support it.",
       "owner_review": null,
       "history": [
         {
@@ -1076,6 +1160,77 @@
           "CVE-2021-40407"
         ],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "reolink-battery-doorbell-2nd-gen",
+      "level": "model",
+      "brand": "Reolink",
+      "name": "Battery Video Doorbell (2nd Gen)",
+      "models": [],
+      "ha_integration": "reolink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 1,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/reolink/",
+          "checked": "2026-12-26",
+          "note": "Home Assistant connects directly to the doorbell"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/reolink/",
+          "checked": "2026-12-26",
+          "note": "Home Assistant uses a login on the doorbell itself, not a Reolink cloud account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://support.reolink.com/articles/60553722670617-FAQs-Reolink-Battery-Video-Doorbell-2nd-Gen/",
+          "checked": "2026-12-26",
+          "note": "RTSP and ONVIF only work in wired power mode. On battery, the Home Assistant integration that Reolink authorizes still connects directly"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://reolink.com/product/reolink-video-doorbell-2nd-gen/",
+          "checked": "2026-12-26",
+          "note": "A microSD card records without a plan"
+        }
+      },
+      "summary": "Works with Home Assistant on battery power, with no hub, account or plan. Direct connection is new, so update the doorbell and Home Assistant first. The first-generation battery doorbell isn't covered here.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "Records to a microSD card in the doorbell, or to a Reolink hub or recorder. Neither is included.",
+        "sources": [
+          "https://reolink.com/product/reolink-video-doorbell-2nd-gen/"
+        ],
+        "checked": "2026-12-26"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "battery",
+        "wireless"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Reolink",
+            "url": "https://www.home-assistant.io/integrations/reolink/#tested-battery-powered-models"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
       }
     },
     {
@@ -2606,6 +2761,88 @@
         "checked": "2026-12-23",
         "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
         "updates_source": "https://tp-link.com/us/support/faq/5248"
+      }
+    },
+    {
+      "id": "tapo-battery-doorbells",
+      "level": "line",
+      "brand": "TP-Link",
+      "name": "Tapo battery or wired doorbells",
+      "models": [
+        "D225",
+        "D235",
+        "TD25"
+      ],
+      "ha_integration": "tapo_control (community: Tapo Cameras Control)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 3,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control",
+          "checked": "2026-12-26",
+          "note": "The community add-on connects directly to the doorbell"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.tp-link.com/au/support/faq/2742",
+          "checked": "2026-12-26"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://tp-link.com/support/faq/2680",
+          "checked": "2026-12-26",
+          "note": "RTSP only works when the doorbell is hardwired and always-on mode is turned on"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.tapo.com/us/product/smart-doorbell/tapo-d225/v1/",
+          "checked": "2026-12-26",
+          "note": "A microSD card records without a plan"
+        }
+      },
+      "summary": "Records to a microSD card with no plan, but you need a TP-Link account. Home Assistant's own TP-Link integration doesn't list these models. The community add-on lists the D235, and D225 owners report mixed results.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "Clips stay on a microSD card in the doorbell unless you pay for Tapo Care.",
+        "sources": [
+          "https://www.tapo.com/us/product/smart-doorbell/tapo-d225/v1/"
+        ],
+        "checked": "2026-12-26"
+      },
+      "keywords": [
+        "tplink",
+        "camera",
+        "doorbell",
+        "security",
+        "battery",
+        "wireless"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Tapo Cameras Control (community)",
+            "url": "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26",
+        "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
+        "updates_source": "https://tp-link.com/us/support/faq/5248"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-battery-doorbell-2nd-gen"
+        ]
       }
     },
     {
