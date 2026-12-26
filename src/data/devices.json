@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "updated": "2026-12-26",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -1003,6 +1003,83 @@
       }
     },
     {
+      "id": "simplisafe-cameras",
+      "level": "line",
+      "brand": "SimpliSafe",
+      "name": "Cameras and doorbells",
+      "models": [],
+      "ha_integration": "simplisafe",
+      "verdicts": {
+        "offline": "No",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 10,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-26",
+          "note": "Home Assistant connects through SimpliSafe's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-26"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://support.simplisafe.com/conversations/product-requests-and-suggestions/expose-cameras-to-real-time-streaming-protocol-rtsp/624763b3385d98640adcb954",
+          "checked": "2026-12-26",
+          "note": "SimpliSafe lists the request for RTSP video as not in development"
+        },
+        "core_features_need_subscription": {
+          "value": true,
+          "source": "https://support.simplisafe.com/articles/cameras/outdoor-camera-is-not-recording",
+          "checked": "2026-12-26",
+          "note": "Recording needs a plan that includes it. Live view and motion alerts are free"
+        }
+      },
+      "summary": "Live view and alerts work without a plan, but recordings don't. Home Assistant gets motion and doorbell events, not video.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "No",
+        "note": "Recordings go to SimpliSafe's servers and are deleted after 30 days.",
+        "sources": [
+          "https://support.simplisafe.com/articles/cameras/outdoor-camera-is-not-recording"
+        ],
+        "checked": "2026-12-26"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "alarm"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "SimpliSafe",
+            "url": "https://www.home-assistant.io/integrations/simplisafe/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      },
+      "alternatives": {
+        "ids": [
+          "reolink-battery-doorbell-2nd-gen",
+          "reolink-cameras",
+          "tapo-cameras"
+        ],
+        "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
+      }
+    },
+    {
       "id": "wyze-cameras",
       "level": "line",
       "brand": "Wyze",
@@ -1074,6 +1151,71 @@
           "tapo-cameras",
           "reolink-cameras",
           "reolink-battery-doorbell-2nd-gen"
+        ]
+      }
+    },
+    {
+      "id": "wyze-plug",
+      "level": "model",
+      "brand": "Wyze",
+      "name": "Plug",
+      "models": [],
+      "ha_integration": "wyzeapi (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/SecKatie/ha-wyzeapi",
+          "checked": "2026-12-26",
+          "note": "The community add-on signs in to Wyze's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/SecKatie/ha-wyzeapi",
+          "checked": "2026-12-26",
+          "note": "It needs your Wyze login and a key from Wyze"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/SecKatie/ha-wyzeapi",
+          "checked": "2026-12-26",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The button on the plug works without the internet, but the app doesn't. The community add-on for Home Assistant goes through Wyze's cloud, and its author warns that access could be cut off at any time.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Wyze (community)",
+            "url": "https://github.com/SecKatie/ha-wyzeapi"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      },
+      "alternatives": {
+        "ids": [
+          "amazon-basics-matter-plug",
+          "meross-matter-homekit",
+          "tp-link-kasa-tapo-matter"
         ]
       }
     },
@@ -1931,6 +2073,144 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "cync-matter",
+      "level": "line",
+      "brand": "GE Cync",
+      "name": "Lights and plugs with Matter",
+      "models": [],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://cyncsupport.gelighting.com/s/article/Matter-FAQs",
+          "checked": "2026-12-26",
+          "note": "Matter uses a controller in your home, such as Home Assistant"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.gelighting.com/node/32741",
+          "checked": "2026-12-26",
+          "note": "You can set it up by scanning the Matter code, without GE's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://cyncsupport.gelighting.com/s/article/Cync-Products-with-Matter-Compatibility",
+          "checked": "2026-12-26",
+          "note": "Matter over Wi-Fi"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.gelighting.com/node/32741",
+          "checked": "2026-12-26",
+          "note": "Matter control doesn't go through a paid service"
+        }
+      },
+      "summary": "Look for the Matter logo on the product. Set it up in Home Assistant, not GE's Cync app, because it can't use both at once. If you've already used the app, reset it first.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "plug",
+        "outlet",
+        "strip",
+        "ge",
+        "c by ge",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      }
+    },
+    {
+      "id": "cync-wifi",
+      "level": "line",
+      "brand": "GE Cync",
+      "name": "Lights and plugs without Matter",
+      "models": [
+        "93128982"
+      ],
+      "ha_integration": "cync",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/cync/",
+          "checked": "2026-12-26",
+          "note": "Home Assistant connects through GE's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/cync/",
+          "checked": "2026-12-26"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/cync/",
+          "checked": "2026-12-26",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant goes through GE's cloud. This covers older Cync and C by GE products, which can't be updated to Matter. Ones with the Matter logo have their own card.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "plug",
+        "outlet",
+        "ge",
+        "c by ge"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Cync",
+            "url": "https://www.home-assistant.io/integrations/cync/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      },
+      "alternatives": {
+        "ids": [
+          "cync-matter",
+          "wiz-lights",
+          "tp-link-kasa-tapo-matter"
+        ]
       }
     },
     {
@@ -2930,7 +3210,7 @@
       "id": "google-nest-thermostat-2020",
       "level": "model",
       "brand": "Google Nest",
-      "name": "Nest Thermostat (2020)",
+      "name": "Thermostat (2020)",
       "models": [
         "G4CVZ"
       ],
@@ -3055,6 +3335,74 @@
           "amazon-basics-matter-plug",
           "meross-matter-homekit",
           "tp-link-kasa-tapo-matter"
+        ]
+      }
+    },
+    {
+      "id": "amazon-smart-thermostat",
+      "level": "model",
+      "brand": "Amazon",
+      "name": "Smart Thermostat",
+      "models": [
+        "S6ED3R"
+      ],
+      "ha_integration": "alexa_devices",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/alexa_devices/",
+          "checked": "2026-12-26",
+          "note": "Home Assistant connects through your Amazon account"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/alexa_devices/",
+          "checked": "2026-12-26",
+          "note": "You set it up in the Alexa app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/alexa_devices/",
+          "checked": "2026-12-26",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "You can still change the temperature on the thermostat itself, but the app, voice control and Home Assistant all go through Amazon.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "alexa",
+        "heating",
+        "cooling"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Alexa Devices",
+            "url": "https://www.home-assistant.io/integrations/alexa_devices/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-26"
+      },
+      "alternatives": {
+        "ids": [
+          "google-nest-thermostat-2020",
+          "ecobee-thermostats"
         ]
       }
     },
