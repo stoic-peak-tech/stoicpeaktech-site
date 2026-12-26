@@ -66,6 +66,7 @@ The script prints what was added and removed. Update the two list versions in `t
 
 The alerts page, its RSS feed and the "Latest alerts" box on the checker all use the same list, built in `src/data/alerts.ts`.
 
+- **Suggestions:** `alternatives` on a card lists the ids of similar products with low lock-in, and an optional `note`. The build stops if one of them is missing or no longer has low lock-in.
 - **News about a device on the checker:** add it to that card's `history` in `devices.json`. It shows on the card as "Worth knowing". Add an `alert` with a `title`, `affects` and `status` to show it on the alerts page too.
 - **If the news affects only some models,** list their model numbers in `models` on that `history` entry. The browser extension then leaves the note out when the shopper is looking at a different model. The site always shows it.
 - **News with no card**, such as Home Assistant itself: add it to `items` in `src/data/news.json`.

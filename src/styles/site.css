@@ -124,6 +124,11 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker dt{color:var(--stone)}
 .checker dd{margin:0;font-weight:600;text-align:right}
 .checker .pts{font-weight:400;color:var(--stone)}
+.checker .instead{margin:16px 0;padding:14px 16px;border:1px solid var(--teal);border-radius:8px}
+.checker .instead h4{margin:0;font-size:16px}
+.checker .instead ul{list-style:none;margin:6px 0 0;padding:0}
+.checker .instead a{font-weight:600}
+.checker .instead .note{margin:8px 0 0}
 .checker summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--teal-dark)}
 .checker details ul{font-size:15px;overflow-wrap:anywhere}
 .checker .card h3{margin:0 0 6px}
