@@ -68,6 +68,12 @@ const stepLabels: ['remove' | 'pair' | 'reset', string][] = [
 ];
 
 const updated = longDate(data.updated);
+
+/** Opens an email with the product already filled in. Nothing is sent until the person sends it. */
+function reportLink(product: string, id: string): string {
+  const body = `What's wrong or missing:\r\n\r\n\r\nProduct: ${product}\r\nCard: https://stoicpeaktech.com/smart-home/device-checker/#${id}`;
+  return `mailto:support@stoicpeaktech.com?subject=${encodeURIComponent(`Device checker: ${product}`)}&body=${encodeURIComponent(body)}`;
+}
 ---
 
 <Layout title={title} description={description}>
@@ -167,6 +173,7 @@ const updated = longDate(data.updated);
             )}
             <p>Setup pages: {d.setup.links.map((l, i) => <>{i > 0 && ', '}<a href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}</p>
           </details>
+          <p class="report">Something wrong or missing? <a href={reportLink(`${d.brand} ${d.name}`, d.id)}>Email support<span class="sr"> about {d.brand} {d.name}</span></a></p>
         </article>
       ))}
     </div>
