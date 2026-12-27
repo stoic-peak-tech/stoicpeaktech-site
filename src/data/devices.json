@@ -1,5 +1,5 @@
 {
-  "version": "0.8",
+  "version": "0.9",
   "updated": "2026-12-27",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -378,7 +378,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
       },
       "alternatives": {
         "ids": [
@@ -458,7 +460,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
       },
       "alternatives": {
         "ids": [
@@ -991,7 +995,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Arlo says it supports a model for at least four years after it stops making it, plus critical security fixes for one more year.",
+        "updates_source": "https://downloads.arlo.com/images/PDFs/EOL_Policy/Arlo_End-of-Life-Policy-2022.pdf"
       },
       "alternatives": {
         "ids": [
@@ -1144,7 +1150,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Wyze promises updates until at least the end of 2030 for some models, such as the Cam v4, but only to buyers in the UK and EU. No promised date found for the US.",
+        "updates_source": "https://www.wyze.com/en-uk/pages/psti"
       },
       "alternatives": {
         "ids": [
@@ -1209,7 +1217,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "Wyze has a policy for retiring products. No promised end date found for the plug.",
+        "updates_source": "https://www.wyze.com/en-ca/pages/end-of-life-policy"
       },
       "alternatives": {
         "ids": [
@@ -1301,7 +1311,9 @@
           "CVE-2019-11001",
           "CVE-2021-40407"
         ],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Reolink promises security updates for at least two years after it retires a model, and lists the end dates.",
+        "updates_source": "https://reolink.com/warranty-and-return/"
       }
     },
     {
@@ -1372,7 +1384,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "Reolink promises security updates for at least two years after it retires a model, and lists the end dates.",
+        "updates_source": "https://reolink.com/warranty-and-return/"
       }
     },
     {
@@ -1439,7 +1453,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "No promised end date found. In 2024, ecobee ended support for its original thermostat, which came out in 2008.",
+        "updates_source": "https://mobilesyrup.com/2024/05/03/ecobee-shuttering-support-original-smart-thermostat/"
       }
     },
     {
@@ -1507,10 +1523,11 @@
       "alternatives": {
         "ids": [
           "honeywell-x8s",
+          "aqara-thermostat-w200",
           "ecobee-thermostats",
           "google-nest-thermostat-2020"
         ],
-        "note": "The X8S needs a C-wire, so check your wiring first."
+        "note": "The X8S and the Aqara need a C-wire, so check your wiring first."
       }
     },
     {
@@ -1647,7 +1664,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
+        "updates_source": "https://tp-link.com/us/support/faq/5248"
       }
     },
     {
@@ -1725,7 +1744,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
+        "updates_source": "https://tp-link.com/us/support/faq/5248"
       },
       "alternatives": {
         "ids": [
@@ -1877,7 +1898,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "The company says it intends to update the bridge for at least three years after you buy it, and lights for at least five. The first bridge stopped getting updates in 2020.",
+        "updates_source": "https://www.philips-hue.com/en-us/support/legal/end-of-support-policy"
       }
     },
     {
@@ -2072,7 +2095,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "The company says it intends to provide security updates for at least five years after you buy it.",
+        "updates_source": "https://www.lighting.philips.ca/consumer/wiz-end-of-support-policy"
       }
     },
     {
@@ -2350,6 +2375,418 @@
           "amazon-basics-matter-plug",
           "tp-link-kasa-tapo-matter"
         ]
+      }
+    },
+    {
+      "id": "tuya-wifi",
+      "level": "line",
+      "brand": "Gosund, Treatlife, EIGHTREE",
+      "name": "Wi-Fi plugs, lights and switches that use Tuya",
+      "models": [],
+      "ha_integration": "tuya",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/tuya/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant only talks to Tuya's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/tuya/",
+          "checked": "2026-12-27",
+          "note": "You need a Tuya or Smart Life account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/tuya/",
+          "checked": "2026-12-27",
+          "note": "None found. Home Assistant goes through the cloud"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Many low-cost brands are really Tuya underneath. Buttons still work without the internet, but the app and Home Assistant don't. Set it up in the Smart Life app, not the brand's own app, or Home Assistant may not find it. Products with Matter or Zigbee are different.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart plug",
+        "outlet",
+        "light",
+        "bulb",
+        "switch",
+        "dimmer",
+        "tuya",
+        "smart life",
+        "gosund",
+        "treatlife",
+        "eightree"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Tuya",
+            "url": "https://www.home-assistant.io/integrations/tuya/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "amazon-basics-matter-plug",
+          "meross-matter-homekit",
+          "tp-link-kasa-tapo-matter"
+        ],
+        "note": "For lights, look at the WiZ or GE Cync cards too."
+      }
+    },
+    {
+      "id": "switchbot",
+      "level": "line",
+      "brand": "SwitchBot",
+      "name": "Bots, curtains, locks, sensors and Matter hubs",
+      "models": [],
+      "ha_integration": "switchbot",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/switchbot/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects over Bluetooth, with no hub"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/switchbot/",
+          "checked": "2026-12-27",
+          "note": "Locks and some others need one sign-in so Home Assistant can get their key. Many simpler ones don't"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://support.switch-bot.com/hc/en-us/articles/38979658026519-SwitchBot-Device-Matter-Compatibility",
+          "checked": "2026-12-27",
+          "note": "Matter, through a SwitchBot hub that supports it"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant connects over Bluetooth if it's close enough, so you don't need a SwitchBot hub. If it isn't, get a hub that supports Matter: Hub 2, Hub 3 or Hub Mini Matter. The older Hub Mini isn't covered here, and neither are cameras or vacuums.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "switchbot",
+        "curtain",
+        "blind",
+        "lock",
+        "sensor",
+        "hub",
+        "bot",
+        "plug mini"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "SwitchBot Bluetooth",
+            "url": "https://www.home-assistant.io/integrations/switchbot/"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-hubs",
+      "level": "line",
+      "brand": "Aqara",
+      "name": "Hubs M2, M3, M100 and M200",
+      "models": [],
+      "ha_integration": "matter or homekit_controller",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/blog/2024/09/03/aqara-joins-works-with-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects inside your home"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://privatehomelab.com/aqara-home-assistant-connection-methods-compared-which-stays-local/",
+          "checked": "2026-12-27",
+          "note": "You set the hub up once in the Aqara app, with an account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/blog/2024/09/03/aqara-joins-works-with-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "Matter, or HomeKit on the M2"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Connects your Aqara devices to Home Assistant inside your home, through Matter or HomeKit. If you have a Zigbee radio, many Aqara sensors can skip the hub and the account.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "aqara",
+        "hub",
+        "zigbee",
+        "thread",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          },
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-locks-thread",
+      "level": "line",
+      "brand": "Aqara",
+      "name": "Smart locks U200, U300 and U400",
+      "models": [
+        "U200",
+        "U300",
+        "U400",
+        "DL-D06E"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://ameridroid.com/products/aqara-smart-lock-u400-black",
+          "checked": "2026-12-27",
+          "note": "A seller that supports Home Assistant says it connects locally and keeps working without the internet"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.consumerreports.org/home-garden/door-locks/aqara-smart-lock-u400-review-a1355389681",
+          "checked": "2026-12-27",
+          "note": "A reviewer set up the U400 without Aqara's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://forum.aqara.com/t/which-ecosystems-do-aqara-smart-locks-support-and-what-protocols-are-used/183",
+          "checked": "2026-12-27",
+          "note": "Matter over Thread"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.consumerreports.org/home-garden/door-locks/aqara-smart-lock-u400-review-a1355389681",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Connects straight to Home Assistant through Matter, with no Aqara hub. You need a Thread border router. Some features, such as managing codes, may still need Aqara's app. On the U400, unlocking as you walk up to the door with an iPhone also needs an Apple home hub.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "matter",
+        "aqara",
+        "thread",
+        "uwb",
+        "home key"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-locks-zigbee",
+      "level": "line",
+      "brand": "Aqara",
+      "name": "Smart locks U50 and U100",
+      "models": [
+        "U100"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://forum.aqara.com/t/which-ecosystems-do-aqara-smart-locks-support-and-what-protocols-are-used/183",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects through an Aqara hub inside your home"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://privatehomelab.com/aqara-home-assistant-connection-methods-compared-which-stays-local/",
+          "checked": "2026-12-27",
+          "note": "You need the Aqara app and an account to set up the hub"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://forum.aqara.com/t/which-ecosystems-do-aqara-smart-locks-support-and-what-protocols-are-used/183",
+          "checked": "2026-12-27",
+          "note": "Matter, through an Aqara hub"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "These need an Aqara hub that supports Matter to work with Home Assistant. If you're buying new, the U200, U300 and U400 connect without a hub.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "matter",
+        "aqara",
+        "zigbee",
+        "home key"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-thermostat-w200",
+      "level": "model",
+      "brand": "Aqara",
+      "name": "Thermostat Hub W200",
+      "models": [
+        "SRT-A06E"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://forum.aqara.com/t/w200-capabilities-in-home-assistant-other-matter-platforms/279912",
+          "checked": "2026-12-27",
+          "note": "Aqara's forum says it works with Home Assistant without internet access"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://gizmodo.com/aqara-thermostat-hub-w200-review-almost-better-than-my-ecobee-2000735552",
+          "checked": "2026-12-27",
+          "note": "A reviewer found it works well without Aqara's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://selorahomes.com/docs/how-to/integrations/aqara/aqara-thermostat-hub-w200-setup/",
+          "checked": "2026-12-27",
+          "note": "Matter over Wi-Fi"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://forum.aqara.com/t/w200-capabilities-in-home-assistant-other-matter-platforms/279912",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Connects straight to Home Assistant through Matter, with no Aqara account. It needs a C-wire, and the adapter is sold separately. Some extras still need Aqara's app, such as setting its location or using it as a hub for other Aqara devices.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "heating",
+        "cooling",
+        "aqara",
+        "hub",
+        "matter",
+        "thread",
+        "zigbee"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     },
     {
@@ -2968,9 +3405,10 @@
         "ids": [
           "schlage-be469",
           "yale-assure-lock-2",
+          "aqara-locks-thread",
           "kwikset-halo-select"
         ],
-        "note": "The Schlage needs a Z-Wave radio. The Halo Select needs a Thread border router to run locally."
+        "note": "The Schlage needs a Z-Wave radio. The Aqara and the Halo Select need a Thread border router to run locally."
       }
     },
     {
@@ -3108,9 +3546,10 @@
         "ids": [
           "schlage-be469",
           "schlage-encode-plus",
-          "yale-assure-lock-2"
+          "yale-assure-lock-2",
+          "aqara-locks-thread"
         ],
-        "note": "The Z-Wave deadbolt needs a Z-Wave radio."
+        "note": "The Z-Wave deadbolt needs a Z-Wave radio. The Aqara needs a Thread border router."
       }
     },
     {
@@ -3806,9 +4245,11 @@
       },
       "alternatives": {
         "ids": [
+          "aqara-thermostat-w200",
           "google-nest-thermostat-2020",
           "ecobee-thermostats"
-        ]
+        ],
+        "note": "The Aqara needs a C-wire, so check your wiring first."
       }
     },
     {
@@ -3944,7 +4385,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "In Australia, iRobot promises updates for the Max 705 until at least the end of 2028. No promised date found for the US.",
+        "updates_source": "https://global.irobot.com/sfsites/c/cms/delivery/media/MCMKRQSLFIP5EIPCS3LUPVBY7O4I"
       }
     },
     {
@@ -4020,7 +4463,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "iRobot says it tells customers at least six months before a robot's security updates end. No promised end date found.",
+        "updates_source": "https://www.irobot.ie/en_IE/data-security.html"
       }
     },
     {
@@ -4089,7 +4534,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "iRobot says it tells customers at least six months before a robot's security updates end. No promised end date found.",
+        "updates_source": "https://www.irobot.ie/en_IE/data-security.html"
       },
       "alternatives": {
         "ids": [
@@ -4162,7 +4609,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
       }
     },
     {
@@ -4230,7 +4679,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
       },
       "alternatives": {
         "ids": [
@@ -4534,6 +4985,340 @@
           "roomba-classic"
         ],
         "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "opensprinkler",
+      "level": "line",
+      "brand": "OpenSprinkler",
+      "name": "Sprinkler controllers",
+      "models": [],
+      "ha_integration": "opensprinkler (community)",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "It has its own web page and works on your network"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "It uses a password on the device, not an account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "The software is open source and has a local API"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "It works locally, so there's no service to pay for"
+        }
+      },
+      "summary": "The most open choice. Home Assistant needs a community add-on, but it connects inside your home. Automatic weather adjustments need the internet.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "sprinkler",
+        "irrigation",
+        "watering",
+        "lawn"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "OpenSprinkler (community)",
+            "url": "https://github.com/vinteo/hass-opensprinkler"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "rainbird-lnk",
+      "level": "line",
+      "brand": "Rain Bird",
+      "name": "Controllers with the LNK Wi-Fi module",
+      "models": [],
+      "ha_integration": "rainbird",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/rainbird/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects locally"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/rainbird/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant uses the controller's own password, not a Rain Bird account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "Rain Bird has not published how local control works"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant connects directly to the Wi-Fi module, using the controller's own password. The controller also keeps watering on its own schedule. Close the Rain Bird app if a command fails, because the module handles one connection at a time.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "sprinkler",
+        "irrigation",
+        "watering",
+        "lawn",
+        "rain bird",
+        "lnk"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Rain Bird",
+            "url": "https://www.home-assistant.io/integrations/rainbird/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "rachio",
+      "level": "line",
+      "brand": "Rachio",
+      "name": "Smart sprinkler controllers",
+      "models": [],
+      "ha_integration": "rachio",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/rachio/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects through Rachio's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/rachio/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant needs a key from your Rachio account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "None found. Rachio's site doesn't list Matter or HomeKit"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Saved schedules keep running without the internet, but weather skips stop. The app and Home Assistant both go through Rachio's cloud.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2022-01-01",
+          "text": "Rachio added Apple HomeKit to the Rachio 3 in 2018, then dropped it in 2022.",
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/"
+        }
+      ],
+      "keywords": [
+        "sprinkler",
+        "irrigation",
+        "watering",
+        "lawn"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Rachio",
+            "url": "https://www.home-assistant.io/integrations/rachio/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "opensprinkler",
+          "rainbird-lnk"
+        ],
+        "note": "Check that it fits your number of zones and your wiring."
+      }
+    },
+    {
+      "id": "orbit-bhyve",
+      "level": "line",
+      "brand": "Orbit",
+      "name": "B-hyve sprinkler controllers and hose timers",
+      "models": [],
+      "ha_integration": "bhyve (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "The community add-on goes through Orbit's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "It signs in to your Orbit account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://computingforgeeks.com/best-irrigation-controller-home-assistant/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant needs a community add-on, and it goes through Orbit's cloud. Hose timers also need Orbit's Wi-Fi hub to work with it.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "sprinkler",
+        "irrigation",
+        "watering",
+        "lawn",
+        "b-hyve",
+        "bhyve",
+        "hose timer"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "B-hyve (community)",
+            "url": "https://github.com/sebr/bhyve-home-assistant"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "opensprinkler",
+          "rainbird-lnk"
+        ],
+        "note": "Check that it fits your number of zones and your wiring."
+      }
+    },
+    {
+      "id": "hunter-hydrawise",
+      "level": "line",
+      "brand": "Hunter",
+      "name": "Hydrawise sprinkler controllers",
+      "models": [],
+      "ha_integration": "hydrawise",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/hydrawise/",
+          "checked": "2026-12-27",
+          "note": "There is no local control"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/hydrawise/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/hydrawise/",
+          "checked": "2026-12-27",
+          "note": "None found. Home Assistant goes through the cloud"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The controller can be used by hand, but the app and Home Assistant both go through Hunter's cloud. Commands can take a little while to reach the controller.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "sprinkler",
+        "irrigation",
+        "watering",
+        "lawn",
+        "hydrawise"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Hunter Hydrawise",
+            "url": "https://www.home-assistant.io/integrations/hydrawise/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "opensprinkler",
+          "rainbird-lnk"
+        ],
+        "note": "Check that it fits your number of zones and your wiring."
       }
     }
   ]
