@@ -1,5 +1,5 @@
 {
-  "version": "0.10",
+  "version": "0.11",
   "updated": "2026-12-27",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -1155,6 +1155,126 @@
       }
     },
     {
+      "id": "winix",
+      "level": "line",
+      "brand": "Winix",
+      "name": "Air purifiers with Wi-Fi",
+      "models": [],
+      "ha_integration": "winix (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/iprak/winix",
+          "checked": "2026-12-27",
+          "note": "The add-on signs in with your Winix app login"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/iprak/winix",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/iprak/winix",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The buttons work without the internet, but the app and the community add-on need your Winix account. Some Winix models have no Wi-Fi at all, so there's nothing to connect.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "air purifier",
+        "air cleaner"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Winix (community)",
+            "url": "https://github.com/iprak/winix"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "coway-airmega",
+      "level": "line",
+      "brand": "Coway",
+      "name": "Airmega air purifiers with Wi-Fi",
+      "models": [],
+      "ha_integration": "coway (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 6,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/scottjg/coway-local",
+          "checked": "2026-12-27",
+          "note": "The main add-on uses Coway's cloud. An experimental one works locally on a few models, but Coway's app then stops working"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/Antonio112009/ha-coway",
+          "checked": "2026-12-27",
+          "note": "Has to be in the IoCare+ app first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/Antonio112009/ha-coway",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The buttons work without the internet. The usual community add-on goes through Coway's cloud. A newer one keeps everything in your home, but it's experimental and cuts off Coway's own app.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "air purifier",
+        "air cleaner",
+        "iocare"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Coway (community)",
+            "url": "https://github.com/Antonio112009/ha-coway"
+          },
+          {
+            "label": "Coway Local (community, experimental)",
+            "url": "https://github.com/scottjg/coway-local"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
       "id": "trane-xl824",
       "level": "model",
       "brand": "Trane",
@@ -1947,6 +2067,64 @@
           {
             "label": "SimpliSafe",
             "url": "https://www.home-assistant.io/integrations/simplisafe/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "abode",
+      "level": "line",
+      "brand": "Abode",
+      "name": "Home security systems",
+      "models": [],
+      "ha_integration": "abode",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/abode/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant goes through Abode's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/abode/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/abode/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant can arm and disarm it, read the sensors and control locks and lights connected to it, but only through Abode's cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "alarm",
+        "security system",
+        "sensor"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Abode",
+            "url": "https://www.home-assistant.io/integrations/abode/"
           }
         ]
       },
@@ -3663,7 +3841,7 @@
     {
       "id": "tuya-wifi",
       "level": "line",
-      "brand": "Gosund, Treatlife, EIGHTREE",
+      "brand": "Gosund, Treatlife, Feit and others",
       "name": "Wi-Fi plugs, lights and switches that use Tuya",
       "models": [],
       "ha_integration": "tuya",
@@ -3698,7 +3876,7 @@
           "note": "No mention of a paid plan found, but no page confirms it"
         }
       },
-      "summary": "Many low-cost brands are really Tuya underneath. Buttons still work without the internet, but the app and Home Assistant don't. Set it up in the Smart Life app, not the brand's own app, or Home Assistant may not find it. Products with Matter or Zigbee are different.",
+      "summary": "Many low-cost brands are really Tuya underneath. Owners say that includes EIGHTREE, BN-LINK, Feit and DAYBETTER bulbs. Buttons still work without the internet, but the app and Home Assistant don't. Set it up in the Smart Life app, not the brand's own app, or Home Assistant may not find it. Products with Matter or Zigbee are different.",
       "owner_review": null,
       "history": [],
       "keywords": [
@@ -3712,13 +3890,26 @@
         "smart life",
         "gosund",
         "treatlife",
-        "eightree"
+        "eightree",
+        "feit",
+        "feit electric",
+        "bn-link",
+        "bnlink",
+        "daybetter"
       ],
       "setup": {
         "links": [
           {
             "label": "Tuya",
             "url": "https://www.home-assistant.io/integrations/tuya/"
+          },
+          {
+            "label": "Feit owners on Smart Life",
+            "url": "https://community.home-assistant.io/t/feit-electric-integration/250212?page=2"
+          },
+          {
+            "label": "BN-LINK owners on Smart Life",
+            "url": "https://community.home-assistant.io/t/bn-link-compatible/105628"
           }
         ]
       },
@@ -3932,6 +4123,85 @@
           {
             "label": "HomeKit Device",
             "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-g410",
+      "level": "model",
+      "brand": "Aqara",
+      "name": "Doorbell Camera Hub G410",
+      "models": [
+        "G410"
+      ],
+      "ha_integration": "generic camera (RTSP) and matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/aqara-g410-doorbell/909839",
+          "checked": "2026-12-27",
+          "note": "Video streams over your own network, but only when the doorbell is wired"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://privatehomelab.com/aqara-home-assistant-connection-methods-compared-which-stays-local/",
+          "checked": "2026-12-27",
+          "note": "You need the Aqara app and an account to set up the hub"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://9to5mac.com/2025/07/10/aqara-g410-doorbell-camera-hub-launches-with-homekit-secure-video-matter-and-rtsp-support/",
+          "checked": "2026-12-27",
+          "note": "RTSP video, HomeKit and Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.macrumors.com/review/aqara-g410-doorbell-camera",
+          "checked": "2026-12-27",
+          "note": "Records to a microSD card without a plan. Some AI features cost extra"
+        }
+      },
+      "summary": "When it's wired, Home Assistant can show the video straight from the doorbell. On batteries there's no RTSP stream. It isn't fully waterproof, so it needs a covered spot.",
+      "owner_review": null,
+      "history": [],
+      "video_at_home": {
+        "verdict": "With a microSD card",
+        "note": "Records to a microSD card in the indoor chime. The card isn't included. Aqara's cloud storage is optional.",
+        "sources": [
+          "https://9to5mac.com/2025/07/10/aqara-g410-doorbell-camera-hub-launches-with-homekit-secure-video-matter-and-rtsp-support/",
+          "https://gamingtrend.com/news/aqara-reveals-their-first-doorbell-camera/"
+        ],
+        "checked": "2026-12-27"
+      },
+      "keywords": [
+        "camera",
+        "doorbell",
+        "security",
+        "homekit",
+        "rtsp",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Generic Camera",
+            "url": "https://www.home-assistant.io/integrations/generic/"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
           }
         ]
       },
@@ -5115,6 +5385,431 @@
       }
     },
     {
+      "id": "ultraloq-matter",
+      "level": "line",
+      "brand": "Ultraloq",
+      "name": "Bolt locks with Matter",
+      "models": [],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/cannot-add-an-ultraloq-bolt-f-matter-device-to-home-assistant/945019",
+          "checked": "2026-12-27",
+          "note": "An owner locks and unlocks it from Home Assistant through Matter"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://community.home-assistant.io/t/cannot-add-an-ultraloq-bolt-f-matter-device-to-home-assistant/945019",
+          "checked": "2026-12-27",
+          "note": "The source doesn't say whether you need the app and an account first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://csa-iot.org/csa_product/ultraloq-bolt-smart-lock/",
+          "checked": "2026-12-27",
+          "note": "Matter over Thread"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/cannot-add-an-ultraloq-bolt-f-matter-device-to-home-assistant/945019",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Home Assistant can lock and unlock these through Matter. They use Thread, so you need a Thread border router. The Bolt SE makes you choose Wi-Fi or Matter, so pick Matter.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "matter",
+        "thread",
+        "u-tec",
+        "utec",
+        "xthings",
+        "bolt se"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "ultraloq-wifi",
+      "level": "line",
+      "brand": "Ultraloq",
+      "name": "Wi-Fi locks without Matter",
+      "models": [],
+      "ha_integration": "xthings_lock (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/Z0AT/xthings-ha",
+          "checked": "2026-12-27",
+          "note": "The project says there's no way to lock or unlock them over your own network"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/Z0AT/xthings-ha",
+          "checked": "2026-12-27",
+          "note": "Needs your Xthings Home login"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/Z0AT/xthings-ha",
+          "checked": "2026-12-27",
+          "note": "The maker's API works through its cloud"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The keypad and key work without the internet, but the app and the community add-on go through the maker's cloud. Ultraloq also sells versions with Matter or Z-Wave, which work inside your home.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "u-tec",
+        "utec",
+        "xthings",
+        "u-bolt"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Xthings Locks (community)",
+            "url": "https://github.com/Z0AT/xthings-ha"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "ultraloq-matter",
+          "aqara-locks-thread",
+          "schlage-be469"
+        ]
+      }
+    },
+    {
+      "id": "lockly-zeno",
+      "level": "line",
+      "brand": "Lockly",
+      "name": "Zeno Series and Visage locks with Apple Home",
+      "models": [],
+      "ha_integration": "homekit_controller",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant can connect to HomeKit devices directly"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://9to5mac.com/?p=976555",
+          "checked": "2026-12-27",
+          "note": "The source doesn't say whether you need a Lockly account first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://9to5mac.com/?p=976555",
+          "checked": "2026-12-27",
+          "note": "HomeKit"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "These have Apple HomeKit, and Home Assistant can connect to HomeKit locks inside your home. We haven't found an owner who confirmed it with a Lockly, so buy from a store with easy returns.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "homekit",
+        "home key",
+        "apple home"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "lockly-other",
+      "level": "line",
+      "brand": "Lockly",
+      "name": "Secure, Flex Touch, Access Touch and other older locks",
+      "models": [],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 4,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://community.home-assistant.io/t/lockly-wifi-hub/124501?page=7",
+          "checked": "2026-12-27",
+          "note": "The app needs Lockly's cloud. The separate Matter Link hub avoids it for Home Assistant"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/lockly-wifi-hub/124501?page=7",
+          "checked": "2026-12-27",
+          "note": "Owners set the lock up in the Lockly app first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.techradar.com/home/home-security/lockly-leans-into-matter-announcing-a-new-facial-recognition-smart-lock-and-backward-compatible-hub",
+          "checked": "2026-12-27",
+          "note": "Matter, but only with the separate Matter Link hub"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant needs Lockly's separate Matter Link hub. Results are mixed: some owners can lock and unlock, and others only see the status. A lock with Matter built in is a safer choice.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "matter link",
+        "fingerprint"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          },
+          {
+            "label": "Owner reports",
+            "url": "https://community.home-assistant.io/t/lockly-wifi-hub/124501?page=7"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "aqara-locks-thread",
+          "eufy-locks-matter",
+          "ultraloq-matter"
+        ]
+      }
+    },
+    {
+      "id": "tapo-locks",
+      "level": "line",
+      "brand": "TP-Link",
+      "name": "Tapo smart locks",
+      "models": [
+        "DL100",
+        "DL105",
+        "DL110",
+        "DL130",
+        "DLW10"
+      ],
+      "ha_integration": "tapo_lock (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 6,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/erjohns3/ha-tapo-lock-local",
+          "checked": "2026-12-27",
+          "note": "The add-on talks to the lock directly, but has to ask TP-Link's cloud for a key each time it connects"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/erjohns3/ha-tapo-lock-local",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://community.tp-link.com/us/home/forum/topic/838632",
+          "checked": "2026-12-27",
+          "note": "TP-Link says Home Assistant is not supported for these. The add-on found its own way in"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The keypad, key and Bluetooth work without the internet. Home Assistant's own TP-Link integration doesn't support them. The community add-on is new and has only been tested on the DL105.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "tapo",
+        "tplink",
+        "fingerprint"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Tapo Lock (community)",
+            "url": "https://github.com/erjohns3/ha-tapo-lock-local"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27",
+        "updates": "TP-Link publishes security notices with the fixed versions. No promised end date found.",
+        "updates_source": "https://tp-link.com/us/support/faq/5248"
+      },
+      "alternatives": {
+        "ids": [
+          "aqara-locks-thread",
+          "eufy-locks-matter",
+          "ultraloq-matter"
+        ]
+      }
+    },
+    {
+      "id": "desloc-locks",
+      "level": "line",
+      "brand": "DESLOC",
+      "name": "Smart locks with the DESLOC app",
+      "models": [],
+      "ha_integration": "desloc (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/ha-homelab/ha-desloc",
+          "checked": "2026-12-27",
+          "note": "The add-on goes through DESLOC's cloud, with no local control"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/ha-homelab/ha-desloc",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/ha-homelab/ha-desloc",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The keypad and key work without the internet. The app and the community add-on both go through DESLOC's cloud. The add-on is new, and its author has tested only the C100 Plus.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "fingerprint"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "DESLOC (community)",
+            "url": "https://github.com/ha-homelab/ha-desloc"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "aqara-locks-thread",
+          "eufy-locks-matter",
+          "ultraloq-matter"
+        ]
+      }
+    },
+    {
       "id": "leviton-decora-wifi-2nd-gen",
       "level": "line",
       "brand": "Leviton",
@@ -5606,6 +6301,75 @@
         "checked": "2026-12-23",
         "updates": "Google's guaranteed updates ended October 30, 2025. Google's list says it was still getting them.",
         "updates_source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
+      }
+    },
+    {
+      "id": "nest-protect-yale",
+      "level": "line",
+      "brand": "Google Nest",
+      "name": "Protect smoke alarm and Nest x Yale lock",
+      "models": [],
+      "ha_integration": "nest_protect (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/iMicknl/ha-nest-protect",
+          "checked": "2026-12-27",
+          "note": "The add-on reads them through Nest's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/iMicknl/ha-nest-protect",
+          "checked": "2026-12-27",
+          "note": "Needs your Google login"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/iMicknl/ha-nest-protect",
+          "checked": "2026-12-27",
+          "note": "The project says it uses an undocumented, unofficial Nest API"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The alarm and the lock's keypad work without the internet. Home Assistant's own Nest integration doesn't cover either one, so you need a community add-on that can break when Google changes something.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2025-03-28",
+          "text": "Google stopped making both in March 2025. It says the ones already sold will keep working. The Protect has an expiration date, 10 years after it was made for the second generation.",
+          "source": "https://9to5google.com/2025/03/28/nest-protect-yale-lock/"
+        }
+      ],
+      "keywords": [
+        "smoke detector",
+        "smoke alarm",
+        "carbon monoxide",
+        "smart lock",
+        "nest"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Nest Protect (community)",
+            "url": "https://github.com/iMicknl/ha-nest-protect"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27",
+        "updates": "Google says both will keep getting security updates. For the Protect, that lasts until its expiration date.",
+        "updates_source": "https://www.engadget.com/home/smart-home/google-will-stop-making-the-nest-protect-smoke-alarm-150024379.html"
       }
     },
     {
