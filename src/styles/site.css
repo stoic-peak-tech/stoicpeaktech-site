@@ -129,6 +129,7 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker .instead ul{list-style:none;margin:6px 0 0;padding:0}
 .checker .instead a{font-weight:600}
 .checker .instead .note{margin:8px 0 0}
+.checker .report{margin:16px 0 0;font-size:15px}
 .checker summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--teal-dark)}
 .checker details ul{font-size:15px;overflow-wrap:anywhere}
 .checker .card h3{margin:0 0 6px}
