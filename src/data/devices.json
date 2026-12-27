@@ -1,5 +1,5 @@
 {
-  "version": "0.9",
+  "version": "0.10",
   "updated": "2026-12-27",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
@@ -89,6 +89,79 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "sonoff-wifi",
+      "level": "line",
+      "brand": "SONOFF",
+      "name": "Wi-Fi switches and plugs that use eWeLink",
+      "models": [
+        "S26R2",
+        "BASICR2",
+        "POWR3",
+        "DUALR3",
+        "iFan04"
+      ],
+      "ha_integration": "sonoff (community: SonoffLAN)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 3,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/AlexxIT/SonoffLAN",
+          "checked": "2026-12-27",
+          "note": "Works without the internet after the first setup, on models with local control. A few only work through the cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/AlexxIT/SonoffLAN",
+          "checked": "2026-12-27",
+          "note": "Needed, except for devices in DIY mode"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "http://developers.sonoff.tech/sonoff-diy-mode-api-protocol.html",
+          "checked": "2026-12-27",
+          "note": "Published for models with DIY mode"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The community add-on can control most of these over your own network. Its author says local control isn't always stable and suggests keeping the cloud as a backup. SONOFF's Zigbee and Matter models are simpler.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "switch",
+        "plug",
+        "relay",
+        "ewelink",
+        "smart switch"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "SonoffLAN (community)",
+            "url": "https://github.com/AlexxIT/SonoffLAN"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "shelly-wifi",
+          "sonoff-s31-lite-zb"
+        ]
       }
     },
     {
@@ -232,6 +305,74 @@
       }
     },
     {
+      "id": "broadlink-remotes",
+      "level": "line",
+      "brand": "BroadLink",
+      "name": "RM4 universal remotes",
+      "models": [
+        "RM4 mini",
+        "RM4 pro"
+      ],
+      "ha_integration": "broadlink",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/broadlink/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects directly to the remote"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://www.home-assistant.io/integrations/broadlink/",
+          "checked": "2026-12-27",
+          "note": "You need BroadLink's app to put it on your Wi-Fi. The page doesn't say whether that needs an account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/broadlink/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/broadlink/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Turns infrared gear like TVs and air conditioners into something Home Assistant can control, inside your home. The RM4 pro also does radio remotes. You need BroadLink's app once, to join your Wi-Fi.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "ir",
+        "infrared",
+        "rf",
+        "remote",
+        "rm4"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "BroadLink",
+            "url": "https://www.home-assistant.io/integrations/broadlink/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
       "id": "govee-lan-lights",
       "level": "line",
       "brand": "Govee",
@@ -240,6 +381,278 @@
         "H6078",
         "H6167",
         "H60B3"
+      ],
+      "more_models": [
+        "H1232",
+        "H1250",
+        "H1270",
+        "H1310",
+        "H1401",
+        "H14A1",
+        "H14C0",
+        "H14C1",
+        "H1630",
+        "H16B0",
+        "H16C0",
+        "H1A43",
+        "H1A45",
+        "H2A40",
+        "H2A41",
+        "H3200",
+        "H3500",
+        "H3501",
+        "H3510",
+        "H3511",
+        "H3751",
+        "H6004",
+        "H6006",
+        "H6008",
+        "H600A",
+        "H600D",
+        "H601A",
+        "H6020",
+        "H6022",
+        "H6038",
+        "H6039",
+        "H6042",
+        "H6043",
+        "H6046",
+        "H6047",
+        "H6048",
+        "H6051",
+        "H6052",
+        "H6056",
+        "H6059",
+        "H605D",
+        "H6061",
+        "H6062",
+        "H6063",
+        "H6065",
+        "H6066",
+        "H6067",
+        "H6069",
+        "H606A",
+        "H6072",
+        "H6073",
+        "H6076",
+        "H6076A",
+        "H6079",
+        "H607C",
+        "H6087",
+        "H6088",
+        "H608A",
+        "H608B",
+        "H608C",
+        "H608D",
+        "H6093",
+        "H6094",
+        "H6095",
+        "H609D",
+        "H60A0",
+        "H60A1",
+        "H60A4",
+        "H60A6",
+        "H60B0",
+        "H60B1",
+        "H60B2",
+        "H60C1",
+        "H610A",
+        "H610B",
+        "H610E",
+        "H610F",
+        "H6110",
+        "H6117",
+        "H612A",
+        "H612B",
+        "H612C",
+        "H612D",
+        "H612F",
+        "H6141",
+        "H6143",
+        "H6144",
+        "H6159",
+        "H615A",
+        "H615B",
+        "H615C",
+        "H615D",
+        "H615E",
+        "H6163",
+        "H6168",
+        "H6169",
+        "H616C",
+        "H616D",
+        "H616E",
+        "H6172",
+        "H6173",
+        "H6175",
+        "H6176",
+        "H617E",
+        "H6182",
+        "H618A",
+        "H618C",
+        "H618E",
+        "H618F",
+        "H618G",
+        "H619A",
+        "H619B",
+        "H619C",
+        "H619D",
+        "H619E",
+        "H619Z",
+        "H61A0",
+        "H61A1",
+        "H61A2",
+        "H61A3",
+        "H61A5",
+        "H61A8",
+        "H61A9",
+        "H61B1",
+        "H61B2",
+        "H61B3",
+        "H61B5",
+        "H61B6",
+        "H61B8",
+        "H61B9",
+        "H61BA",
+        "H61BC",
+        "H61BE",
+        "H61C2",
+        "H61C3",
+        "H61C5",
+        "H61D3",
+        "H61D4",
+        "H61D5",
+        "H61D6",
+        "H61E0",
+        "H61E1",
+        "H61E5",
+        "H61E6",
+        "H61F2",
+        "H61F5",
+        "H61F6",
+        "H6609",
+        "H6630",
+        "H6631",
+        "H6640",
+        "H6641",
+        "H6671",
+        "H6672",
+        "H6800",
+        "H6810",
+        "H6811",
+        "H6840",
+        "H6841",
+        "H6860",
+        "H6861",
+        "H6870",
+        "H6871",
+        "H7012",
+        "H7013",
+        "H7020",
+        "H7021",
+        "H7025",
+        "H7026",
+        "H7027",
+        "H7028",
+        "H702A",
+        "H702B",
+        "H702C",
+        "H7030",
+        "H7033",
+        "H7037",
+        "H7038",
+        "H7039",
+        "H703A",
+        "H703B",
+        "H7041",
+        "H7042",
+        "H7045",
+        "H7046",
+        "H7050",
+        "H7051",
+        "H7052",
+        "H7053",
+        "H7055",
+        "H7056",
+        "H7057",
+        "H7058",
+        "H705A",
+        "H705B",
+        "H705C",
+        "H705D",
+        "H705E",
+        "H705F",
+        "H7060",
+        "H7061",
+        "H7062",
+        "H7063",
+        "H7065",
+        "H7066",
+        "H7067",
+        "H706A",
+        "H706B",
+        "H706C",
+        "H7070",
+        "H7071",
+        "H7072",
+        "H7073",
+        "H7075",
+        "H7076",
+        "H7078",
+        "H707A",
+        "H707B",
+        "H707C",
+        "H7086",
+        "H7087",
+        "H7093",
+        "H7094",
+        "H70A1",
+        "H70A2",
+        "H70A3",
+        "H70B1",
+        "H70B3",
+        "H70B5",
+        "H70B6",
+        "H70B8",
+        "H70BC",
+        "H70C1",
+        "H70C2",
+        "H70C4",
+        "H70C5",
+        "H70C7",
+        "H70C9",
+        "H70D1",
+        "H70D2",
+        "H70D3",
+        "H8015",
+        "H801A",
+        "H801B",
+        "H801D",
+        "H8022",
+        "H8025",
+        "H8026",
+        "H802A",
+        "H8048",
+        "H8057",
+        "H805A",
+        "H805B",
+        "H805C",
+        "H8066",
+        "H8069",
+        "H8072",
+        "H8076",
+        "H8076A",
+        "H807C",
+        "H808A",
+        "H80A1",
+        "H80A4",
+        "H80C4",
+        "H80C5",
+        "H80D1",
+        "H8630",
+        "H8811",
+        "H8840",
+        "H8841"
       ],
       "ha_integration": "govee_light_local",
       "verdicts": {
@@ -471,6 +884,150 @@
       }
     },
     {
+      "id": "eufy-locks-matter",
+      "level": "line",
+      "brand": "eufy",
+      "name": "Smart locks with Matter",
+      "models": [
+        "E30",
+        "E31",
+        "C34",
+        "FamiLock E34"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/eufy-e30-smart-lock-with-matter/781327",
+          "checked": "2026-12-27",
+          "note": "Owners add it to Home Assistant through Matter"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://service.eufy.com/expertsecure-system/article-description/eufy-Smart-Locks-Matter-Functionality-FAQ",
+          "checked": "2026-12-27",
+          "note": "eufy's help page doesn't say whether you need the app and an account first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://eufy.com/collections/matter-smart-lock",
+          "checked": "2026-12-27",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/eufy-e30-smart-lock-with-matter/781327",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Home Assistant can lock and unlock these through Matter. Don't connect the lock to a HomeBase 3 first, because eufy says Matter doesn't work that way yet.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "eufy",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
+      }
+    },
+    {
+      "id": "eufy-locks-wifi",
+      "level": "line",
+      "brand": "eufy",
+      "name": "Smart Lock C210 and C220",
+      "models": [
+        "T8502",
+        "T8506"
+      ],
+      "ha_integration": "eufy_event_gateway (community: Eufy Mega Security)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-27",
+          "note": "The community add-on reads the lock's state from eufy's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/mscodemonkey/eufy-mega-security",
+          "checked": "2026-12-27",
+          "note": "The project says eufy's protocols are undocumented. We found no Matter support for these two"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The keypad and key work without the internet, but the app needs eufy's cloud. The add-on we checked can only show whether it's locked. eufy's newer locks with Matter are a better fit.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smart lock",
+        "door lock",
+        "deadbolt",
+        "keyless",
+        "eufy"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Eufy Mega Security (community)",
+            "url": "https://github.com/mscodemonkey/eufy-mega-security"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27",
+        "updates": "On its UK site, eufy's parent company promises at least three years of security updates from when a product first goes on sale. No separate promise found for the US.",
+        "updates_source": "https://www.anker.com/uk/security-support-and-end-of-life-eol-policy"
+      },
+      "alternatives": {
+        "ids": [
+          "eufy-locks-matter",
+          "aqara-locks-thread"
+        ]
+      }
+    },
+    {
       "id": "dyson-520",
       "level": "model",
       "brand": "Dyson",
@@ -530,6 +1087,71 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "levoit-vesync",
+      "level": "line",
+      "brand": "Levoit",
+      "name": "Air purifiers and humidifiers with the VeSync app",
+      "models": [],
+      "ha_integration": "vesync",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/vesync/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant goes through VeSync's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/vesync/",
+          "checked": "2026-12-27",
+          "note": "Has to be added to the VeSync app first"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/vesync/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The buttons work without the internet, but the app and Home Assistant both go through VeSync's cloud. Home Assistant lists the models it supports, so check yours.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "air purifier",
+        "humidifier",
+        "vesync",
+        "core 300s",
+        "core 400s",
+        "vital 200s",
+        "oasismist",
+        "etekcity",
+        "cosori"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "VeSync",
+            "url": "https://www.home-assistant.io/integrations/vesync/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     },
     {
@@ -689,6 +1311,193 @@
           "tapo-cameras"
         ],
         "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
+      }
+    },
+    {
+      "id": "ring-alarm",
+      "level": "line",
+      "brand": "Ring",
+      "name": "Alarm security kits",
+      "models": [],
+      "ha_integration": "ring-mqtt (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 9,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27",
+          "note": "The project says there's no known way to control Ring devices locally"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27"
+        },
+        "core_features_need_subscription": {
+          "value": "partly",
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27",
+          "note": "The add-on works without a plan, but the project says many features need one"
+        }
+      },
+      "summary": "Home Assistant's own Ring integration doesn't cover the alarm. The community add-on does, through Ring's cloud. Ring's door and motion sensors use Z-Wave and can also pair straight to Home Assistant without Ring's base station.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "alarm",
+        "security system",
+        "keypad",
+        "sensor"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "ring-mqtt (community)",
+            "url": "https://github.com/tsightler/ring-mqtt"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "kidde-ring",
+      "level": "line",
+      "brand": "Kidde",
+      "name": "Smoke and CO alarms with Ring",
+      "models": [
+        "RGCUAR-RW",
+        "RGSAR-RW",
+        "RGSDR-RW"
+      ],
+      "ha_integration": "ring-mqtt (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27",
+          "note": "Phone alerts go through Ring's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27",
+          "note": "Set up in the Ring app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/tsightler/ring-mqtt",
+          "checked": "2026-12-27"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.bestbuy.com/product/kidde-hardwired-ring-app-enabled-smart-smoke-carbon-monoxide-detector-aa-battery-backup-voice-alerts-interconnected-alarm-white/J7G4C7QGP3/sku/12318435",
+          "checked": "2026-12-27",
+          "note": "Phone alerts are free. 24/7 monitoring costs extra"
+        }
+      },
+      "summary": "The alarm still sounds without the internet. Phone alerts need Ring's app and cloud. Home Assistant's own Ring integration doesn't list these, but the ring-mqtt community add-on supports them.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smoke detector",
+        "smoke alarm",
+        "carbon monoxide",
+        "co detector",
+        "ring"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "ring-mqtt (community)",
+            "url": "https://github.com/tsightler/ring-mqtt"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "x-sense",
+      "level": "line",
+      "brand": "X-Sense",
+      "name": "Smoke, CO and leak alarms with the X-Sense app",
+      "models": [],
+      "ha_integration": "xsense (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/javaDevJT/ha-xsense-home",
+          "checked": "2026-12-27",
+          "note": "The add-on gets its information from X-Sense's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/javaDevJT/ha-xsense-home",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/javaDevJT/ha-xsense-home",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Phone alerts need X-Sense's cloud. The community add-on needs your login and its author says it isn't ready to rely on yet. Many X-Sense alarms have no app at all, so there's nothing to connect.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "smoke detector",
+        "smoke alarm",
+        "carbon monoxide",
+        "leak",
+        "water sensor",
+        "xsense"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "X-Sense (community)",
+            "url": "https://github.com/javaDevJT/ha-xsense-home"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     },
     {
@@ -1083,6 +1892,67 @@
           "tapo-cameras"
         ],
         "note": "Reolink makes both battery and wired doorbells. The Tapo suggestion is for cameras only."
+      }
+    },
+    {
+      "id": "simplisafe-alarm",
+      "level": "line",
+      "brand": "SimpliSafe",
+      "name": "Alarm systems",
+      "models": [],
+      "ha_integration": "simplisafe",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant goes through SimpliSafe's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/simplisafe/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant says the free plan should work too"
+        }
+      },
+      "summary": "Home Assistant can arm and disarm it and read the sensors, but only through SimpliSafe's cloud, and sensor updates can lag by 30 seconds.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "alarm",
+        "security system",
+        "keypad",
+        "sensor"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "SimpliSafe",
+            "url": "https://www.home-assistant.io/integrations/simplisafe/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     },
     {
@@ -1597,6 +2467,286 @@
       }
     },
     {
+      "id": "honeywell-x2s",
+      "level": "model",
+      "brand": "Honeywell Home",
+      "name": "X2S Smart Thermostat",
+      "models": [
+        "RTH2CWF"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/honeywell-x2s-thermostat-is-complete-garbage/875192?page=2",
+          "checked": "2026-12-27",
+          "note": "Home Assistant controls it through Matter"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://community.home-assistant.io/t/honeywell-x2s-thermostat-is-complete-garbage/875192?page=2",
+          "checked": "2026-12-27",
+          "note": "You need the First Alert app, online, to get the Matter code"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://csa-iot.org/csa_product/focuspro-s200-x2s-smart-thermostat-6/",
+          "checked": "2026-12-27",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://community.home-assistant.io/t/honeywell-x2s-thermostat-is-complete-garbage/875192?page=2",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Home Assistant can set the temperature and mode through Matter, but not the fan or humidity. You have to set it up in the First Alert app first, and one owner found it keeps contacting Resideo.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "x2s",
+        "resideo",
+        "matter"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "sensi-homekit",
+      "level": "line",
+      "brand": "Sensi",
+      "name": "Smart and Touch thermostats with HomeKit",
+      "models": [],
+      "ha_integration": "homekit_controller",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant can connect to HomeKit devices directly"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://sensi.emerson.com/en-us/support/sensi-thermostat-compatible-to-apple-homekit",
+          "checked": "2026-12-27",
+          "note": "Sensi's page doesn't say whether you need an account before pairing with HomeKit"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://sensi.emerson.com/en-us/support/sensi-thermostat-compatible-to-apple-homekit",
+          "checked": "2026-12-27",
+          "note": "HomeKit. Check for the Sensi logo on the front. Older ones with an Emerson logo don't have it"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "These two have HomeKit, so Home Assistant can control them inside your home. HomeKit needs a C-wire. The newer Sensi Touch 2 and Sensi Lite don't have HomeKit.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "sensi",
+        "copeland",
+        "emerson",
+        "homekit"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          },
+          {
+            "label": "Which Sensi models have HomeKit",
+            "url": "https://sensi.emerson.com/en-us/support/sensi-thermostat-compatible-to-apple-homekit"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "sensi-touch-2-lite",
+      "level": "line",
+      "brand": "Sensi",
+      "name": "Touch 2 and Lite",
+      "models": [
+        "ST76",
+        "1F96U",
+        "ST25"
+      ],
+      "ha_integration": "sensi (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/iprak/sensi",
+          "checked": "2026-12-27",
+          "note": "The community add-on signs in to Sensi's service"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/iprak/sensi",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://sensi.emerson.com/en-us/support/sensi-thermostat-compatible-to-apple-homekit",
+          "checked": "2026-12-27",
+          "note": "Sensi says these two are not HomeKit compatible"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The thermostat works on the wall without the internet, but remote control goes through Sensi's cloud. The older Sensi and Sensi Touch have HomeKit, which works inside your home.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "sensi",
+        "copeland",
+        "emerson"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Sensi (community)",
+            "url": "https://github.com/iprak/sensi"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "sensi-homekit",
+          "ecobee-thermostats",
+          "aqara-thermostat-w200"
+        ]
+      }
+    },
+    {
+      "id": "mysa-thermostats",
+      "level": "line",
+      "brand": "Mysa",
+      "name": "Thermostats for electric heat and mini-splits",
+      "models": [],
+      "ha_integration": "homekit_controller, or mysa_local (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 3,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/SokolskyNikita/mysa-homeassistant",
+          "checked": "2026-12-27",
+          "note": "Baseboard V1, V2 and Lite work over your own network. Baseboard V3 needs Mysa's cloud"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://github.com/SokolskyNikita/mysa-homeassistant",
+          "checked": "2026-12-27",
+          "note": "Not needed for the models that work locally"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://github.com/SokolskyNikita/mysa-homeassistant",
+          "checked": "2026-12-27",
+          "note": "Older models have HomeKit. The project lists no local control for the V3"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Many models work without an account or the internet through HomeKit. The Baseboard V3 only works through Mysa's cloud, so check the version before you buy.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "thermostat",
+        "hvac",
+        "heating",
+        "cooling",
+        "mysa",
+        "baseboard",
+        "mini split",
+        "homekit"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Mysa Local (community)",
+            "url": "https://github.com/SokolskyNikita/mysa-homeassistant"
+          },
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
       "id": "tp-link-kasa-tapo-matter",
       "level": "line",
       "brand": "TP-Link",
@@ -2031,6 +3181,139 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "nanoleaf-panels",
+      "level": "line",
+      "brand": "Nanoleaf",
+      "name": "Shapes, Lines, Elements, Canvas and Light Panels",
+      "models": [],
+      "ha_integration": "nanoleaf",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/nanoleaf/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects directly"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://www.home-assistant.io/integrations/nanoleaf/",
+          "checked": "2026-12-27",
+          "note": "The page doesn't mention an account, but doesn't rule it out"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://github.com/milanmeu/aionanoleaf",
+          "checked": "2026-12-27",
+          "note": "Local API"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/nanoleaf/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Home Assistant connects straight to the panels, including scenes and touch gestures. Nanoleaf's Essentials bulbs and strips are different products, and many of those use Matter.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "panels",
+        "wall light",
+        "led"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Nanoleaf",
+            "url": "https://www.home-assistant.io/integrations/nanoleaf/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "linkind-wifi",
+      "level": "line",
+      "brand": "Linkind",
+      "name": "Wi-Fi bulbs without Matter",
+      "models": [],
+      "ha_integration": "aidot",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 4,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/aidot/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant keeps a direct connection to each light, but gets the device list from the cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/aidot/",
+          "checked": "2026-12-27",
+          "note": "Needs your AiDot login"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/aidot/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/aidot/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Home Assistant controls A19 and BR30 bulbs directly, but it signs in to your AiDot account to find them. Linkind also sells bulbs with Matter, so look for the Matter logo on the box.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "light",
+        "bulb",
+        "lamp",
+        "aidot",
+        "led"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "AiDot",
+            "url": "https://www.home-assistant.io/integrations/aidot/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "philips-hue-bridge",
+          "wiz-lights"
+        ]
       }
     },
     {
@@ -2521,6 +3804,78 @@
       }
     },
     {
+      "id": "yolink",
+      "level": "line",
+      "brand": "YoLink",
+      "name": "Leak, door and temperature sensors, valves and other devices",
+      "models": [],
+      "ha_integration": "yolink",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 5,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://www.home-assistant.io/integrations/yolink/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant's own integration uses YoLink's cloud. The separate Local Hub avoids it"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/yolink/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://github.com/borenstein/yolink-local-ha",
+          "checked": "2026-12-27",
+          "note": "Only the Local Hub (YS1606) has a local API and Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "YoLink sensors can shut a YoLink valve without the internet, but Home Assistant normally goes through YoLink's cloud. To keep it all in your home you need the separate Local Hub, and a community add-on or Matter.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "leak",
+        "water sensor",
+        "sensor",
+        "temperature",
+        "valve",
+        "smoke",
+        "yosmart"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "YoLink",
+            "url": "https://www.home-assistant.io/integrations/yolink/"
+          },
+          {
+            "label": "YoLink Local (community)",
+            "url": "https://github.com/borenstein/yolink-local-ha"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "aqara-zigbee-sensors",
+          "third-reality"
+        ]
+      }
+    },
+    {
       "id": "aqara-hubs",
       "level": "line",
       "brand": "Aqara",
@@ -2577,6 +3932,72 @@
           {
             "label": "HomeKit Device",
             "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "aqara-zigbee-sensors",
+      "level": "line",
+      "brand": "Aqara",
+      "name": "Zigbee door, motion, leak and temperature sensors",
+      "models": [],
+      "ha_integration": "zha or mqtt (Zigbee2MQTT)",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/supported-devices/#v=Aqara",
+          "checked": "2026-12-27",
+          "note": "Connects to a Zigbee adapter plugged into Home Assistant"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/supported-devices/#v=Aqara",
+          "checked": "2026-12-27",
+          "note": "Not needed with a Zigbee adapter. Aqara's own hub needs one"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/supported-devices/#v=Aqara",
+          "checked": "2026-12-27",
+          "note": "Zigbee"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.zigbee2mqtt.io/supported-devices/#v=Aqara",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Aqara says to use its own hub, but a Zigbee adapter works too. Then there's no account and no cloud. The P2 sensors use Thread and Matter instead.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "zigbee",
+        "contact sensor",
+        "door sensor",
+        "motion",
+        "leak",
+        "temperature",
+        "humidity",
+        "vibration"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Zigbee (ZHA)",
+            "url": "https://www.home-assistant.io/integrations/zha/"
           }
         ]
       },
@@ -2781,6 +4202,76 @@
           {
             "label": "Matter",
             "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "third-reality",
+      "level": "line",
+      "brand": "Third Reality",
+      "name": "Zigbee sensors, plugs and switches",
+      "models": [],
+      "ha_integration": "zha or mqtt (Zigbee2MQTT)",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/third_reality/",
+          "checked": "2026-12-27",
+          "note": "Connects to a Zigbee adapter plugged into Home Assistant"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/third_reality/",
+          "checked": "2026-12-27",
+          "note": "Not needed with a Zigbee adapter"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/third_reality/",
+          "checked": "2026-12-27",
+          "note": "Zigbee, and Matter on some models"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/third_reality/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "These use Zigbee, so they work with a Zigbee adapter and Home Assistant with no account and no cloud.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "zigbee",
+        "plug",
+        "outlet",
+        "sensor",
+        "night light",
+        "switch",
+        "garage",
+        "thirdreality"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Third Reality",
+            "url": "https://www.home-assistant.io/integrations/third_reality/"
+          },
+          {
+            "label": "Zigbee (ZHA)",
+            "url": "https://www.home-assistant.io/integrations/zha/"
           }
         ]
       },
@@ -5319,6 +6810,124 @@
           "rainbird-lnk"
         ],
         "note": "Check that it fits your number of zones and your wiring."
+      }
+    },
+    {
+      "id": "moen-flo",
+      "level": "line",
+      "brand": "Moen",
+      "name": "Flo smart water monitor and shutoff",
+      "models": [],
+      "ha_integration": "flo",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/flo/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant goes through Moen's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/flo/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/flo/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant can read water flow and pressure and close the valve, but only through Moen's cloud. If your internet is down, Home Assistant can't shut the water off.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "water",
+        "leak",
+        "valve",
+        "shutoff"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Flo",
+            "url": "https://www.home-assistant.io/integrations/flo/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "emporia-vue",
+      "level": "line",
+      "brand": "Emporia",
+      "name": "Vue home energy monitors",
+      "models": [],
+      "ha_integration": "emporia_vue (community)",
+      "verdicts": {
+        "offline": "No",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/magico13/ha-emporia-vue",
+          "checked": "2026-12-27",
+          "note": "Readings come from Emporia's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/magico13/ha-emporia-vue",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/magico13/ha-emporia-vue",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The readings go to Emporia's cloud, and the community add-on gets them back from there. With no internet, Home Assistant gets nothing new.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "energy",
+        "power",
+        "electricity",
+        "monitor"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Emporia Vue (community)",
+            "url": "https://github.com/magico13/ha-emporia-vue"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     }
   ]
