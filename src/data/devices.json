@@ -1,6 +1,6 @@
 {
-  "version": "0.7",
-  "updated": "2026-12-26",
+  "version": "0.8",
+  "updated": "2026-12-27",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -173,7 +173,7 @@
       "id": "bond-bridge",
       "level": "model",
       "brand": "Bond",
-      "name": "Bond Bridge",
+      "name": "Bridge",
       "models": [],
       "ha_integration": "bond",
       "verdicts": {
@@ -1812,7 +1812,7 @@
       "id": "philips-hue-bridge",
       "level": "line",
       "brand": "Philips Hue",
-      "name": "Hue Bridge and lights",
+      "name": "Bridge and lights",
       "models": [],
       "ha_integration": "hue",
       "verdicts": {
@@ -2350,6 +2350,411 @@
           "amazon-basics-matter-plug",
           "tp-link-kasa-tapo-matter"
         ]
+      }
+    },
+    {
+      "id": "chamberlain-myq",
+      "level": "line",
+      "brand": "Chamberlain and LiftMaster",
+      "name": "myQ garage door openers and controls",
+      "models": [],
+      "ha_integration": "none (removed in 2023.12)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "No"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://support.chamberlaingroup.com/s/article/myQ-Smart-Secure-FAQ",
+          "checked": "2026-12-27",
+          "note": "Chamberlain says myQ needs an internet connection"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://apps.apple.com/app/id456282559",
+          "checked": "2026-12-27",
+          "note": "Smart control goes through the myQ app and account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/blog/2023/11/06/removal-of-myq-integration/",
+          "checked": "2026-12-27",
+          "note": "Chamberlain blocks apps it has not approved"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.myq.com/smart-garage-video",
+          "checked": "2026-12-27",
+          "note": "Opening and closing the door is free. Saving camera video needs a plan"
+        }
+      },
+      "summary": "The wall button and remotes work without the internet, but the app doesn't. Home Assistant removed myQ after Chamberlain kept blocking it. You can still buy a separate controller for many of these openers.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2025-12-01",
+          "text": "Openers with Chamberlain's Security+ 3.0 also block most add-on controllers, such as ratgdo, Tailwind and Meross. The learn button on those openers is white.",
+          "source": "https://community.smartthings.com/t/chamberlain-blocks-again-with-security-3-0-december-2025/306769"
+        }
+      ],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "myq",
+        "chamberlain",
+        "liftmaster"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Why Home Assistant removed myQ",
+            "url": "https://www.home-assistant.io/blog/2023/11/06/removal-of-myq-integration/"
+          },
+          {
+            "label": "ratgdo, for local control",
+            "url": "https://github.com/ratgdo/esphome-ratgdo"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "konnected-gdo-blaq",
+          "ratgdo",
+          "meross-garage-homekit",
+          "tailwind-iq3"
+        ],
+        "note": "These add smart control to the opener you have. If its learn button is white, check first, because Chamberlain's newest openers block most of them."
+      }
+    },
+    {
+      "id": "genie-aladdin-connect",
+      "level": "line",
+      "brand": "Genie",
+      "name": "Garage door openers with Aladdin Connect",
+      "models": [],
+      "ha_integration": "aladdin_connect",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/aladdin_connect/",
+          "checked": "2026-12-27",
+          "note": "There is no local control"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/aladdin_connect/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/aladdin_connect/",
+          "checked": "2026-12-27",
+          "note": "None found. Home Assistant goes through the cloud"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The wall button and remotes work without the internet. The app and Home Assistant both go through Genie's cloud and stop when the internet does.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "genie",
+        "aladdin"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Aladdin Connect",
+            "url": "https://www.home-assistant.io/integrations/aladdin_connect/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "konnected-gdo-blaq",
+          "ratgdo",
+          "meross-garage-homekit",
+          "tailwind-iq3"
+        ],
+        "note": "These add smart control to the opener you have. Check that yours is on their list first."
+      }
+    },
+    {
+      "id": "konnected-gdo-blaq",
+      "level": "model",
+      "brand": "Konnected",
+      "name": "GDO blaQ garage door controller",
+      "models": [],
+      "ha_integration": "esphome",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/konnected_esphome/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects locally"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/konnected_esphome/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects directly, without an account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/konnected_esphome/",
+          "checked": "2026-12-27",
+          "note": "Runs ESPHome, which is open source"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/konnected_esphome/",
+          "checked": "2026-12-27",
+          "note": "It's controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Adds local control to many Chamberlain, LiftMaster and Craftsman openers you already own. It doesn't work with newer ones that have a white learn button (Security+ 3.0).",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "blaq",
+        "controller"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Konnected",
+            "url": "https://www.home-assistant.io/integrations/konnected_esphome/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "ratgdo",
+      "level": "line",
+      "brand": "ratgdo",
+      "name": "Garage door control board",
+      "models": [],
+      "ha_integration": "esphome",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/ratgdo/esphome-ratgdo",
+          "checked": "2026-12-27",
+          "note": "Runs in your home, with no cloud"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://github.com/ratgdo/esphome-ratgdo",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://github.com/ratgdo/esphome-ratgdo",
+          "checked": "2026-12-27",
+          "note": "The software is open source"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://github.com/ratgdo/esphome-ratgdo",
+          "checked": "2026-12-27",
+          "note": "There's no service to pay for"
+        }
+      },
+      "summary": "A small board you wire to the opener you have. It works with most Chamberlain and LiftMaster openers, and many other brands. It doesn't work with ones that have a white learn button (Security+ 3.0).",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "board",
+        "controller"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "ESPHome ratgdo",
+            "url": "https://github.com/ratgdo/esphome-ratgdo"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "meross-garage-homekit",
+      "level": "line",
+      "brand": "Meross",
+      "name": "Garage door controllers with HomeKit",
+      "models": [
+        "MSG100HK",
+        "MSG200HK"
+      ],
+      "ha_integration": "homekit_controller",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 0,
+      "lock_in_unknown": [
+        "account_required"
+      ],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects through HomeKit, inside your home"
+        },
+        "account_required": {
+          "value": "unknown",
+          "source": "https://community.home-assistant.io/t/meross-smart-garage-door-opener-with-chamberlain-remote-apple-homekit-home-assistant-apple-carplay/636592",
+          "checked": "2026-12-27",
+          "note": "Owners add it to Home Assistant through HomeKit. We haven't confirmed that setup works without the Meross app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "HomeKit"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/homekit_controller/",
+          "checked": "2026-12-27",
+          "note": "It can be controlled locally, so there's no service to pay for"
+        }
+      },
+      "summary": "Adds smart control to the opener you have. Look for HomeKit on the box, because that's what lets Home Assistant connect directly. Some openers need an extra part, and ones with a white learn button may not work.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "homekit",
+        "controller"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "HomeKit Device",
+            "url": "https://www.home-assistant.io/integrations/homekit_controller/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "tailwind-iq3",
+      "level": "model",
+      "brand": "Tailwind",
+      "name": "iQ3 garage door controller",
+      "models": [],
+      "ha_integration": "tailwind",
+      "verdicts": {
+        "offline": "Yes",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tailwind/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects locally"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/tailwind/",
+          "checked": "2026-12-27",
+          "note": "You sign in once to get a local control key"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://www.home-assistant.io/integrations/tailwind/",
+          "checked": "2026-12-27",
+          "note": "Tailwind gives you a key for local control"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Adds smart control to the opener you have. You need a Tailwind account to set it up, then Home Assistant connects locally. It doesn't work with openers that have a white learn button (Security+ 3.0).",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "garage door",
+        "opener",
+        "garage",
+        "controller"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Tailwind",
+            "url": "https://www.home-assistant.io/integrations/tailwind/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
       }
     },
     {
@@ -3467,6 +3872,668 @@
       "security": {
         "known_attacks": [],
         "checked": "2026-12-23"
+      }
+    },
+    {
+      "id": "roomba-matter",
+      "level": "line",
+      "brand": "iRobot",
+      "name": "Roomba models with Matter",
+      "models": [
+        "Combo 10 Max",
+        "Plus 500 Combo",
+        "Max 700"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://9to5mac.com/2025/12/29/roomba-expands-matter-and-homekit-support-to-more-vacuums/",
+          "checked": "2026-12-27",
+          "note": "Matter connects inside your home"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://9to5mac.com/2025/12/29/roomba-expands-matter-and-homekit-support-to-more-vacuums/",
+          "checked": "2026-12-27",
+          "note": "You turn on Matter in iRobot's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://9to5mac.com/2025/12/29/roomba-expands-matter-and-homekit-support-to-more-vacuums/",
+          "checked": "2026-12-27",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant connects through Matter for the basics, like starting, stopping and choosing rooms. Maps and other settings stay in iRobot's app, which needs its cloud. Update the robot first, because Matter came later.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2026-02-13",
+          "text": "iRobot filed for bankruptcy in December 2025 and now belongs to Picea, the company that builds many of its robots. iRobot said the app would keep working.",
+          "source": "https://www.androidauthority.com/p-3640943"
+        }
+      ],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "roomba",
+        "irobot",
+        "505",
+        "705"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "roomba-classic",
+      "level": "line",
+      "brand": "iRobot",
+      "name": "Roomba 600, 900, i, s and j series",
+      "models": [],
+      "ha_integration": "roomba",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://github.com/johnnyh1975/ha_roomba_plus",
+          "checked": "2026-12-27",
+          "note": "Home Assistant can control it without the internet"
+        },
+        "account_required": {
+          "value": false,
+          "source": "https://github.com/johnnyh1975/ha_roomba_plus",
+          "checked": "2026-12-27",
+          "note": "Optional for Home Assistant. iRobot's own app needs one"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/roomba/",
+          "checked": "2026-12-27",
+          "note": "iRobot has not published how local control works"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant connects directly, and it keeps working without the internet. iRobot's own app needs its cloud. The j7 needs an extra step to get its password.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2026-02-13",
+          "text": "iRobot filed for bankruptcy in December 2025 and now belongs to Picea, the company that builds many of its robots. iRobot said the app would keep working.",
+          "source": "https://www.androidauthority.com/p-3640943"
+        }
+      ],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "roomba",
+        "irobot",
+        "braava",
+        "i3",
+        "i7",
+        "j7",
+        "s9"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "iRobot Roomba and Braava",
+            "url": "https://www.home-assistant.io/integrations/roomba/"
+          },
+          {
+            "label": "Roomba+ (community)",
+            "url": "https://github.com/johnnyh1975/ha_roomba_plus"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "roomba-cloud",
+      "level": "line",
+      "brand": "iRobot",
+      "name": "Roomba 105 and 405",
+      "models": [
+        "105",
+        "405"
+      ],
+      "ha_integration": "roomba_plus (community: Roomba+)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/johnnyh1975/ha_roomba_plus",
+          "checked": "2026-12-27",
+          "note": "These models have no local connection"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/johnnyh1975/ha_roomba_plus",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/roomba/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant's own Roomba integration doesn't work with these"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The button on the robot works without the internet, but the app doesn't. The community add-on goes through iRobot's cloud. Some other Roombas have Matter or connect directly.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2026-02-13",
+          "text": "iRobot filed for bankruptcy in December 2025 and now belongs to Picea, the company that builds many of its robots. iRobot said the app would keep working.",
+          "source": "https://www.androidauthority.com/p-3640943"
+        }
+      ],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "roomba",
+        "irobot"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Roomba+ (community)",
+            "url": "https://github.com/johnnyh1975/ha_roomba_plus"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "roomba-matter",
+          "eufy-vacuums-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "eufy-vacuums-matter",
+      "level": "line",
+      "brand": "eufy",
+      "name": "Robot vacuums with Matter",
+      "models": [
+        "Omni E25",
+        "Omni E28",
+        "Omni S2"
+      ],
+      "ha_integration": "matter",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Low",
+        "home_assistant": "Locally"
+      },
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": false,
+          "source": "https://service.eufy.com/article-description/eufy-E25-E28-Robot-Vacuum-s-Matter-Integration-FAQ",
+          "checked": "2026-12-27",
+          "note": "Matter connects inside your home"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://service.eufy.com/article-description/eufy-E25-E28-Robot-Vacuum-s-Matter-Integration-FAQ",
+          "checked": "2026-12-27",
+          "note": "You turn on Matter in eufy's app"
+        },
+        "no_open_standard_or_local_api": {
+          "value": false,
+          "source": "https://service.eufy.com/article-description/eufy-E25-E28-Robot-Vacuum-s-Matter-Integration-FAQ",
+          "checked": "2026-12-27",
+          "note": "Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant connects through Matter for the basics, like starting, stopping and choosing rooms. Maps and other settings stay in eufy's app. Update the robot and the app first.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "robovac",
+        "eufy clean"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      }
+    },
+    {
+      "id": "eufy-vacuums",
+      "level": "line",
+      "brand": "eufy",
+      "name": "Robot vacuums without Matter",
+      "models": [],
+      "ha_integration": "robovac_mqtt (community: eufy-clean)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 6,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/jeppesens/eufy-clean",
+          "checked": "2026-12-27",
+          "note": "The community add-on goes through eufy's cloud for most models. Some can connect locally, with extra setup"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/jeppesens/eufy-clean",
+          "checked": "2026-12-27",
+          "note": "The add-on signs in with your eufy account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://github.com/jeppesens/eufy-clean",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how the community add-on connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The buttons on the robot, or its remote, work without the internet. The community add-on covers many models, including the X10 Pro Omni, X8, L60, C20 and G series, but it needs your eufy account.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "robovac",
+        "eufy clean",
+        "x10",
+        "x8",
+        "l60",
+        "c20",
+        "g30",
+        "s1",
+        "30c"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "eufy-clean (community)",
+            "url": "https://github.com/jeppesens/eufy-clean"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "eufy-vacuums-matter",
+          "roomba-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "roborock-vacuums",
+      "level": "line",
+      "brand": "Roborock",
+      "name": "Robot vacuums",
+      "models": [],
+      "ha_integration": "roborock",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 5,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://www.home-assistant.io/integrations/roborock/",
+          "checked": "2026-12-27",
+          "note": "Without the internet, only models with Matter can be controlled"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/roborock/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://newsroom.roborock.com/gl/news/roborock-releases-matter-protocol-update-leading-smart-home-integration",
+          "checked": "2026-12-27",
+          "note": "Some models have Matter, including the Saros line, S8 MaxV Ultra and Qrevo Curv"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant works well with these, but the robot has to reach Roborock's cloud. If you want it to work offline, pick a model with Matter, which covers the basics.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "saros",
+        "qrevo",
+        "s8",
+        "q7",
+        "q10"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Roborock",
+            "url": "https://www.home-assistant.io/integrations/roborock/"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27",
+        "updates": "Promises at least two years of security updates, but only for buyers in Europe, the UK and Australia. We found no promise for the US.",
+        "updates_source": "https://global.roborock.com/pages/software-security-support-policy"
+      },
+      "alternatives": {
+        "ids": [
+          "roomba-matter",
+          "eufy-vacuums-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "ecovacs-deebot",
+      "level": "line",
+      "brand": "Ecovacs",
+      "name": "Deebot robot vacuums",
+      "models": [],
+      "ha_integration": "ecovacs",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 5,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://www.home-assistant.io/integrations/ecovacs/",
+          "checked": "2026-12-27",
+          "note": "Home Assistant goes through Ecovacs's cloud, except on models with Matter"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/ecovacs/",
+          "checked": "2026-12-27"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://www.ecovacs.com/global/newsroom/official-news/60",
+          "checked": "2026-12-27",
+          "note": "Ecovacs said the X2, T50 and X8 lines would get Matter"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "Home Assistant goes through Ecovacs's cloud and needs your Ecovacs login. Some models also have Matter, which covers the basics inside your home.",
+      "owner_review": null,
+      "history": [
+        {
+          "date": "2024-10-14",
+          "text": "In 2024, hackers took over several Deebot X2 vacuums in the US, watched through the camera and shouted at the owners. Researchers had warned Ecovacs about security flaws before that. Ecovacs promised an update, so install the latest one.",
+          "source": "https://www.malwarebytes.com/blog/news/2024/10/robot-vacuum-cleaners-hacked-to-spy-on-insult-owners"
+        }
+      ],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "deebot"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Ecovacs",
+            "url": "https://www.home-assistant.io/integrations/ecovacs/"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "roomba-matter",
+          "eufy-vacuums-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "dreame-vacuums",
+      "level": "line",
+      "brand": "Dreame",
+      "name": "Robot vacuums",
+      "models": [],
+      "ha_integration": "dreame_vacuum (community)",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "Medium",
+        "home_assistant": "Community add-on only"
+      },
+      "lock_in_points": 5,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": "partly",
+          "source": "https://github.com/Tasshack/dreame-vacuum",
+          "checked": "2026-12-27",
+          "note": "The community add-on uses your Dreame account, or connects locally on some models"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://github.com/Tasshack/dreame-vacuum",
+          "checked": "2026-12-27",
+          "note": "Needed for Dreame's app and for most models in the add-on"
+        },
+        "no_open_standard_or_local_api": {
+          "value": "partly",
+          "source": "https://www.dreametech.com/blogs/blog/matter-robot-vacuum",
+          "checked": "2026-12-27",
+          "note": "Matter is coming to some models through updates"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The community add-on works with many models, but usually through Dreame's cloud. Dreame is adding Matter to some models, so check yours before you buy.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Dreame Vacuum (community)",
+            "url": "https://github.com/Tasshack/dreame-vacuum"
+          },
+          {
+            "label": "Matter",
+            "url": "https://www.home-assistant.io/integrations/matter/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "roomba-matter",
+          "eufy-vacuums-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
+      }
+    },
+    {
+      "id": "shark-robot-vacuums",
+      "level": "line",
+      "brand": "Shark",
+      "name": "Robot vacuums with the SharkClean app",
+      "models": [],
+      "ha_integration": "sharkiq",
+      "verdicts": {
+        "offline": "Partly",
+        "lock_in": "High",
+        "home_assistant": "Through the cloud"
+      },
+      "lock_in_points": 8,
+      "lock_in_unknown": [],
+      "facts": {
+        "smart_control_needs_cloud": {
+          "value": true,
+          "source": "https://github.com/home-assistant/core/blob/dev/homeassistant/components/sharkiq/manifest.json",
+          "checked": "2026-12-27",
+          "note": "Home Assistant connects through Shark's cloud"
+        },
+        "account_required": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/sharkiq/",
+          "checked": "2026-12-27",
+          "note": "It signs in with your SharkClean account"
+        },
+        "no_open_standard_or_local_api": {
+          "value": true,
+          "source": "https://www.home-assistant.io/integrations/sharkiq/",
+          "checked": "2026-12-27",
+          "note": "None found. The source shows how Home Assistant connects instead"
+        },
+        "core_features_need_subscription": {
+          "value": false,
+          "note": "No mention of a paid plan found, but no page confirms it"
+        }
+      },
+      "summary": "The buttons on the robot work without the internet, but maps, schedules and room cleaning need the app. Home Assistant goes through Shark's cloud, and not every model may work.",
+      "owner_review": null,
+      "history": [],
+      "keywords": [
+        "robot vacuum",
+        "vacuum",
+        "mop",
+        "matrix",
+        "powerdetect",
+        "sharkclean"
+      ],
+      "setup": {
+        "links": [
+          {
+            "label": "Shark IQ",
+            "url": "https://www.home-assistant.io/integrations/sharkiq/"
+          }
+        ]
+      },
+      "security": {
+        "known_attacks": [],
+        "checked": "2026-12-27"
+      },
+      "alternatives": {
+        "ids": [
+          "roomba-matter",
+          "eufy-vacuums-matter",
+          "roomba-classic"
+        ],
+        "note": "Compare cleaning features too. This only looks at lock-in."
       }
     }
   ]
