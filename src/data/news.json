@@ -2,6 +2,17 @@
   "checked": "2026-12-24",
   "items": [
     {
+      "date": "2026-11-11",
+      "about": "ecobee",
+      "text": "ecobee is turning off the smart features on its Switch+ light switch on March 2, 2027. The ecobee app, Alexa, Google Home, SmartThings and IFTTT will stop working with it. Apple Home will keep working, and so will the switch itself. US owners can ask for a $25 gift card until June 30, 2027.",
+      "source": "https://mobilesyrup.com/2026/11/11/ecobee-switch-end-smart-features-compensation/",
+      "alert": {
+        "title": "ecobee Switch+ loses its smart features in March 2027",
+        "affects": "ecobee Switch+ light switches. Its thermostats aren't affected.",
+        "status": "Ends March 2, 2027. Set up anything you want to keep, such as Apple Home, before then."
+      }
+    },
+    {
       "date": "2026-12-11",
       "about": "Home Assistant",
       "text": "Home Assistant fixed critical flaws in a code library it uses. In some conditions they could let an attacker run code. Home Assistant says it has no evidence of attacks on its users. Its cloud remote access stays off for older versions until you update.",
