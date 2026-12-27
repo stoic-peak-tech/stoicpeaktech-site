@@ -48,7 +48,8 @@ const devices = [...data.devices]
     security: d.security as Security,
     instead: alternatives(d.id, d.lock_in_points, 'alternatives' in d ? (d.alternatives as Alternatives) : undefined),
     insteadNote: 'alternatives' in d ? (d.alternatives as Alternatives).note : undefined,
-    search: [d.brand, d.name, ...d.models, ...d.keywords].join(' ').toLowerCase(),
+    moreModels: 'more_models' in d ? (d.more_models as string[]) : [],
+    search: [d.brand, d.name, ...d.models, ...('more_models' in d ? (d.more_models as string[]) : []), ...d.keywords].join(' ').toLowerCase(),
     factList: Object.entries(d.facts as Record<string, Fact>).map(([key, f]) => ({
       label: factLabels[key] ?? key,
       answer: answer(f),
@@ -111,7 +112,7 @@ function reportLink(product: string, id: string): string {
         <article class="card" id={d.id} data-search={d.search}>
           <span class="tag">{d.brand}</span>
           <h3>{d.name}</h3>
-          {d.models.length > 0 && <p class="models">{d.level === 'line' ? 'Models checked: ' : 'Model: '}{d.models.join(', ')}</p>}
+          {d.models.length > 0 && <p class="models">{d.level === 'line' ? 'Models checked: ' : 'Model: '}{d.models.join(', ')}{d.moreModels.length > 0 && ` and ${d.moreModels.length} more. Search for yours above.`}</p>}
           <dl>
             {d.video && <div><dt>Video stays at home?</dt><dd>{d.video.verdict}</dd></div>}
             <div><dt>Works offline?</dt><dd>{d.verdicts.offline}</dd></div>
