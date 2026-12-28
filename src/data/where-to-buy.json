@@ -329,6 +329,265 @@
         }
       ],
       "note": "Out of stock when I checked."
+    },
+    "aqara-g410": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Aqara",
+          "url": "https://us.aqara.com/products/video-doorbell-g410"
+        }
+      ],
+      "note": "Comes in black or gray."
+    },
+    "honeywell-x2s": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Honeywell Home",
+          "url": "https://www.honeywellhome.com/products/x2s-smart-thermostat"
+        }
+      ],
+      "note": "The model is RTH2CWF."
+    },
+    "aqara-hubs": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Aqara, Hub M100",
+          "url": "https://us.aqara.com/products/hub-m100"
+        },
+        {
+          "store": "Aqara, Hub M200",
+          "url": "https://us.aqara.com/products/hub-m200"
+        },
+        {
+          "store": "Aqara, Hub M3",
+          "url": "https://us.aqara.com/products/hub-m3"
+        }
+      ],
+      "note": "These three support Matter. The older M2 isn't in Aqara's US store."
+    },
+    "aqara-locks-thread": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Aqara, U300 lever lock",
+          "url": "https://us.aqara.com/products/smart-lock-u300"
+        },
+        {
+          "store": "Aqara, U400 deadbolt",
+          "url": "https://us.aqara.com/products/smart-lock-u400"
+        },
+        {
+          "store": "ameriDroid, U300",
+          "url": "https://ameridroid.com/products/smart-lock-u300"
+        },
+        {
+          "store": "ameriDroid, U400",
+          "url": "https://ameridroid.com/products/aqara-smart-lock-u400-black"
+        }
+      ],
+      "note": "The U200 was out of stock at Aqara's store when I checked. A Thread border router is sold separately."
+    },
+    "aqara-zigbee-sensors": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Aqara, door sensor",
+          "url": "https://us.aqara.com/products/door-and-window-sensor"
+        },
+        {
+          "store": "Aqara, motion sensor P1",
+          "url": "https://us.aqara.com/products/motion-sensor-p1"
+        },
+        {
+          "store": "Aqara, temperature sensor",
+          "url": "https://us.aqara.com/products/temperature-and-humidity-sensor"
+        },
+        {
+          "store": "ameriDroid, temperature sensor",
+          "url": "https://ameridroid.com/products/aqara-temperature-and-humidity-sensor"
+        }
+      ],
+      "note": "These links are for the Zigbee versions. Ones with P2 in the name use Thread instead."
+    },
+    "cync-matter": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "GE, color A19 bulb (2-pack)",
+          "url": "https://shop.gelighting.com/products/ge-cync-a19-smart-led-light-bulbs-color-changing-smart-wifi-lights-matter-compatible-works-with-alexa-and-google-home-2-pk"
+        }
+      ],
+      "note": "For anything else in the range, look for the Matter logo on the box. Older Cync products don't have Matter."
+    },
+    "ecobee-thermostats": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "ecobee, Essential",
+          "url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-essential/"
+        },
+        {
+          "store": "ecobee, Enhanced",
+          "url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-enhanced/"
+        },
+        {
+          "store": "ecobee, Premium",
+          "url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-premium/"
+        }
+      ],
+      "note": "All three list Apple HomeKit, which is how Home Assistant connects locally."
+    },
+    "kwikset-halo-select": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Kwikset, Halo Select",
+          "url": "https://www.kwikset.com/products/detail/halo-select-touchscreen-wi-fi-and-matter-enabled-smart-lock"
+        }
+      ],
+      "note": "Look for \"Halo Select\". The plain Halo and Halo Touch don't have Matter."
+    },
+    "leviton-decora-wifi-2nd-gen": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Leviton, plug D215P",
+          "url": "https://store.leviton.com/products/decora-smart-wi-fi-2nd-gen-mini-plug-in-switch-d215p-1bw"
+        },
+        {
+          "store": "Leviton, dimmer plug D23LP",
+          "url": "https://store.leviton.com/products/decora-smart-wi-fi-mini-plug-in-dimmer-2nd-gen-d23lp-2rw"
+        },
+        {
+          "store": "Leviton, outlet D215R",
+          "url": "https://store.leviton.com/products/decora-smart-wi-fi-tamper-resistant-outlet-2nd-gen-d215r-1bw"
+        },
+        {
+          "store": "Leviton, motion dimmer D2MSD",
+          "url": "https://store.leviton.com/products/decora-smart-motion-sensing-dimmer-d2msd-2rw"
+        }
+      ],
+      "note": "Look for 2nd Gen on the box. Model numbers that start with DW are the older kind, without Matter."
+    },
+    "lifx-lights": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "LIFX, color A19 bulb",
+          "url": "https://www.lifx.com/products/lifx-color-800-e26-1pk"
+        },
+        {
+          "store": "LIFX, all bulbs",
+          "url": "https://www.lifx.com/collections/lightbulbs"
+        }
+      ]
+    },
+    "nanoleaf-panels": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Nanoleaf, Shapes",
+          "url": "https://nanoleaf.me/en-us/products/nanoleaf-shapes"
+        },
+        {
+          "store": "Nanoleaf, Elements",
+          "url": "https://nanoleaf.me/en-us/products/nanoleaf-elements"
+        },
+        {
+          "store": "Nanoleaf, Lines",
+          "url": "https://nanoleaf.me/en-us/products/nanoleaf-lines"
+        }
+      ],
+      "note": "Choose a starter kit first. Expansion packs need one."
+    },
+    "reolink-cameras": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Reolink, E1 Pro (indoor, Wi-Fi)",
+          "url": "https://reolink.com/us/product/e1-pro/"
+        },
+        {
+          "store": "Reolink, RLC-810A (outdoor, wired)",
+          "url": "https://reolink.com/us/product/rlc-810a/"
+        }
+      ],
+      "note": "Both list RTSP and ONVIF, which let other systems connect locally. The RLC-810A gets power and data from one network cable."
+    },
+    "shelly-wifi": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Shelly, 1 Gen4 relay",
+          "url": "https://us.shelly.com/products/shelly-1-gen4"
+        },
+        {
+          "store": "Shelly, Plug US Gen4 (2-pack)",
+          "url": "https://us.shelly.com/products/shelly-plug-us-gen4-white-2-pack"
+        }
+      ],
+      "note": "The relay goes inside the wall behind a switch."
+    },
+    "switchbot": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "SwitchBot, Bot",
+          "url": "https://us.switch-bot.com/products/switchbot-bot"
+        },
+        {
+          "store": "SwitchBot, Curtain 3",
+          "url": "https://us.switch-bot.com/products/switchbot-curtain-3"
+        },
+        {
+          "store": "SwitchBot, Hub Mini Matter",
+          "url": "https://us.switch-bot.com/products/switchbot-hub-mini-matter-enabled"
+        },
+        {
+          "store": "ameriDroid, Hub 3",
+          "url": "https://ameridroid.com/products/switchbot-hub-3"
+        }
+      ],
+      "note": "If you need a hub, both hubs here support Matter. The older Hub Mini looks similar but doesn't."
+    },
+    "tapo-cameras": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Tapo, C120 (indoor or outdoor)",
+          "url": "https://www.tapo.com/us/product/tapo-c120-security-camera"
+        },
+        {
+          "store": "Tapo, C210 (indoor, turns)",
+          "url": "https://www.tapo.com/us/product/tapo-c210-security-camera"
+        }
+      ],
+      "note": "Both plug in. Tapo's battery cameras aren't covered here."
+    },
+    "third-reality": {
+      "checked": "2026-12-28",
+      "links": [
+        {
+          "store": "Third Reality, door sensor",
+          "url": "https://www.thirdreality.com/products/door-window-sensor"
+        },
+        {
+          "store": "Third Reality, motion sensor",
+          "url": "https://www.thirdreality.com/products/motion-sensor"
+        },
+        {
+          "store": "ameriDroid, door sensor",
+          "url": "https://ameridroid.com/products/thirdreality-door-window-sensor"
+        },
+        {
+          "store": "ameriDroid, leak sensor",
+          "url": "https://ameridroid.com/products/thirdreality-water-leak-sensor"
+        }
+      ],
+      "note": "These links are for Zigbee models. Some Third Reality products use Matter or Wi-Fi, so check the page before you buy."
     }
   }
 }

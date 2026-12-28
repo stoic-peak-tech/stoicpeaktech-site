@@ -40,13 +40,13 @@ function alternatives(id: string, points: number, a?: Alternatives) {
   });
 }
 
-type Buy = { links: { store: string; url: string }[]; note?: string };
+type Buy = { checked?: string; links: { store: string; url: string }[]; note?: string };
 
-// Store links are only for devices that work offline and have low lock-in. The build stops if one no longer does.
+// Store links are only for devices with low lock-in. The build stops if one no longer has it, or needs the internet to work at all.
 const buy: Record<string, Buy> = stores.devices;
 for (const id of Object.keys(buy)) {
   const d = data.devices.find((x) => x.id === id);
-  if (!d || d.verdicts.offline !== 'Yes' || d.verdicts.lock_in !== 'Low') {
+  if (!d || d.verdicts.offline === 'No' || d.verdicts.lock_in !== 'Low') {
     throw new Error(`where-to-buy.json lists ${id}, which is missing, doesn't work offline or doesn't have low lock-in.`);
   }
 }
@@ -185,7 +185,7 @@ function reportLink(product: string, id: string): string {
               <ul>
                 {d.buy.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.store}<span class="sr">, {d.brand} {d.name}</span></a></li>)}
               </ul>
-              <p class="note">{d.buy.note && `${d.buy.note} `}Links checked {longDate(stores.checked)}.</p>
+              <p class="note">{d.buy.note && `${d.buy.note} `}Links checked {longDate(d.buy.checked ?? stores.checked)}.</p>
             </div>
           )}
           <details>
@@ -264,7 +264,7 @@ function reportLink(product: string, id: string): string {
       <p><strong>From the open device lists</strong> means the answer comes from the standard it uses. Zigbee and Z-Wave devices can pair directly with Home Assistant, with no company cloud or account. You need a Zigbee or Z-Wave radio, and if you use the maker's own hub or app instead, its rules apply. I haven't checked these for subscriptions.</p>
       <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. The Z-Wave pairing steps come from Z-Wave JS too. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
       <p><strong>Similar, with less lock-in</strong> lists products of the same kind that I've checked and that have low lock-in. I pick them by hand from the answers here. It isn't a review of how well they work, so check that one fits your home before you buy.</p>
-      <p><strong>Where to buy</strong> appears on some devices that work offline and have low lock-in. The maker's own page comes first, then other stores where I found the same model. Stock and sellers change, so check the model number and who's selling it before you pay.</p>
+      <p><strong>Where to buy</strong> appears only on devices with low lock-in. The maker's own page comes first, then other stores where I found the same model. If a card covers several products, each link says which one it's for. Stock and sellers change, so check the model number and who's selling it before you pay.</p>
       <p>Commission never affects an answer or a suggestion. The store links are plain links, and I earn nothing from them. There are no affiliate links on this page.</p>
     </div>
   </div>

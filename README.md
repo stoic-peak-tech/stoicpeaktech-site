@@ -67,9 +67,10 @@ The script prints what was added and removed. Update the two list versions in `t
 
 `src/data/where-to-buy.json` lists store links by device id. They show on the card under "Where to buy", in the order listed, with an optional `note`.
 
-- **Which devices:** only ones that work offline and have low lock-in. The build stops if a listed device no longer does.
+- **Which devices:** only ones with low lock-in. The build stops if a listed device no longer has it, or if "Works offline" becomes "No".
 - **Which links:** the maker's page first, then stores that have the same model, sold by the store or the maker and not an outside seller. Use plain links with no affiliate or tracking tags, and no prices.
-- **Checking them:** open each link and look at the model, the stock and who's selling it. Then change `checked`, which is the date shown on every card.
+- **Checking them:** open each link and look at the model, the stock and who's selling it. Then change `checked`, which is the date shown on the cards. A device can have its own `checked` date, which is used instead.
+- **Cards that cover several products:** link to models that match the card's answers, and name the model in `store`.
 
 These links are in their own file so the weekly check doesn't request them. Some stores refuse scripts or don't allow them.
 
