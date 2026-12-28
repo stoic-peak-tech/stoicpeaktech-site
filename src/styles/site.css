@@ -123,27 +123,32 @@ main.doc h2[id]{scroll-margin-top:84px}
 .about.single{grid-template-columns:minmax(0,46em)}
 #reviewed-title{scroll-margin-top:84px}
 #reviewed .lead{margin-bottom:18px}
-.checker{display:grid;gap:8px}
+.checker{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;align-items:start}
+#reviewed{scroll-margin-top:84px}
+.btn.all{display:none;margin-top:22px;background:none;border-color:var(--teal);color:var(--teal-dark)}
+.btn.all:hover{background:var(--card)}
+/* Without scripts there's no button, so every card shows. */
+@media(scripting:enabled){
+  .checker.short .device:nth-child(n+7):not(.linked){display:none}
+  .btn.all:not([hidden]){display:inline-block}
+}
 .checker .device{padding:0}
 .checker .device[hidden]{display:none}
-.checker .device>summary{display:grid;grid-template-columns:minmax(0,1fr) 110px 140px 190px 12px;gap:4px 18px;align-items:center;padding:12px 18px;color:var(--ink);font-weight:400;list-style:none;border-radius:10px}
+.checker .device>summary{display:grid;grid-template-columns:90px 1fr 1.25fr;gap:8px 10px;padding:14px 18px;position:relative;color:var(--ink);font-weight:400;list-style:none;border-radius:10px}
+.checker .device .who{grid-column:1/-1;padding-right:26px}
 .checker .device>summary::-webkit-details-marker{display:none}
-.checker .device>summary::after{content:"";width:8px;height:8px;border:solid var(--teal-dark);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.checker .device>summary::after{content:"";position:absolute;right:20px;top:24px;width:8px;height:8px;border:solid var(--teal-dark);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .checker .device[open]>summary::after{transform:rotate(225deg)}
 .checker .device>summary:hover h3{text-decoration:underline}
 .checker .device .tag{margin:0;letter-spacing:.1em}
 .checker .device h3{margin:0;font-size:17px;line-height:1.35}
-.checker .verdict{font-size:15px;line-height:1.35}
+.checker .verdict{font-size:14px;line-height:1.35}
 .checker .verdict>span{display:block;font-size:13px;color:var(--stone)}
 .checker .verdict strong{font-weight:600}
 .checker .body{padding:16px 18px 20px;border-top:1px solid var(--line)}
-.checker .body>*{max-width:46em}
 @media(max-width:760px){
   .jump ul{display:block}
-  .checker .device>summary{grid-template-columns:90px 1fr 1.25fr;gap:8px 10px;padding:12px 14px;position:relative}
-  .checker .device .who{grid-column:1/-1;padding-right:26px}
-  .checker .device>summary::after{position:absolute;right:18px;top:20px}
-  .checker .verdict{font-size:14px}
+  .checker{grid-template-columns:minmax(0,1fr);gap:10px}
 }
 .checker .card{scroll-margin-top:84px}
 .checker .models{margin:0;color:var(--stone);font-size:15px}
