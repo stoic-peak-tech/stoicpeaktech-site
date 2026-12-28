@@ -44,9 +44,10 @@ The dev server prints its local address, usually `http://localhost:4321`.
 
 ## Device checker data
 
-The checker uses three files:
+The checker uses four files:
 
 - `src/data/devices.json` holds the devices checked by hand.
+- `src/data/where-to-buy.json` holds the store links for some of those devices.
 - `public/data/device-index.json` is generated from the open Zigbee and Z-Wave device lists. Don't edit it by hand.
 - `public/data/pairing.json` is generated too. It holds the Z-Wave removal, pairing and reset steps, and loads only when someone opens them.
 
@@ -61,6 +62,16 @@ npm run import
 The script needs git and an internet connection, because it checks which Zigbee2MQTT pages have pairing steps. The site links to those pages and doesn't copy them, because their license is GPL. The Z-Wave steps are MIT.
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
+
+### Where to buy
+
+`src/data/where-to-buy.json` lists store links by device id. They show on the card under "Where to buy", in the order listed, with an optional `note`.
+
+- **Which devices:** only ones that work offline and have low lock-in. The build stops if a listed device no longer does.
+- **Which links:** the maker's page first, then stores that have the same model, sold by the store or the maker and not an outside seller. Use plain links with no affiliate or tracking tags, and no prices.
+- **Checking them:** open each link and look at the model, the stock and who's selling it. Then change `checked`, which is the date shown on every card.
+
+These links are in their own file so the weekly check doesn't request them. Some stores refuse scripts or don't allow them.
 
 ### Alerts
 

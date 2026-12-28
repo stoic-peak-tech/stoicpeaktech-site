@@ -1,0 +1,334 @@
+{
+  "checked": "2026-12-27",
+  "devices": {
+    "honeywell-x8s": {
+      "links": [
+        {
+          "store": "Honeywell Home",
+          "url": "https://www.honeywellhome.com/products/x8s-smart-thermostat"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/336936223"
+        },
+        {
+          "store": "Lowe's",
+          "url": "https://www.lowes.com/pd/Honeywell-Home-Resideo-black-Smart-Compatible-Thermostat-with-Wi-Fi-Compatibility/5016397809"
+        },
+        {
+          "store": "Best Buy",
+          "url": "https://www.bestbuy.com/product/honeywell-home-x8s-smart-thermostat-with-video-doorbell-compatibility-and-iaq-control-black/JJ8Z85CXSC"
+        }
+      ],
+      "note": "The stores have the black one, model X8VMC8B."
+    },
+    "google-nest-learning-thermostat-4": {
+      "links": [
+        {
+          "store": "Google Store",
+          "url": "https://store.google.com/us/product/nest_learning_thermostat_4th_gen"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/330451503"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B01HHQZHRK"
+        },
+        {
+          "store": "Lowe's",
+          "url": "https://www.lowes.com/pd/Google-Nest-Learning/5015139907"
+        }
+      ],
+      "note": "The stores have the polished gold one, GA05171-US."
+    },
+    "google-nest-thermostat-2020": {
+      "links": [
+        {
+          "store": "Google Store",
+          "url": "https://store.google.com/us/product/nest_thermostat"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/314573006"
+        },
+        {
+          "store": "Best Buy",
+          "url": "https://www.bestbuy.com/product/google-nest-thermostat-programmable-wi-fi-smart-thermostat-snow/JJ8T5C793V"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B08HRPDBFF"
+        }
+      ],
+      "note": "The Amazon link is Charcoal and lists the Canadian part number, GA02081-CA."
+    },
+    "aqara-thermostat-w200": {
+      "links": [
+        {
+          "store": "Aqara",
+          "url": "https://www.aqara.com/us/product/thermostat-hub-w200/"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B0G25F5XC1"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/Aqara-Wall-Smart-Thermostat-W200-SRT-A06E/342142562"
+        },
+        {
+          "store": "ameriDroid",
+          "url": "https://ameridroid.com/products/aqara-thermostat-hub-w200"
+        }
+      ],
+      "note": "The C-wire adapter is sold separately."
+    },
+    "schlage-encode-plus": {
+      "links": [
+        {
+          "store": "Schlage",
+          "url": "https://www.schlage.com/en/home/products/BE499WBCENFFF.html"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/322082407"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B09RS6C1SJ"
+        },
+        {
+          "store": "Lowe's",
+          "url": "https://www.lowes.com/pd/Schlage/5014110873"
+        }
+      ],
+      "note": "The stores have it in matte black. Look for \"Encode Plus\". The plain Encode is a different lock."
+    },
+    "lutron-caseta": {
+      "links": [
+        {
+          "store": "Lutron",
+          "url": "https://www.casetawireless.com/us/en/products/expansion-kits-and-smart-bridge/smart-hub-formerly-smart-bridge"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/206148281"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B00XPW67ZM"
+        },
+        {
+          "store": "Lowe's",
+          "url": "https://www.lowes.com/pd/Lutron-Caseta-Wireless-Smart-Bridge-White/1000449709"
+        }
+      ],
+      "note": "These links are for the hub, L-BDG2-WH. Dimmers and switches are sold separately."
+    },
+    "yale-assure-lock-2": {
+      "links": [
+        {
+          "store": "Yale, Bluetooth version",
+          "url": "https://shopyalehome.com/products/yale-assure-lock-2-touchscreen-with-bluetooth"
+        },
+        {
+          "store": "Yale, Wi-Fi version",
+          "url": "https://shopyalehome.com/products/yale-assure-lock-2-touchscreen-with-wi-fi"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/322081820"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B0CB6XM3G8"
+        }
+      ],
+      "note": "The stores have the Wi-Fi touchscreen lock in black, YRD420-WF1."
+    },
+    "august-wifi-smart-lock": {
+      "links": [
+        {
+          "store": "August",
+          "url": "https://august.com/products/august-wifi-smart-lock"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/312489498"
+        },
+        {
+          "store": "Lowe's",
+          "url": "https://www.lowes.com/pd/August-Wi-Fi-Smart-Lock-Silver/1003164106"
+        }
+      ],
+      "note": "The stores have the silver one."
+    },
+    "philips-hue-bridge": {
+      "links": [
+        {
+          "store": "Philips Hue",
+          "url": "https://www.philips-hue.com/en-us/p/hue-bridge-hue/046677458478"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/303070022"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B016H0QZ7I"
+        }
+      ],
+      "note": "These links are for the standard Bridge, not the Bridge Pro. Lights are sold separately."
+    },
+    "schlage-be469": {
+      "links": [
+        {
+          "store": "Schlage",
+          "url": "https://www.schlage.com/en/home/products/BE469ZPCENFFF.html"
+        },
+        {
+          "store": "Home Depot",
+          "url": "https://www.homedepot.com/p/308496929"
+        }
+      ],
+      "note": "The current version is BE469ZP. The BE468 is a different lock."
+    },
+    "reolink-battery-doorbell-2nd-gen": {
+      "links": [
+        {
+          "store": "Reolink",
+          "url": "https://reolink.com/us/product/reolink-video-doorbell-2nd-gen/"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B0HCN484QV"
+        }
+      ],
+      "note": "The first generation looks similar, so check that the page says 2nd Gen."
+    },
+    "tp-link-kasa-tapo-matter": {
+      "links": [
+        {
+          "store": "Kasa",
+          "url": "https://www.kasasmart.com/us/products/smart-plugs/kasa-smart-plug-slim-energy-monitoring-kp125m"
+        },
+        {
+          "store": "Amazon (2-pack)",
+          "url": "https://www.amazon.com/dp/B0BYGRLRS1"
+        }
+      ],
+      "note": "These links are for the KP125M plug. The M at the end marks the Matter version."
+    },
+    "broadlink-remotes": {
+      "links": [
+        {
+          "store": "BroadLink",
+          "url": "https://www.ibroadlink.com/productinfo/762674.html"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B07ZSF46BX"
+        }
+      ],
+      "note": "These links are for the RM4 mini, which is infrared only. For radio remotes you need the RM4 pro."
+    },
+    "konnected-gdo-blaq": {
+      "links": [
+        {
+          "store": "Konnected",
+          "url": "https://konnected.io/products/smart-garage-door-opener-blaq-myq-alternative"
+        },
+        {
+          "store": "Amazon",
+          "url": "https://www.amazon.com/dp/B0D5JVRRX2"
+        }
+      ],
+      "note": "The GDO White is a different product."
+    },
+    "sonoff-s31-lite-zb": {
+      "links": [
+        {
+          "store": "SONOFF",
+          "url": "https://sonoff.tech/en-us/products/sonoff-s31-lite-zb-smart-plug-us-type-zigbee-version"
+        },
+        {
+          "store": "ameriDroid",
+          "url": "https://ameridroid.com/products/sonoff-s31-lite-zb-smart-plug-us-type"
+        }
+      ],
+      "note": "SONOFF was out of stock when I checked."
+    },
+    "rainbird-lnk": {
+      "links": [
+        {
+          "store": "Rain Bird",
+          "url": "https://store.rainbird.com/lnk-wifi-module-1.html"
+        },
+        {
+          "store": "Sprinkler Warehouse",
+          "url": "https://www.sprinklerwarehouse.com/rain-bird-lnk2-wifi-module-for-esp-tm2-4me-me3-st8-wifi-and-rzxe-wifi-controllers-lnk2wifi"
+        }
+      ],
+      "note": "This is an add-on. You need a Rain Bird controller that takes it."
+    },
+    "meross-matter-homekit": {
+      "links": [
+        {
+          "store": "Meross (4-pack)",
+          "url": "https://shop.meross.com/products/matter-smart-plug-mss315-us"
+        }
+      ],
+      "note": "This link is for the MSS315, which works with Matter."
+    },
+    "meross-garage-homekit": {
+      "links": [
+        {
+          "store": "Meross",
+          "url": "https://shop.meross.com/products/smart-wifi-garage-door-opener"
+        }
+      ],
+      "note": "This link is for the MSG100HK. Choose the US version."
+    },
+    "ratgdo": {
+      "links": [
+        {
+          "store": "ratcloud",
+          "url": "https://ratcloud.llc/products/ratgdo32"
+        }
+      ],
+      "note": "This is the maker's store. The link is for the ratgdo32."
+    },
+    "tailwind-iq3": {
+      "links": [
+        {
+          "store": "Tailwind, iQ3 2.1",
+          "url": "https://gotailwind.com/products/pre-order-tailwind-iq3-2-1-2nd-generation-smart-garage-door-and-gate-controller"
+        },
+        {
+          "store": "Tailwind, iQ3 2.0",
+          "url": "https://gotailwind.com/products/tailwind-iq3-2-0-2nd-generation-smart-garage-door-controller"
+        }
+      ]
+    },
+    "opensprinkler": {
+      "links": [
+        {
+          "store": "OpenSprinkler",
+          "url": "https://opensprinkler.com/product/opensprinkler/"
+        }
+      ],
+      "note": "Choose the version that suits your sprinkler valves."
+    },
+    "amazon-basics-matter-plug": {
+      "links": [
+        {
+          "store": "Amazon (1-pack)",
+          "url": "https://www.amazon.com/dp/B0DP8KKHQB"
+        }
+      ],
+      "note": "Out of stock when I checked."
+    }
+  }
+}
