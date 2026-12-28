@@ -138,7 +138,7 @@ function reportLink(product: string, id: string): string {
     <div id="reviewed">
     <h2 id="reviewed-title">Checked by hand</h2>
     <p class="lead">Open a device to see the details, the sources and how to set it up.</p>
-    <div class="checker" id="devices">
+    <div class="checker short" id="devices">
       {devices.map((d) => (
         <details class="card device" id={d.id} data-search={d.search}>
           <summary>
@@ -212,6 +212,7 @@ function reportLink(product: string, id: string): string {
         </details>
       ))}
     </div>
+    <button id="all" class="btn all" type="button" aria-expanded="false" aria-controls="devices">Show all {devices.length} devices</button>
     </div>
 
     <div id="listed" hidden>
@@ -261,17 +262,20 @@ function reportLink(product: string, id: string): string {
   const more = document.getElementById('more');
   const devices = document.getElementById('devices');
   const reviewed = document.getElementById('reviewed');
+  const all = document.getElementById('all');
   // These make way for the results while someone is searching.
   const intro = ['jump', 'latest', 'meaning'].map((id) => document.getElementById(id));
 
   const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-  if (input && count && none && listed && results && more && devices && reviewed) {
+  if (input && count && none && listed && results && more && devices && reviewed && all) {
     const cards = Array.from(devices.querySelectorAll<HTMLElement>('[data-search]'));
     const initial = count.textContent ?? '';
     let rows: Row[] | null = null;
     let loading: Promise<void> | null = null;
     let failed = false;
+    let expanded = false;
+    const allLabel = all.textContent ?? '';
 
     // The list loads only when someone uses the search box.
     const load = () => {
@@ -410,10 +414,13 @@ function reportLink(product: string, id: string): string {
     };
 
     function update() {
-      if (!input || !count || !none || !listed || !results || !more || !reviewed) return;
+      if (!input || !count || !none || !listed || !results || !more || !devices || !reviewed || !all) return;
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       const searching = words.length > 0;
       for (const el of intro) if (el) el.hidden = searching;
+      // The first few cards show until someone asks for the rest. A search looks through all of them.
+      devices.classList.toggle('short', !expanded && !searching);
+      all.hidden = searching;
       let shown = 0;
       for (const card of cards) {
         const match = words.every((w) => (card.dataset.search ?? '').includes(w));
@@ -464,9 +471,20 @@ function reportLink(product: string, id: string): string {
         input.value = '';
         update();
       }
-      if (target instanceof HTMLDetailsElement) target.open = true;
+      if (target instanceof HTMLDetailsElement) {
+        target.classList.add('linked');
+        target.open = true;
+      }
       target.scrollIntoView();
     };
+    all.addEventListener('click', () => {
+      expanded = !expanded;
+      all.textContent = expanded ? 'Show fewer devices' : allLabel;
+      all.setAttribute('aria-expanded', String(expanded));
+      update();
+      if (expanded) cards.find((c) => c.matches('.device:nth-child(n+7)'))?.querySelector('summary')?.focus({ preventScroll: true });
+      else reviewed.scrollIntoView();
+    });
     // Following a link to the current address doesn't fire hashchange, so suggestions are handled on click.
     devices.addEventListener('click', (e) => {
       const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('.instead a') : null;
