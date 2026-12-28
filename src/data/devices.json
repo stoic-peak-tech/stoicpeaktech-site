@@ -1965,9 +1965,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "source": "https://support.simplisafe.com/conversations/product-requests-and-suggestions/expose-cameras-to-real-time-streaming-protocol-rtsp/624763b3385d98640adcb954",
-          "checked": "2026-12-26",
-          "note": "SimpliSafe lists the request for RTSP video as not in development"
+          "source": "https://support.simplisafe.com/articles/using-your-system/does-simplisafe-integrate-with-other-smart-home-devices",
+          "checked": "2026-12-27",
+          "note": "SimpliSafe says it works with Alexa, Google and August locks, but not Apple Home. It lists no way to connect directly to the cameras"
         },
         "core_features_need_subscription": {
           "value": true,
@@ -3201,6 +3201,16 @@
       "summary": "Runs locally, and Philips says the lights stay under your control when the internet is down. The bulbs can also move to another Zigbee hub.",
       "owner_review": null,
       "history": [
+        {
+          "date": "2026-12-10",
+          "text": "In December 2026, researchers published 14 flaws in the Hue Bridge and Hue Bridge Pro. The worst could let someone get past the login or, on the Pro, run their own code. An attacker would need to be on your network first. Updates fix all of them.",
+          "source": "https://hueblog.com/2026/12/11/philips-hue-fixes-security-vulnerabilities-in-the-hue-bridge-and-hue-bridge-pro/",
+          "alert": {
+            "title": "Philips Hue Bridge flaws",
+            "affects": "Hue Bridge Pro and the square Hue Bridge (v2)",
+            "status": "Fixed. In the Hue app, go to Settings, then Software update, and install version 6.7 or later."
+          }
+        },
         {
           "date": "2023-09-21",
           "text": "In 2023, Philips Hue said it would start requiring an account. Before that, you could use it at home without one.",
@@ -7141,7 +7151,13 @@
       },
       "summary": "The community add-on works with many models, but usually through Dreame's cloud. Dreame is adding Matter to some models, so check yours before you buy.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "text": "In December 2026, Dreame pulled out of the CES trade show amid reports of money trouble and unpaid suppliers. Dreame says it isn't insolvent, and I found no sign that its app is closing. The app and most Home Assistant setups need a Dreame account, so keep that in mind before you buy.",
+          "source": "https://www.matteralpha.com/industry-news/dreame-ces-2027-matter-robot-vacuum-cloud-dependency"
+        }
+      ],
       "keywords": [
         "robot vacuum",
         "vacuum",
