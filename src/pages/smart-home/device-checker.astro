@@ -96,6 +96,17 @@ function reportLink(product: string, id: string): string {
       <p class="note">Shopping online? The free Smart Device Checker extension shows these answers on the store page. Get it for <a href="https://chromewebstore.google.com/detail/smart-device-checker/cgfaheanjmljmcocpghkoofmibnjgdji" target="_blank" rel="noopener">Chrome</a>, <a href="https://microsoftedge.microsoft.com/addons/detail/smart-device-checker/habdikhgbmobgmmndlnepljpofananja" target="_blank" rel="noopener">Edge</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/smart-device-checker/" target="_blank" rel="noopener">Firefox</a>.</p>
     </div>
 
+    <nav id="jump" class="jump" aria-label="On this page">
+      <strong>Jump to</strong>
+      <ul>
+        <li><a href="#reviewed-title">Devices checked by hand</a></li>
+        <li><a href="#meaning">What the answers mean</a></li>
+        <li><a href="#moving">Moving a device from another hub</a></li>
+        <li><a href="#wall">Controlling it all from a wall</a></li>
+        <li><a href="#kinds">Two kinds of answers</a></li>
+      </ul>
+    </nav>
+
     <div id="latest" class="callout latest">
       <h2>Latest alerts</h2>
       <ul>
@@ -106,21 +117,43 @@ function reportLink(product: string, id: string): string {
       <p><a href="/smart-home/alerts/">See all alerts</a></p>
     </div>
 
+    <div id="meaning" class="about meaning">
+      <div>
+        <h2>What the answers mean</h2>
+        <p><strong>Video stays at home</strong> appears only for cameras and doorbells. It tells you whether recordings are kept in your house.</p>
+        <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
+        <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
+        <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, only with a community add-on, or not at all.</p>
+        <p><strong>Security updates</strong> shows two things: whether a product is on the US government's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">list of flaws used in real attacks</a>, and what the company says about updates. Not being on the list doesn't prove a device is safe. This never changes the lock-in score.</p>
+      </div>
+      <dl class="facts">
+        <dt>Smart control needs their cloud</dt><dd>4 points, or 2 if only partly</dd>
+        <dt>Needs an account</dt><dd>2 points</dd>
+        <dt>No open standard or published local control</dt><dd>2 points</dd>
+        <dt>Main features need a subscription</dt><dd>2 points</dd>
+        <dt>Something isn't confirmed</dt><dd>It adds no points, and the details say so. Two or more unknowns means no rating.</dd>
+      </dl>
+    </div>
+
+    <div id="reviewed">
     <h2 id="reviewed-title">Checked by hand</h2>
-    <div class="grid checker" id="devices">
+    <p class="lead">Open a device to see the details, the sources and how to set it up.</p>
+    <div class="checker" id="devices">
       {devices.map((d) => (
-        <article class="card" id={d.id} data-search={d.search}>
-          <span class="tag">{d.brand}</span>
-          <h3>{d.name}</h3>
+        <details class="card device" id={d.id} data-search={d.search}>
+          <summary>
+            <span class="who">
+              <span class="tag">{d.brand}</span>
+              <h3>{d.name}</h3>
+            </span>
+            <span class="verdict"><span>Works offline?</span> <strong>{d.verdicts.offline}</strong></span>
+            <span class="verdict"><span>Lock-in</span> <strong>{d.verdicts.lock_in} <span class="pts">({d.lock_in_points}&nbsp;of&nbsp;10)</span></strong></span>
+            <span class="verdict"><span>Home Assistant</span> <strong>{d.verdicts.home_assistant}</strong></span>
+          </summary>
+          <div class="body">
           {d.models.length > 0 && <p class="models">{d.level === 'line' ? 'Models checked: ' : 'Model: '}{d.models.join(', ')}{d.moreModels.length > 0 && ` and ${d.moreModels.length} more. Search for yours above.`}</p>}
-          <dl>
-            {d.video && <div><dt>Video stays at home?</dt><dd>{d.video.verdict}</dd></div>}
-            <div><dt>Works offline?</dt><dd>{d.verdicts.offline}</dd></div>
-            <div><dt>Lock-in</dt><dd>{d.verdicts.lock_in} <span class="pts">({d.lock_in_points} of 10)</span></dd></div>
-            <div><dt>Home Assistant</dt><dd>{d.verdicts.home_assistant}</dd></div>
-          </dl>
+          {d.video && <p><strong>Video stays at home?</strong> {d.video.verdict}. {d.video.note}</p>}
           <p>{d.summary}</p>
-          {d.video && <p>{d.video.note}</p>}
           {d.history.map((h) => (
             <p class="history"><strong>Worth knowing:</strong> {h.text} <a href={h.source} target="_blank" rel="noopener">Source<span class="sr"> for {d.name} history</span></a></p>
           ))}
@@ -175,8 +208,10 @@ function reportLink(product: string, id: string): string {
             <p>Setup pages: {d.setup.links.map((l, i) => <>{i > 0 && ', '}<a href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}</p>
           </details>
           <p class="report">Something wrong or missing? <a href={reportLink(`${d.brand} ${d.name}`, d.id)}>Email support<span class="sr"> about {d.brand} {d.name}</span></a></p>
-        </article>
+          </div>
+        </details>
       ))}
+    </div>
     </div>
 
     <div id="listed" hidden>
@@ -191,36 +226,23 @@ function reportLink(product: string, id: string): string {
 </section>
 
 <section class="band">
-  <div class="wrap about">
+  <div class="wrap about single">
     <div>
-      <h2>What the answers mean</h2>
-      <p><strong>Video stays at home</strong> appears only for cameras and doorbells. It tells you whether recordings are kept in your house.</p>
-      <p><strong>Works offline</strong> tells you what happens when the internet is down. "Yes" means it keeps working. "Partly" means the basics work but some smart features stop.</p>
-      <p><strong>Lock-in</strong> is how much you depend on the company after you buy. Low is 0 to 2 points, Medium is 3 to 5 and High is 6 to 10.</p>
-      <p><strong>Home Assistant</strong> tells you whether it connects inside your home, through the company's cloud, only with a community add-on, or not at all.</p>
-      <p><strong>Security updates</strong> shows two things: whether a product is on the US government's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">list of flaws used in real attacks</a>, and what the company says about updates. Not being on the list doesn't prove a device is safe. This never changes the lock-in score.</p>
       <h2 id="moving">Moving a device from another hub</h2>
       <p><strong>Z-Wave:</strong> remove it from the old hub before you add it to Home Assistant. It can't join a new hub while it still belongs to the old one. If the old hub is gone, Home Assistant can do the removal: go to Settings, Connectivity, Z-Wave, Options, and next to "Remove foreign device" choose Remove, then Start exclusion. Then do the device's removal step.</p>
       <p><strong>Zigbee:</strong> reset the device, then start adding a device in Home Assistant. The reset clears its old hub.</p>
       <p><strong>Matter:</strong> it can belong to more than one system at a time. In the app it's in now, look for a setting to share it or link another Matter app. That gives you a new code to use in Home Assistant. If the old app is gone, reset the device and use the code printed on it. Devices that use Thread also need a Thread border router.</p>
       <p><strong>Wi-Fi:</strong> there's usually nothing to remove. Add its integration in Home Assistant using the setup page linked on its card.</p>
       <p><a href="https://www.home-assistant.io/integrations/zwave_js/" target="_blank" rel="noopener">Home Assistant's Z-Wave guide</a> and <a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener">Zigbee guide</a> have the full steps.</p>
-      <h2>Controlling it all from a wall</h2>
+      <h2 id="wall">Controlling it all from a wall</h2>
       <p>Want a screen for your lights and cameras? Read <a href="/smart-home/samsung-tablet-wall-panel/">how I turned a Samsung tablet into a Home Assistant wall panel</a>, including what I'd change.</p>
-      <h2>Two kinds of answers</h2>
+      <h2 id="kinds">Two kinds of answers</h2>
       <p><strong>Checked by hand</strong> means I looked up that device and listed the sources.</p>
       <p><strong>From the open device lists</strong> means the answer comes from the standard it uses. Zigbee and Z-Wave devices can pair directly with Home Assistant, with no company cloud or account. You need a Zigbee or Z-Wave radio, and if you use the maker's own hub or app instead, its rules apply. I haven't checked these for subscriptions.</p>
       <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. The Z-Wave pairing steps come from Z-Wave JS too. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
       <p><strong>Similar, with less lock-in</strong> lists products of the same kind that I've checked and that have low lock-in. I pick them by hand from the answers here. It isn't a review of how well they work, so check that one fits your home before you buy.</p>
       <p>Commission never affects an answer or a suggestion. There are no affiliate links on this page.</p>
     </div>
-    <dl class="facts">
-      <dt>Smart control needs their cloud</dt><dd>4 points, or 2 if only partly</dd>
-      <dt>Needs an account</dt><dd>2 points</dd>
-      <dt>No open standard or published local control</dt><dd>2 points</dd>
-      <dt>Main features need a subscription</dt><dd>2 points</dd>
-      <dt>Something isn't confirmed</dt><dd>It adds no points, and the details say so. Two or more unknowns means no rating.</dd>
-    </dl>
   </div>
 </section>
 </main>
@@ -238,12 +260,13 @@ function reportLink(product: string, id: string): string {
   const results = document.getElementById('results');
   const more = document.getElementById('more');
   const devices = document.getElementById('devices');
-  const reviewedTitle = document.getElementById('reviewed-title');
-  const latest = document.getElementById('latest');
+  const reviewed = document.getElementById('reviewed');
+  // These make way for the results while someone is searching.
+  const intro = ['jump', 'latest', 'meaning'].map((id) => document.getElementById(id));
 
   const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-  if (input && count && none && listed && results && more && devices && reviewedTitle) {
+  if (input && count && none && listed && results && more && devices && reviewed) {
     const cards = Array.from(devices.querySelectorAll<HTMLElement>('[data-search]'));
     const initial = count.textContent ?? '';
     let rows: Row[] | null = null;
@@ -387,18 +410,17 @@ function reportLink(product: string, id: string): string {
     };
 
     function update() {
-      if (!input || !count || !none || !listed || !results || !more || !devices || !reviewedTitle) return;
+      if (!input || !count || !none || !listed || !results || !more || !reviewed) return;
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       const searching = words.length > 0;
-      if (latest) latest.hidden = searching;
+      for (const el of intro) if (el) el.hidden = searching;
       let shown = 0;
       for (const card of cards) {
         const match = words.every((w) => (card.dataset.search ?? '').includes(w));
         card.hidden = !match;
         if (match) shown += 1;
       }
-      devices.hidden = shown === 0;
-      reviewedTitle.hidden = shown === 0;
+      reviewed.hidden = shown === 0;
 
       if (!searching) {
         listed.hidden = true;
@@ -434,16 +456,29 @@ function reportLink(product: string, id: string): string {
       if (!rows) load();
       update();
     });
-    // A suggested card may be hidden by the search, so clear the search before jumping to it.
+    // Opens the card a link points to. The search may be hiding the target, so clear it first.
+    const reveal = (id: string) => {
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      if (target.closest('[hidden]')) {
+        input.value = '';
+        update();
+      }
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView();
+    };
+    // Following a link to the current address doesn't fire hashchange, so suggestions are handled on click.
     devices.addEventListener('click', (e) => {
-      if (!(e.target instanceof Element) || !e.target.closest('.instead a') || !input.value) return;
-      input.value = '';
-      update();
+      const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('.instead a') : null;
+      if (a) reveal(a.hash.slice(1));
     });
     // A link like #find=zen71 opens the page with that search filled in.
     const fromLink = () => {
       const wanted = /^#find=(.+)$/.exec(location.hash)?.[1];
-      if (!wanted) return;
+      if (!wanted) {
+        reveal(location.hash.slice(1));
+        return;
+      }
       try {
         input.value = decodeURIComponent(wanted);
       } catch {
