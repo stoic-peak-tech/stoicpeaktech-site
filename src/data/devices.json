@@ -2605,7 +2605,7 @@
           "value": true,
           "source": "https://www.matteralpha.com/review/honeywell-home-x8s-smart-thermostat-review",
           "checked": "2026-12-25",
-          "note": "A reviewer had to set up the First Alert app before the thermostat would give a Matter code"
+          "note": "A reviewer had to set up the app, then called First Alert, before the thermostat would give a Matter code"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2620,7 +2620,7 @@
           "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
-      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only, and set it up in the First Alert app first.",
+      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only, and set it up in the Resideo Connect app (formerly First Alert) first.",
       "owner_review": null,
       "history": [],
       "keywords": [
@@ -2671,7 +2671,7 @@
           "value": true,
           "source": "https://community.home-assistant.io/t/honeywell-x2s-thermostat-is-complete-garbage/875192?page=2",
           "checked": "2026-12-27",
-          "note": "You need the First Alert app, online, to get the Matter code"
+          "note": "You need the Resideo Connect app (formerly First Alert), online, to get the Matter code"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2686,7 +2686,7 @@
           "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
-      "summary": "Home Assistant can set the temperature and mode through Matter, but not the fan or humidity. You have to set it up in the First Alert app first, and one owner found it keeps contacting Resideo.",
+      "summary": "Home Assistant can set the temperature and mode through Matter, but not the fan or humidity. You have to set it up in the Resideo Connect app (formerly First Alert) first, and one owner found it keeps contacting Resideo.",
       "owner_review": null,
       "history": [],
       "keywords": [
