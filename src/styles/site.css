@@ -183,6 +183,7 @@ main.doc h2[id]{scroll-margin-top:84px}
 .results .pairing span{white-space:pre-line}
 .about h2[id]{scroll-margin-top:84px}
 .about h2:not(:first-child){margin-top:34px}
+.about .tip{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 /* Smart Device Alerts */
