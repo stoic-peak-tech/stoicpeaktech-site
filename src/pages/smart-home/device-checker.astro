@@ -585,6 +585,8 @@ function reportLink(product: string, id: string): string {
       const read = async (photo: File) => {
         pickers.forEach((p) => (p.disabled = true));
         offer([]);
+        // Otherwise the last device looks like the answer for this photo.
+        search('');
         says.textContent = 'Reading the photo. The first one takes longer, because the reader has to download.';
         try {
           const [{ readPhoto }] = await Promise.all([import('../../scripts/scan'), load()]);
