@@ -1,0 +1,130 @@
+/** Works out which devices a photo of a box could be, from the text read off it. */
+
+export type Known = { brand: string; model: string };
+/** `exact` means a model number was read. Otherwise it's only the brand and the kind of product. */
+export type Find = { label: string; query: string; exact: boolean };
+
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Letters and digits that look alike in a photo. Both sides go through this, so O3P finds 03P.
+const ALIKE: Record<string, string> = { o: '0', q: '0', i: '1', l: '1', s: '5', b: '8', z: '2', g: '6', a: '4' };
+const shape = (key: string) => key.replace(/[oqilsbzga]/g, (c) => ALIKE[c] ?? c);
+
+// Ratings, radio bands, sizes, batteries and bulb shapes look like model numbers but aren't.
+const NOT_A_MODEL = /^(ip\d\d|cr\d{3,4}[a-z]?|e(12|14|26|27)|gu10|a19|a21|br\d\d|par\d\d|80211\w*|802154|\d{1,4}(w|v|a|k|ma|mah|hz|ghz|mhz|lm|ft|mm|cm|in|pcs|pack|year|years|wh|va|dbm|vac|vdc)|(ac)?\d+(v|hz|a|w)+\d*(v|hz|a|w)*|20[12]\d(0[1-9]|1[0-2])?)$/;
+
+// Names printed on many boxes to say what a product works with.
+const PARTNERS = new Set(['smartthings', 'samsung', 'amazon', 'google', 'apple', 'philipshue', 'smart', 'home', 'zigbee', 'zwave', 'matter']);
+
+// What the box says, and the words that find it in the checker.
+const KINDS: [RegExp, string][] = [
+  [/\b(motion|presence|occupancy|pir)\b/i, 'motion sensor'],
+  [/\b(door|window|contact)\b[\w/& ]{0,12}\bsensor/i, 'contact sensor'],
+  [/\b(water|leak)\b[\w/& ]{0,12}\b(sensor|detector)/i, 'water sensor'],
+  [/\b(temperature|humidity)\b/i, 'temperature sensor'],
+  [/\bwireless (switch|button)|\bsmart button|\bremote\b/i, 'wireless button'],
+  [/\b(plug|outlet)\b/i, 'plug'],
+  [/\bdimmer\b/i, 'dimmer'],
+  [/(?<!wireless )\bswitch\b/i, 'switch'],
+  [/\bbulb\b/i, 'bulb'],
+  [/\b(lock|deadbolt)\b/i, 'lock'],
+  [/\bthermostat\b/i, 'thermostat'],
+  [/\b(smoke)\b/i, 'smoke'],
+  [/\bsiren\b/i, 'siren'],
+  [/\bdoorbell\b/i, 'doorbell'],
+  [/\bcamera\b/i, 'camera'],
+];
+
+// A logo's drawn letters can read as something else. SONOFF's comes out as onoFF, Sonoee or Sanorf.
+const LOGOS: [RegExp, string][] = [[/^(?!ignore|snore)[s5]?[a-z]{0,2}no[erf]{2,4}$/, 'sonoff']];
+
+function brandsIn(text: string, known: Known[]): Map<string, string> {
+  const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const seen = new Set<string>(words);
+  words.forEach((w, i) => words[i + 1] && seen.add(w + words[i + 1]));
+  for (const [logo, name] of LOGOS) if (words.some((w) => logo.test(w))) seen.add(name);
+  const found = new Map<string, string>();
+  for (const { brand } of known) {
+    const key = squash(brand);
+    if (key.length > 2 && seen.has(key) && !PARTNERS.has(key)) found.set(key, brand);
+  }
+  return found;
+}
+
+/** The number printed after "Model", for when it's one the checker doesn't have. */
+export function unknownModel(text: string): string | undefined {
+  const printed = text.match(/\bmodel(?: ?(?:no|number|name))?[.:# ]{1,3}([a-z0-9][a-z0-9/-]{3,19})/gi) ?? [];
+  return printed.map((p) => p.split(/[.:# ]+/).pop() ?? '').find((m) => /\d/.test(m) && !NOT_A_MODEL.test(squash(m)));
+}
+
+export function findDevices(text: string, known: Known[]): Find[] {
+  const brands = brandsIn(text, known);
+  const branded = (k: Known) => brands.has(squash(k.brand));
+  const keyed = known.map((k) => ({ ...k, key: squash(k.model) })).filter((k) => k.key.length >= 4 && /\d/.test(k.key));
+
+  // Each word, and each pair of words, because a model is sometimes printed with a space in it.
+  const tokens = new Set<string>();
+  for (const line of text.split('\n')) {
+    const words = line.split(/[\s,;:()[\]|]+/).map(squash).filter(Boolean);
+    words.forEach((w, i) => {
+      tokens.add(w);
+      if (words[i + 1]) tokens.add(w + words[i + 1]);
+    });
+  }
+
+  const finds = new Map<string, Find & { points: number }>();
+  for (const token of tokens) {
+    if (token.length < 4 || !/\d/.test(token) || NOT_A_MODEL.test(token)) continue;
+    const mixed = /[a-z]/.test(token);
+    // Plain numbers are mostly serial numbers and barcodes, so a short one doesn't count.
+    if (!mixed && token.length < 7) continue;
+
+    let points = 4;
+    let hits = keyed.filter((k) => k.key === token);
+    if (hits.length === 0 && token.length >= (mixed ? 5 : 9)) {
+      points = 3;
+      const s = shape(token);
+      hits = keyed.filter((k) => shape(k.key) === s);
+    }
+    // Pack sizes and finish codes are added on the end.
+    if (hits.length === 0 && mixed) {
+      points = 2;
+      const longest = Math.max(0, ...keyed.filter((k) => k.key.length >= 6 && /[a-z]/.test(k.key) && token.startsWith(k.key)).map((k) => k.key.length));
+      if (longest) hits = keyed.filter((k) => k.key.length === longest && token.startsWith(k.key));
+    }
+    // The box may print only the start, as in S61s for the S61SZBTPB.
+    if (hits.length === 0 && mixed) {
+      points = 1;
+      const s = shape(token);
+      hits = keyed.filter((k) => shape(k.key).startsWith(s) && branded(k));
+    }
+    if (hits.some(branded)) {
+      hits = hits.filter(branded);
+      points += 4;
+    } else if (token.length < 5 || points < 3) continue;
+
+    const models = new Set(hits.map((h) => h.key));
+    const makers = new Set(hits.map((h) => squash(h.brand)));
+    const first = hits[0];
+    if (!first) continue;
+    const brand = makers.size === 1 ? `${first.brand} ` : '';
+    const model = models.size === 1 ? first.model : token.toUpperCase();
+    const old = finds.get(squash(model));
+    if (!old || old.points < points) {
+      finds.set(squash(model), { label: brand + model, query: /^\S+ $/.test(brand) ? brand + model : model, exact: true, points });
+    }
+  }
+  if (finds.size > 0) {
+    const all = [...finds.values()].sort((a, b) => b.points - a.points);
+    // Once one fits the brand on the box, the rest are more likely misreadings.
+    const sure = all.filter((f) => f.points > 4);
+    return (sure.length > 0 ? sure : all).slice(0, 6).map(({ label, query, exact }) => ({ label, query, exact }));
+  }
+
+  const maker = [...brands.values()][0];
+  const brand = maker ? `${maker} ` : '';
+  const flat = text.replace(/\s+/g, ' ');
+  return KINDS.filter(([says]) => says.test(flat))
+    .slice(0, 4)
+    .map(([, kind]) => ({ label: brand + kind, query: brand + kind, exact: false }));
+}
