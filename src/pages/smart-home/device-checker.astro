@@ -40,7 +40,7 @@ function alternatives(id: string, points: number, a?: Alternatives) {
   });
 }
 
-type Buy = { checked?: string; links: { store: string; url: string }[]; note?: string };
+type Buy = { checked?: string; links: { store: string; url: string; affiliate?: boolean }[]; note?: string };
 
 // Store links are only for devices with low lock-in. The build stops if one no longer has it, or needs the internet to work at all.
 const buy: Record<string, Buy> = stores.devices;
@@ -50,6 +50,15 @@ for (const id of Object.keys(buy)) {
     throw new Error(`where-to-buy.json lists ${id}, which is missing, doesn't work offline or doesn't have low lock-in.`);
   }
 }
+
+// Links that pay a commission are marked `affiliate`, and the page says so. The build stops if one looks like it pays but isn't marked.
+const storeLinks = Object.values(buy).flatMap((b) => b.links);
+const PAYS = /[?&](tag|irclickid|ranMID|awinaffid|awc|ref|aff\w*)=|\/\/([\w-]+\.)*(awin1\.com|amzn\.to|linksynergy\.com|flexlinks\.com|flexlinkspro\.com|pxf\.io|sjv\.io|shareasale\.com)\//i;
+for (const l of storeLinks) {
+  if (!l.affiliate && PAYS.test(l.url)) throw new Error(`where-to-buy.json has a link to ${l.store} that looks like an affiliate link. Add "affiliate": true to it.`);
+}
+const paid = storeLinks.filter((l) => l.affiliate);
+const paidByAmazon = paid.some((l) => /\/\/([\w-]+\.)*amazon\.com\//i.test(l.url));
 
 const devices = [...data.devices]
   .sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`, 'en', { sensitivity: 'base' }))
@@ -183,8 +192,9 @@ function reportLink(product: string, id: string): string {
             <div class="buy">
               <h4>Where to buy</h4>
               <ul>
-                {d.buy.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.store}<span class="sr">, {d.brand} {d.name}</span></a></li>)}
+                {d.buy.links.map((l) => <li><a href={l.url} target="_blank" rel={l.affiliate ? 'sponsored noopener' : 'noopener'}>{l.store}{l.affiliate && ' (paid link)'}<span class="sr">, {d.brand} {d.name}</span></a></li>)}
               </ul>
+              {d.buy.links.some((l) => l.affiliate) && <p class="note">I earn a commission if you buy through a paid link. It doesn't affect this card's answers.</p>}
               <p class="note">{d.buy.note && `${d.buy.note} `}Links checked {longDate(d.buy.checked ?? stores.checked)}.</p>
             </div>
           )}
@@ -265,7 +275,9 @@ function reportLink(product: string, id: string): string {
       <p>The lists come from <a href="https://github.com/Koenkk/zigbee-herdsman-converters" target="_blank" rel="noopener">Zigbee2MQTT</a> and <a href="https://github.com/zwave-js/zwave-js" target="_blank" rel="noopener">Z-Wave JS</a>. The Z-Wave pairing steps come from Z-Wave JS too. Both are used under the <a href="/data/LICENSES.txt">MIT license</a>, and neither project is connected with this site.</p>
       <p><strong>Similar, with less lock-in</strong> lists products of the same kind that I've checked and that have low lock-in. I pick them by hand from the answers here. It isn't a review of how well they work, so check that one fits your home before you buy.</p>
       <p><strong>Where to buy</strong> appears only on devices with low lock-in. The maker's own page comes first, then other stores where I found the same model. If a card covers several products, each link says which one it's for. Stock and sellers change, so check the model number and who's selling it before you pay.</p>
-      <p>Commission never affects an answer or a suggestion. The store links are plain links, and I earn nothing from them. There are no affiliate links on this page.</p>
+      {paid.length > 0
+        ? <p>Commission never affects an answer or a suggestion. I earn a commission if you buy through a link marked "paid link".{paidByAmazon && ' As an Amazon Associate I earn from qualifying purchases.'} The other store links are plain links, and I earn nothing from them.</p>
+        : <p>Commission never affects an answer or a suggestion. The store links are plain links, and I earn nothing from them. There are no affiliate links on this page.</p>}
       <p class="note tip">The checker is free. If it saved you some time or a bad purchase, you can <a href="https://buy.stripe.com/eVq28t1T5bptaxW9NR87K00" target="_blank" rel="noopener">buy me a coffee</a>. Tips never affect an answer or a suggestion.</p>
     </div>
   </div>
