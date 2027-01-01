@@ -301,7 +301,7 @@ function reportLink(product: string, id: string): string {
 </main>
 
 <script>
-  import { findDevices, unknownModel, wordsRead, type Find, type Known } from '../../scripts/scan-match';
+  import { findDevices, fromFront, SOLD_AS, unknownModel, wordsRead, type Find, type Known } from '../../scripts/scan-match';
 
   type Row = { brand: string; model: string; description: string; zwave: boolean; help?: string | 1; text: string; key: string };
   type Steps = { remove?: string; pair?: string; reset?: string; manual?: string };
@@ -343,10 +343,17 @@ function reportLink(product: string, id: string): string {
             const brand = d.brands[b];
             const zwave = s === 1;
             // The lists and the boxes use different words for these.
-            const also = /\bPIR\b/.test(description) ? ' motion' : /^Wireless button/.test(description) ? ' wireless switch' : '';
+            const also = [
+              /\bPIR\b|occupancy|motion detector/i.test(description) && 'motion sensor',
+              /\bwireless\b.*\bbutton/i.test(description) && 'wireless switch',
+              /\b(door|window|contact)\b.*\b(sensor|detector)/i.test(description) && 'contact sensor',
+              /\b(water|flood|leak)\w*\b.*\b(sensor|detector)/i.test(description) && 'water leak',
+              /deadbolt/i.test(description) && 'lock',
+              SOLD_AS[brand],
+            ].filter(Boolean).join(' ');
             return {
               brand, model, description, zwave, help,
-              text: `${brand} ${model} ${description} ${zwave ? 'z-wave zwave' : 'zigbee'}${also}`.toLowerCase(),
+              text: `${brand} ${model} ${description} ${zwave ? 'z-wave zwave' : 'zigbee'} ${also}`.toLowerCase(),
               key: squash(model),
             };
           });
@@ -469,9 +476,12 @@ function reportLink(product: string, id: string): string {
       return li;
     };
 
+    const wordsIn = (query: string) => query.toLowerCase().split(/\s+/).filter(Boolean);
+    const fits = (card: HTMLElement, words: string[]) => words.every((w) => (card.dataset.search ?? '').includes(w));
+
     function update() {
       if (!input || !count || !none || !listed || !results || !more || !devices || !reviewed || !all) return;
-      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = wordsIn(input.value);
       const searching = words.length > 0;
       for (const el of intro) if (el) el.hidden = searching;
       // The first few cards show until someone asks for the rest. A search looks through all of them.
@@ -479,7 +489,7 @@ function reportLink(product: string, id: string): string {
       all.hidden = searching;
       let shown = 0;
       for (const card of cards) {
-        const match = words.every((w) => (card.dataset.search ?? '').includes(w));
+        const match = fits(card, words);
         card.hidden = !match;
         if (match) shown += 1;
       }
@@ -591,18 +601,25 @@ function reportLink(product: string, id: string): string {
         try {
           const [{ readPhoto }] = await Promise.all([import('../../scripts/scan'), load()]);
           const known: Known[] = [
-            ...cards.flatMap((c) => (c.dataset.models ?? '').split('|').filter(Boolean).map((model) => ({ brand: c.dataset.brand ?? '', model }))),
+            ...cards.flatMap((c) => (c.dataset.models ?? '').split('|').map((model) => ({ brand: c.dataset.brand ?? '', model }))),
             ...(rows ?? []),
           ];
           const texts = await readPhoto(photo, (t) => findDevices(t, known)[0]?.exact ?? false);
-          // Going by the front of the box can point to something that isn't in the lists, so keep only what the search finds.
-          const guesses = findDevices(texts, known);
-          const found = guesses.filter((f) => {
-            search(f.query);
-            return none.hidden;
-          });
+          const exact = findDevices(texts, known);
+          const counted = new Map<string, number>();
+          const total = (query: string) => {
+            const words = wordsIn(query);
+            const whole = squash(query);
+            const n = counted.get(query)
+              ?? cards.filter((c) => fits(c, words)).length + (rows ?? []).filter((row) => score(row, words, whole) > 0).length;
+            counted.set(query, n);
+            return n;
+          };
+          const front = exact.length > 0 ? { finds: exact, listed: true } : fromFront(texts, known, total);
+          const found = front.listed ? front.finds : [];
           const [first] = found;
-          search(found.length === 1 && first ? first.query : '');
+          // Several model numbers are a question. For the front of the box, show the likeliest and offer the rest.
+          search(first && (found.length === 1 || !first.exact) ? first.query : '');
           const unknown = first?.exact ? undefined : unknownModel(texts.join('\n'));
           if (unknown) {
             says.textContent = `I read ${unknown}, but I don't have that exact model.${first ? " Here's the closest I have." : ''} If it doesn't match the box, try again.`;
@@ -610,15 +627,15 @@ function reportLink(product: string, id: string): string {
             if (!first) search(unknown);
           } else if (!first) {
             const words = wordsRead(texts);
-            const [guess] = guesses;
+            const [guess] = front.finds;
             if (guess) search(guess.query);
             says.textContent = guess
               ? `I think this is a product I don't have yet: ${guess.label}. I read: ${words.join(', ')}.`
               : words.length > 0
               ? `I couldn't match that to a device. I read: ${words.join(', ')}. Try the side with the model number, or type it above.`
               : "I couldn't make out any words in that photo. Try again with more light, hold the phone still and fill the screen with the label.";
-          } else if (found.length > 1) {
-            says.textContent = first.exact ? 'I read more than one model number. Pick yours:' : "I couldn't read a model number, only what's on the front. Pick yours, or scan the side with the model number:";
+          } else if (first.exact && found.length > 1) {
+            says.textContent = 'I read more than one model number. Pick yours:';
             offer(found);
           } else {
             const names = [
@@ -630,6 +647,7 @@ function reportLink(product: string, id: string): string {
               : names.length === 1
                 ? `This looks like the ${names[0]}. I went by the front of the box, so check the model number.`
                 : 'These match the front of the box. To find yours, scan the side with the model number.';
+            if (found.length > 1) offer(found);
           }
         } catch {
           says.textContent = "The photo couldn't be read. Try again, or type the model number above.";
