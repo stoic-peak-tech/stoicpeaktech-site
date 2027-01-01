@@ -11,6 +11,9 @@ body{margin:0;font-family:Archivo,Helvetica,Arial,sans-serif;color:var(--ink);ba
 a{color:var(--teal-dark)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 header.site{position:sticky;top:0;z-index:10;background:rgba(247,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+/* A logo and a button don't need to grow with the text. If a phone enlarges them anyway, the header stops following the page. */
+header.site *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.site.tall{position:static}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:68px;padding-top:6px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand svg{width:40px;height:40px;flex:none}
@@ -131,7 +134,7 @@ main.doc h2[id]{scroll-margin-top:84px}
 .scan .btn:has(:disabled){opacity:.5;cursor:default}
 .scan input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
 .scan .shoot{display:none}
-.scan .says{margin:6px 0 0;font-weight:600}
+.scan .says{line-height:1.45;margin:6px 0 0;font-weight:600}
 .scan .says:empty{display:none}
 .scan .find{margin:10px 8px 0 0;padding:10px 16px}
 @media (pointer:coarse){.scan .shoot{display:inline-block;background:#3f6b6b;border-color:#3f6b6b;color:#fff}.scan .shoot:hover{background:#4c7f7f}}
