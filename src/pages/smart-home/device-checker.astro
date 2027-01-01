@@ -125,6 +125,7 @@ function reportLink(product: string, id: string): string {
         <li><a href="#reviewed-title">Devices checked by hand</a></li>
         <li><a href="#meaning">What the answers mean</a></li>
         <li><a href="#moving">Moving a device from another hub</a></li>
+        <li><a href="#network">Keeping devices on their own network</a></li>
         <li><a href="#wall">Controlling it all from a wall</a></li>
         <li><a href="#kinds">Two kinds of answers</a></li>
       </ul>
@@ -268,6 +269,12 @@ function reportLink(product: string, id: string): string {
       <p><strong>Matter:</strong> it can belong to more than one system at a time. In the app it's in now, look for a setting to share it or link another Matter app. That gives you a new code to use in Home Assistant. If the old app is gone, reset the device and use the code printed on it. Devices that use Thread also need a Thread border router.</p>
       <p><strong>Wi-Fi:</strong> there's usually nothing to remove. Add its integration in Home Assistant using the setup page linked on its card.</p>
       <p><a href="https://www.home-assistant.io/integrations/zwave_js/" target="_blank" rel="noopener">Home Assistant's Z-Wave guide</a> and <a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener">Zigbee guide</a> have the full steps.</p>
+      <h2 id="network">Keep smart devices on their own network</h2>
+      <p>If a smart device gets hacked, a separate network makes it harder to reach your computers and files. The <a href="https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICS_FOR_SECURING_YOUR_HOME_NETWORK.PDF" target="_blank" rel="noopener">NSA recommends</a> separate Wi-Fi for your main devices, guests and smart devices. If your router only offers a guest network, that's a good start.</p>
+      <p><strong>Start with guest Wi-Fi.</strong> Many routers have it, and it's free. It suits devices that only need the internet and their own app, such as many ovens, thermostats and video doorbells.</p>
+      <p><strong>Use a VLAN if you need more control.</strong> A VLAN is a separate network with rules you set. It's the better choice when a hub like Home Assistant talks to your devices directly. Not every router supports VLANs, so check before you buy anything.</p>
+      <p><strong>Zigbee and Z-Wave devices can stay put.</strong> They don't use your Wi-Fi.</p>
+      <p><strong>Test it first.</strong> Join the guest Wi-Fi with your phone, turn off mobile data and any VPN, and try to open something on your main network. I tried this at home, and my guest network blocked my phone from reaching Home Assistant. Then move one device at a time, starting with one you can live without.</p>
       <h2 id="wall">Controlling it all from a wall</h2>
       <p>Want a screen for your lights and cameras? Read <a href="/smart-home/samsung-tablet-wall-panel/">how I turned a Samsung tablet into a Home Assistant wall panel</a>, including what I'd change.</p>
       <h2 id="kinds">Two kinds of answers</h2>
