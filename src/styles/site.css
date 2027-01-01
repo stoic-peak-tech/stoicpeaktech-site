@@ -117,13 +117,13 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker-search label{font-size:16px;margin-top:0}
 .checker-search .note{margin:10px 0 0}
 .scan{margin-top:14px}
-.scan .btn{position:relative;margin:0 8px 0 0;background:none;border-color:var(--teal);color:var(--teal-dark)}
+.scan .btn{position:relative;margin:0 8px 8px 0;background:none;border-color:var(--teal);color:var(--teal-dark)}
 .scan .btn:hover{background:var(--card)}
 .scan .btn:focus-within{outline:3px solid var(--teal);outline-offset:2px}
 .scan .btn:has(:disabled){opacity:.5;cursor:default}
 .scan input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
 .scan .shoot{display:none}
-.scan .says{margin:12px 0 0;font-weight:600}
+.scan .says{margin:6px 0 0;font-weight:600}
 .scan .says:empty{display:none}
 .scan .find{margin:10px 8px 0 0;padding:10px 16px}
 @media (pointer:coarse){.scan .shoot{display:inline-block;background:#3f6b6b;border-color:#3f6b6b;color:#fff}.scan .shoot:hover{background:#4c7f7f}}
