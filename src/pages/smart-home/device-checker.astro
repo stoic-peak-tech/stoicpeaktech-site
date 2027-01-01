@@ -610,7 +610,7 @@ function reportLink(product: string, id: string): string {
           } else {
             says.textContent = first.exact
               ? `I read ${first.label}. Check that it matches the box.`
-              : `I couldn't read a model number, so this is every ${first.label} I know of. To find yours, scan the side with the small print.`;
+              : `I couldn't read a model number. Going by the front, here's every ${first.label} I know of. To find yours, scan the side with the small print.`;
             search(first.query);
           }
         } catch {

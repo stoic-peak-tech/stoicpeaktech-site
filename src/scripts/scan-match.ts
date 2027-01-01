@@ -13,8 +13,10 @@ const shape = (key: string) => key.replace(/[oqilsbzga]/g, (c) => ALIKE[c] ?? c)
 // Ratings, radio bands, sizes, batteries and bulb shapes look like model numbers but aren't.
 const NOT_A_MODEL = /^(ip\d\d|cr\d{3,4}[a-z]?|e(12|14|26|27)|gu10|a19|a21|br\d\d|par\d\d|80211\w*|802154|\d{1,4}(w|v|a|k|ma|mah|hz|ghz|mhz|lm|ft|mm|cm|in|pcs|pack|year|years|wh|va|dbm|vac|vdc)|(ac)?\d+(v|hz|a|w)+\d*(v|hz|a|w)*|20[12]\d(0[1-9]|1[0-2])?)$/;
 
-// Names printed on many boxes to say what a product works with.
-const PARTNERS = new Set(['smartthings', 'samsung', 'amazon', 'google', 'apple', 'philipshue', 'smart', 'home', 'zigbee', 'zwave', 'matter']);
+// Brands in the lists that are also everyday words on a box.
+const NOT_A_BRAND = new Set(['smart', 'home', 'zigbee', 'zwave', 'matter']);
+// Names printed on many boxes to say what a product works with. They count as the maker only when no other brand is there.
+const PARTNERS = new Set(['smartthings', 'samsung', 'amazon', 'google', 'apple', 'philipshue']);
 
 // What the box says, and the words that find it in the checker.
 const KINDS: [RegExp, string][] = [
@@ -22,10 +24,13 @@ const KINDS: [RegExp, string][] = [
   [/\b(door|window|contact)\b[\w/& ]{0,12}\bsensor/i, 'contact sensor'],
   [/\b(water|leak)\b[\w/& ]{0,12}\b(sensor|detector)/i, 'water sensor'],
   [/\b(temperature|humidity)\b/i, 'temperature sensor'],
-  [/\bwireless (switch|button)|\bsmart button|\bremote\b/i, 'wireless button'],
+  [/\bmultipurpose sensor/i, 'multipurpose sensor'],
+  // "Button" on its own line is the product's name. Inside a sentence it could be anything.
+  [/\bwireless\s(switch|button)|\bsmart button|^\W*button\W*$/im, 'button'],
+  [/\bremote\b/i, 'remote'],
   [/\b(plug|outlet)\b/i, 'plug'],
   [/\bdimmer\b/i, 'dimmer'],
-  [/(?<!wireless )\bswitch\b/i, 'switch'],
+  [/(?<!wireless\s)\bswitch\b/i, 'switch'],
   [/\bbulb\b/i, 'bulb'],
   [/\b(lock|deadbolt)\b/i, 'lock'],
   [/\bthermostat\b/i, 'thermostat'],
@@ -39,16 +44,19 @@ const KINDS: [RegExp, string][] = [
 const LOGOS: [RegExp, string][] = [[/^(?!ignore|snore)[s5]?[a-z]{0,2}no[erf]{2,4}$/, 'sonoff']];
 
 function brandsIn(text: string, known: Known[]): Map<string, string> {
-  const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // What it works with isn't who made it. The name can be on the line below.
+  const own = text.replace(/\b(works?|compatible) with\b[^\n]*(\n\s*[^\n]+)?/gi, ' ');
+  const words = own.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const seen = new Set<string>(words);
   words.forEach((w, i) => words[i + 1] && seen.add(w + words[i + 1]));
   for (const [logo, name] of LOGOS) if (words.some((w) => logo.test(w))) seen.add(name);
   const found = new Map<string, string>();
+  const partners = new Map<string, string>();
   for (const { brand } of known) {
     const key = squash(brand);
-    if (key.length > 2 && seen.has(key) && !PARTNERS.has(key)) found.set(key, brand);
+    if (key.length > 2 && seen.has(key) && !NOT_A_BRAND.has(key)) (PARTNERS.has(key) ? partners : found).set(key, brand);
   }
-  return found;
+  return found.size > 0 ? found : partners;
 }
 
 /** The number printed after "Model", for when it's one the checker doesn't have. */
@@ -123,8 +131,7 @@ export function findDevices(text: string, known: Known[]): Find[] {
 
   const maker = [...brands.values()][0];
   const brand = maker ? `${maker} ` : '';
-  const flat = text.replace(/\s+/g, ' ');
-  return KINDS.filter(([says]) => says.test(flat))
+  return KINDS.filter(([says]) => says.test(text))
     .slice(0, 4)
     .map(([, kind]) => ({ label: brand + kind, query: brand + kind, exact: false }));
 }
