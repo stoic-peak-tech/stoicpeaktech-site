@@ -1,6 +1,6 @@
 {
   "version": "0.11",
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -3052,6 +3052,16 @@
             "affects": "Kasa EP25, hardware version 2.6",
             "status": "Fixed. Install firmware 1.4.1 Build 260924 or later."
           }
+        },
+        {
+          "date": "2026-10-14",
+          "text": "In October 2026, TP-Link reported a flaw that could let someone on your network control some Kasa devices without a password. In some cases it could also expose your account details. Install the latest update.",
+          "source": "https://www.tp-link.com/us/support/faq/5342/",
+          "alert": {
+            "title": "Kasa plug, switch and bulb flaw",
+            "affects": "Certain hardware versions of the Kasa HS103, HS200, HS210, HS220, HS300, EP10, EP40, EP40A, KP115, KP200, KP303, KP400, KP401, KP405, KS200, KS200M, KS220, KS220M, ES20M, KS230 kit, KL110, KL125, KL135 and KL420L5",
+            "status": "Fixed. The fixed version depends on the model, so check TP-Link's list."
+          }
         }
       ],
       "keywords": [
@@ -3128,12 +3138,12 @@
       "history": [
         {
           "date": "2026-12-17",
-          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. If you have a Shelly Cloud account, change that password. Using a Shelly without the cloud isn't affected.",
-          "source": "https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/",
+          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it.",
+          "source": "https://community.shelly.cloud/topic/16312-update-on-the-shelly-cloud-security-incident/",
           "alert": {
             "title": "Shelly Cloud data breach",
             "affects": "Shelly Cloud accounts. Shellys used without the cloud aren't affected.",
-            "status": "Change your Shelly Cloud password, and any other account that used the same one."
+            "status": "Old passwords no longer work. Set a new one, and change any other account that used the same one."
           }
         }
       ],
@@ -3976,7 +3986,18 @@
       },
       "summary": "Home Assistant connects over Bluetooth if it's close enough, so you don't need a SwitchBot hub. If it isn't, get a hub that supports Matter: Hub 2, Hub 3 or Hub Mini Matter. The older Hub Mini isn't covered here, and neither are cameras or vacuums.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-10-09",
+          "text": "In October 2026, researchers showed that someone within Bluetooth range could unlock some SwitchBot locks by copying and changing a keypad signal. SwitchBot has fixed it. Update the app, the lock and the keypad.",
+          "source": "https://neodyme.io/en/advisories/cve-2026-8374/",
+          "alert": {
+            "title": "SwitchBot lock flaw",
+            "affects": "SwitchBot Lock, Lock Lite, Lock Pro, Lock Ultra and Lock WiFi, plus the Keypad, Keypad Touch, Keypad Vision and Keypad Vision Pro",
+            "status": "Fixed in Lock and Lock Lite 7.7, Lock Pro 3.7, Lock Ultra 2.8, Lock WiFi 15.21, Keypad and Keypad Touch 2.9, Keypad Vision 2.5, Keypad Vision Pro 1.0 and app 9.18, or later."
+          }
+        }
+      ],
       "keywords": [
         "switchbot",
         "curtain",
