@@ -301,7 +301,7 @@ function reportLink(product: string, id: string): string {
 </main>
 
 <script>
-  import { findDevices, unknownModel, type Find, type Known } from '../../scripts/scan-match';
+  import { findDevices, unknownModel, wordsRead, type Find, type Known } from '../../scripts/scan-match';
 
   type Row = { brand: string; model: string; description: string; zwave: boolean; help?: string | 1; text: string; key: string };
   type Steps = { remove?: string; pair?: string; reset?: string; manual?: string };
@@ -594,7 +594,8 @@ function reportLink(product: string, id: string): string {
             ...cards.flatMap((c) => (c.dataset.models ?? '').split('|').filter(Boolean).map((model) => ({ brand: c.dataset.brand ?? '', model }))),
             ...(rows ?? []),
           ];
-          const text = await readPhoto(photo, (t) => findDevices(t, known)[0]?.exact ?? false);
+          const texts = await readPhoto(photo, (t) => findDevices(t, known)[0]?.exact ?? false);
+          const text = texts.join('\n');
           const found = findDevices(text, known);
           const [first] = found;
           const unknown = first?.exact ? undefined : unknownModel(text);
@@ -603,7 +604,10 @@ function reportLink(product: string, id: string): string {
             if (found.length > 1) offer(found);
             search(first?.query ?? unknown);
           } else if (!first) {
-            says.textContent = "I couldn't find a model number I know in that photo. Move closer to the small print near the barcode and try again, or type the model number above.";
+            const words = wordsRead(texts);
+            says.textContent = words.length > 0
+              ? `Nothing I read matches a device I know. I read: ${words.join(', ')}. Try the side with the small print, or type the model number above.`
+              : "I couldn't make out any words in that photo. Try again with more light, hold the phone still and fill the screen with the label.";
           } else if (found.length > 1) {
             says.textContent = first.exact ? 'I read more than one model number. Pick yours:' : "I couldn't read a model number, only what's on the front. Pick yours, or scan the side with the small print:";
             offer(found);
@@ -612,6 +616,7 @@ function reportLink(product: string, id: string): string {
               ? `I read ${first.label}. Check that it matches the box.`
               : `I couldn't read a model number. Going by the front, here's every ${first.label} I know of. To find yours, scan the side with the small print.`;
             search(first.query);
+            if (!none.hidden) says.textContent = `It looks like a ${first.label}, but I don't have one of those. Check it against your box.`;
           }
         } catch {
           says.textContent = "The photo couldn't be read. Try again, or type the model number above.";

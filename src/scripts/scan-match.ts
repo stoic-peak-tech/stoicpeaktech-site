@@ -65,6 +65,20 @@ export function unknownModel(text: string): string | undefined {
   return printed.map((p) => p.split(/[.:# ]+/).pop() ?? '').find((m) => /\d/.test(m) && !NOT_A_MODEL.test(squash(m)));
 }
 
+/** The words that were read the same way more than once, to show when nothing matched. The rest is mostly noise. */
+export function wordsRead(texts: string[]): string[] {
+  const seen = new Map<string, { word: string; times: number }>();
+  for (const text of texts) {
+    const words = new Map<string, string>();
+    for (const w of text.split(/\s+/)) {
+      const word = w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, '');
+      if (word.length >= 4 && word.length <= 24) words.set(word.toLowerCase(), word);
+    }
+    for (const [key, word] of words) seen.set(key, { word, times: (seen.get(key)?.times ?? 0) + 1 });
+  }
+  return [...seen.values()].filter((s) => s.times > 1).sort((a, b) => b.times - a.times).slice(0, 8).map((s) => s.word);
+}
+
 export function findDevices(text: string, known: Known[]): Find[] {
   const brands = brandsIn(text, known);
   const branded = (k: Known) => brands.has(squash(k.brand));
@@ -131,7 +145,10 @@ export function findDevices(text: string, known: Known[]): Find[] {
 
   const maker = [...brands.values()][0];
   const brand = maker ? `${maker} ` : '';
-  return KINDS.filter(([says]) => says.test(text))
+  const kinds = KINDS.filter(([says]) => says.test(text))
     .slice(0, 4)
     .map(([, kind]) => ({ label: brand + kind, query: brand + kind, exact: false }));
+  if (kinds.length > 0) return kinds;
+  // A short brand on its own is too likely to be a misreading.
+  return maker && squash(maker).length >= 5 ? [{ label: `${maker} device`, query: maker, exact: false }] : [];
 }
