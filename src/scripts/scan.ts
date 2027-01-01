@@ -39,8 +39,9 @@ async function open(url: string): Promise<HTMLImageElement> {
 /**
  * Draws the photo in gray, turned if asked. `part` is how much of it to keep, measured from the middle.
  * "ink" keeps the darkest of red, green and blue, so white print stands out on an orange or blue box. "gray" is for colored print on a dark box.
+ * "faint" compares each spot with what's around it, so a pale logo on a white box stands out.
  */
-function draw(img: HTMLImageElement, look: 'ink' | 'gray', turn: number, side: number, part: number): HTMLCanvasElement {
+function draw(img: HTMLImageElement, look: 'ink' | 'gray' | 'faint', turn: number, side: number, part: number): HTMLCanvasElement {
   const fromW = img.naturalWidth * part;
   const fromH = img.naturalHeight * part;
   const scale = Math.min(1, side / Math.max(fromW, fromH));
@@ -62,10 +63,25 @@ function draw(img: HTMLImageElement, look: 'ink' | 'gray', turn: number, side: n
     d[i] = d[i + 1] = d[i + 2] = look === 'ink' ? Math.min(r, g, b) : 0.3 * r + 0.59 * g + 0.11 * b;
   }
   ctx.putImageData(pixels, 0, 0);
+  if (look === 'faint') {
+    // Shrinking the picture and stretching it back leaves only the light and shade.
+    const small = document.createElement('canvas');
+    small.width = Math.ceil(canvas.width / 40);
+    small.height = Math.ceil(canvas.height / 40);
+    const shade = small.getContext('2d');
+    if (!shade) throw new Error('No canvas');
+    shade.imageSmoothingQuality = 'high';
+    shade.drawImage(canvas, 0, 0, small.width, small.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
+    const around = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = 128 + ((d[i] ?? 0) - (around[i] ?? 0)) * 4;
+    ctx.putImageData(pixels, 0, 0);
+  }
   return canvas;
 }
 
-type Look = { look: 'ink' | 'gray'; side: number; turn?: number; part?: number; block?: true };
+type Look = { look: 'ink' | 'gray' | 'faint'; side: number; turn?: number; part?: number; block?: true };
 
 // Ways to look at the photo. `turn` is in degrees and `side` is the longest side in pixels.
 const LOOKS: Look[] = [
@@ -76,6 +92,7 @@ const LOOKS: Look[] = [
   { look: 'ink', side: 1200, turn: 7 },
   { look: 'ink', side: 1200, turn: -7 },
   { look: 'gray', side: 1800 },
+  { look: 'faint', side: 1200 },
   // Labels are often printed sideways.
   { look: 'ink', side: 1800, turn: 90 },
   { look: 'ink', side: 1800, turn: 270 },
@@ -84,7 +101,7 @@ const LOOKS: Look[] = [
 ];
 
 /** Reads the photo a few ways, and stops as soon as `enough` says so. Returns the text from each look. */
-export async function readPhoto(photo: Blob, enough: (text: string) => boolean): Promise<string[]> {
+export async function readPhoto(photo: Blob, enough: (texts: string[]) => boolean): Promise<string[]> {
   const url = URL.createObjectURL(photo);
   try {
     const [{ worker, PSM }, img] = await Promise.all([getReader(), open(url)]);
@@ -96,7 +113,7 @@ export async function readPhoto(photo: Blob, enough: (text: string) => boolean):
       // Give the memory back right away, because phones have little of it for this.
       canvas.width = canvas.height = 0;
       texts.push(data.text);
-      if (enough(texts.join('\n'))) break;
+      if (enough(texts)) break;
     }
     return texts;
   } finally {

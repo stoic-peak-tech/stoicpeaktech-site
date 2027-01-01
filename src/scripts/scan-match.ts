@@ -40,21 +40,56 @@ const KINDS: [RegExp, string][] = [
   [/\bcamera\b/i, 'camera'],
 ];
 
-// A logo's drawn letters can read as something else. SONOFF's comes out as onoFF, Sonoee or Sanorf.
-const LOGOS: [RegExp, string][] = [[/^(?!ignore|snore)[s5]?[a-z]{0,2}no[erf]{2,4}$/, 'sonoff']];
+// A logo's drawn letters can read as something else. SONOFF's comes out as onoFF, Sonoee or Sanorf, and eufy's as cufy.
+const LOGOS: [RegExp, string][] = [[/^(?!ignore|snore)[s5]?[a-z]{0,2}no[erf]{2,4}$/, 'sonoff'], [/^[aceo]ufy$/, 'eufy']];
 
-function brandsIn(text: string, known: Known[]): Map<string, string> {
-  // What it works with isn't who made it. The name can be on the line below.
-  const own = text.replace(/\b(works?|compatible) with\b[^\n]*(\n\s*[^\n]+)?/gi, ' ');
-  const words = own.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const seen = new Set<string>(words);
-  words.forEach((w, i) => words[i + 1] && seen.add(w + words[i + 1]));
-  for (const [logo, name] of LOGOS) if (words.some((w) => logo.test(w))) seen.add(name);
+// Brands that are also everyday words, and the plain words that longer brand names are made of.
+const EVERYDAY = new Set(
+  ('alarm alchemy alloy anchor astral august aurora automation axis bond boundary blink box buffalo busch climax cloud connect connected connecte '
+    + 'control controls device devices dome easy echo electric electronics essentials first flex future genie global group halo hiking hive hunter '
+    + 'insignia insta iris light lighting lights linear link logic lotus media modular nice online orbit power products quirky radium remote revolt '
+    + 'ring safe scan security sensor shade shark sharp silicon simon soda solution solutions star switch systems tailwind tapestry task tech tesla '
+    + 'the trust universe unknown vision white wing wisdom').split(' '),
+);
+const plain = (word: string) => word.length < 5 || EVERYDAY.has(word) || NOT_A_BRAND.has(word);
+
+/**
+ * The brands on the box. Noise in a photo can spell a short name, and "Control" or "Ring" can be part of a sentence.
+ * So a plain name counts only if it's alone on its line in two looks at the photo, as a logo would be.
+ */
+function brandsIn(texts: string[], known: Known[]): Map<string, string> {
+  const named = new Map<string, number>();
+  const alone = new Map<string, number>();
+  const logos = new Set<string>();
+  const count = (to: Map<string, number>, names: Iterable<string>) => {
+    for (const n of names) to.set(n, (to.get(n) ?? 0) + 1);
+  };
+  for (const text of texts) {
+    // What it works with isn't who made it. The name can be on the line below.
+    const own = text.toLowerCase().replace(/\b(works?|compatible) with\b[^\n]*(\n\s*[^\n]+)?/g, '\n');
+    const here = new Set<string>();
+    const lines = new Set<string>();
+    for (const line of own.split('\n')) {
+      const words = line.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      words.forEach((w, n) => {
+        here.add(w);
+        if (words[n + 1]) here.add(w + words[n + 1]);
+        for (const [logo, name] of LOGOS) if (logo.test(w)) logos.add(name);
+      });
+      lines.add(words.join(''));
+    }
+    count(named, here);
+    count(alone, lines);
+  }
+
   const found = new Map<string, string>();
   const partners = new Map<string, string>();
-  for (const { brand } of known) {
+  for (const brand of new Set(known.map((k) => k.brand))) {
     const key = squash(brand);
-    if (key.length > 2 && seen.has(key) && !NOT_A_BRAND.has(key)) (PARTNERS.has(key) ? partners : found).set(key, brand);
+    if (key.length < 3 || NOT_A_BRAND.has(key) || !(named.has(key) || logos.has(key))) continue;
+    const words = brand.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    if (!logos.has(key) && words.every(plain) && (alone.get(key) ?? 0) < 2) continue;
+    (PARTNERS.has(key) ? partners : found).set(key, brand);
   }
   return found.size > 0 ? found : partners;
 }
@@ -79,8 +114,10 @@ export function wordsRead(texts: string[]): string[] {
   return [...seen.values()].filter((s) => s.times > 1).sort((a, b) => b.times - a.times).slice(0, 8).map((s) => s.word);
 }
 
-export function findDevices(text: string, known: Known[]): Find[] {
-  const brands = brandsIn(text, known);
+/** `texts` is what each look at the photo read. */
+export function findDevices(texts: string[], known: Known[]): Find[] {
+  const text = texts.join('\n');
+  const brands = brandsIn(texts, known);
   const branded = (k: Known) => brands.has(squash(k.brand));
   const keyed = known.map((k) => ({ ...k, key: squash(k.model) })).filter((k) => k.key.length >= 4 && /\d/.test(k.key));
 
@@ -144,11 +181,11 @@ export function findDevices(text: string, known: Known[]): Find[] {
   }
 
   const maker = [...brands.values()][0];
-  const brand = maker ? `${maker} ` : '';
+  // "Switch" alone fits hundreds of devices, so it isn't an answer.
+  if (!maker) return [];
   const kinds = KINDS.filter(([says]) => says.test(text))
     .slice(0, 4)
-    .map(([, kind]) => ({ label: brand + kind, query: brand + kind, exact: false }));
+    .map(([, kind]) => ({ label: `${maker} ${kind}`, query: `${maker} ${kind}`, exact: false }));
   if (kinds.length > 0) return kinds;
-  // A short brand on its own is too likely to be a misreading.
-  return maker && squash(maker).length >= 5 ? [{ label: `${maker} device`, query: maker, exact: false }] : [];
+  return [{ label: `${maker} device`, query: maker, exact: false }];
 }
