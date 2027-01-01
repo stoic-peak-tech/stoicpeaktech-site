@@ -3057,6 +3057,32 @@
           "date": "2026-10-14",
           "text": "In October 2026, TP-Link reported a flaw that could let someone on your network control some Kasa devices without a password. In some cases it could also expose your account details. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5342/",
+          "models": [
+            "HS103",
+            "HS200",
+            "HS210",
+            "HS220",
+            "HS300",
+            "EP10",
+            "EP40",
+            "EP40A",
+            "KP115",
+            "KP200",
+            "KP303",
+            "KP400",
+            "KP401",
+            "KP405",
+            "KS200",
+            "KS200M",
+            "KS220",
+            "KS220M",
+            "ES20M",
+            "KS230",
+            "KL110",
+            "KL125",
+            "KL135",
+            "KL420L5"
+          ],
           "alert": {
             "title": "Kasa plug, switch and bulb flaw",
             "affects": "Certain hardware versions of the Kasa HS103, HS200, HS210, HS220, HS300, EP10, EP40, EP40A, KP115, KP200, KP303, KP400, KP401, KP405, KS200, KS200M, KS220, KS220M, ES20M, KS230 kit, KL110, KL125, KL135 and KL420L5",
@@ -3138,7 +3164,7 @@
       "history": [
         {
           "date": "2026-12-17",
-          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it.",
+          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it. Using a Shelly without the cloud isn't affected.",
           "source": "https://community.shelly.cloud/topic/16312-update-on-the-shelly-cloud-security-incident/",
           "alert": {
             "title": "Shelly Cloud data breach",
@@ -3991,6 +4017,10 @@
           "date": "2026-10-09",
           "text": "In October 2026, researchers showed that someone within Bluetooth range could unlock some SwitchBot locks by copying and changing a keypad signal. SwitchBot has fixed it. Update the app, the lock and the keypad.",
           "source": "https://neodyme.io/en/advisories/cve-2026-8374/",
+          "title_words": [
+            "lock",
+            "keypad"
+          ],
           "alert": {
             "title": "SwitchBot lock flaw",
             "affects": "SwitchBot Lock, Lock Lite, Lock Pro, Lock Ultra and Lock WiFi, plus the Keypad, Keypad Touch, Keypad Vision and Keypad Vision Pro",
