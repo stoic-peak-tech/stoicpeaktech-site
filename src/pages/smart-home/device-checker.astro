@@ -53,7 +53,7 @@ for (const id of Object.keys(buy)) {
 
 // Links that pay a commission are marked `affiliate`, and the page says so. The build stops if one looks like it pays but isn't marked.
 const storeLinks = Object.values(buy).flatMap((b) => b.links);
-const PAYS = /[?&](tag|irclickid|ranMID|awinaffid|awc|ref|aff\w*)=|\/\/([\w-]+\.)*(awin1\.com|amzn\.to|linksynergy\.com|flexlinks\.com|flexlinkspro\.com|pxf\.io|sjv\.io|shareasale\.com)\//i;
+const PAYS = /[?&](tag|irclickid|ranMID|awinaffid|awc|ref|aff\w*)=|\/\/([\w-]+\.)*(awin1\.com|tidd\.ly|amzn\.to|linksynergy\.com|flexlinks\.com|flexlinkspro\.com|pxf\.io|sjv\.io|shareasale\.com)\//i;
 for (const l of storeLinks) {
   if (!l.affiliate && PAYS.test(l.url)) throw new Error(`where-to-buy.json has a link to ${l.store} that looks like an affiliate link. Add "affiliate": true to it.`);
 }
@@ -106,6 +106,7 @@ function reportLink(product: string, id: string): string {
   <div class="wrap">
     <h1>Smart Device Checker</h1>
     <p>Before you buy a smart home device, find out if it works offline, how locked in you'd be, and whether it works with Home Assistant.</p>
+    {paid.length > 0 && <p class="paid">Some store links are paid links. I earn a commission if you buy through them. It never affects an answer.</p>}
   </div>
 </div>
 

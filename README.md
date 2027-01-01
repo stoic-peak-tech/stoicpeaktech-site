@@ -69,7 +69,7 @@ The script prints what was added and removed. Update the two list versions in `t
 
 - **Which devices:** only ones with low lock-in. The build stops if a listed device no longer has it, or if "Works offline" becomes "No".
 - **Which links:** the maker's page first, then stores that have the same model, sold by the store or the maker and not an outside seller. Don't show prices.
-- **Affiliate links:** add `"affiliate": true` to the link. The card then marks it "(paid link)" and says you earn a commission, and the note at the bottom of the page changes to match. The build stops if a link looks like an affiliate link but isn't marked. Pick and order links by the rule above, never by what they pay.
+- **Affiliate links:** add `"affiliate": true` to the link. The card then marks it "(paid link)" and says you earn a commission. A line appears at the top of the page, because some programs want it visible without scrolling, and the note at the bottom changes to match. The build stops if a link looks like an affiliate link but isn't marked. Pick and order links by the rule above, never by what they pay.
 - **Checking them:** open each link and look at the model, the stock and who's selling it. Then change `checked`, which is the date shown on the cards. A device can have its own `checked` date, which is used instead.
 - **Cards that cover several products:** link to models that match the card's answers, and name the model in `store`.
 

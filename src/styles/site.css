@@ -96,6 +96,7 @@ main.doc li{margin:8px 0}
 main.doc code{font-size:.92em;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:5px}
 /* Projects page */
 .hero.short{padding:56px 0 48px}
+.hero .paid{font-size:16px;margin:-14px 0 0}
 .card h2{margin:0 0 6px;font-size:21px;letter-spacing:0}
 .card .status-line{margin:12px 0 0;font-size:15px;color:var(--stone)}
 .card .links{list-style:none;padding:0;margin:14px 0 0}
