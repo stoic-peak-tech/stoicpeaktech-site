@@ -919,10 +919,8 @@
         "lock_in": "Low",
         "home_assistant": "Locally"
       },
-      "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -931,10 +929,10 @@
           "note": "Owners add it to Home Assistant through Matter"
         },
         "account_required": {
-          "value": "unknown",
-          "source": "https://service.eufy.com/expertsecure-system/article-description/eufy-Smart-Locks-Matter-Functionality-FAQ",
-          "checked": "2026-12-27",
-          "note": "eufy's help page doesn't say whether you need the app and an account first"
+          "value": true,
+          "source": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Do-I-Add-My-Smart-Lock-to-Apple-HomeKit-Amazon-Alexa-or-Google-Assistant",
+          "checked": "2027-01-02",
+          "note": "eufy says to set the lock up in its app first, and the app needs an account"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2146,7 +2144,7 @@
         "lock_in": "High",
         "home_assistant": "Through the cloud"
       },
-      "lock_in_points": 8,
+      "lock_in_points": 9,
       "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
@@ -2167,8 +2165,10 @@
           "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "value": "partly",
+          "source": "https://help.goabode.com/en/articles/8929062-plans-faq",
+          "checked": "2027-01-02",
+          "note": "Control, live video and alerts are free. Automations and recorded clips need a paid plan"
         }
       },
       "summary": "Home Assistant can arm and disarm it, read the sensors and control locks and lights connected to it, but only through Abode's cloud.",
