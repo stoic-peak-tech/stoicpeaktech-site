@@ -51,6 +51,8 @@ The checker uses four files:
 - `public/data/device-index.json` is generated from the open Zigbee and Z-Wave device lists. Don't edit it by hand.
 - `public/data/pairing.json` is generated too. It holds the Z-Wave removal, pairing and reset steps, and loads only when someone opens them.
 
+The "Scan a box" button reads a model number from a photo. `src/scripts/scan.ts` reads the text in the browser with Tesseract.js, and `src/scripts/scan-match.ts` matches it to the devices. The photo is never uploaded. The reader is about 4.5 MB and loads only when someone scans. `public/data/eng.traineddata.gz` is its English data.
+
 To rebuild the generated file:
 
 ```sh

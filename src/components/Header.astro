@@ -14,3 +14,9 @@
     </nav>
   </div>
 </header>
+
+<script>
+  // Text can be enlarged until the header needs two rows. Then it would cover too much of a small screen.
+  const header = document.querySelector<HTMLElement>('header.site');
+  if (header) new ResizeObserver(() => header.classList.toggle('tall', header.offsetHeight > 90)).observe(header);
+</script>
