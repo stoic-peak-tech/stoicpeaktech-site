@@ -24,7 +24,7 @@ header.site nav a{margin-left:22px;text-decoration:none;color:var(--ink);font-we
 header.site nav a:hover{color:var(--teal)}
 header.site nav a.cta{display:inline-block;white-space:nowrap;line-height:1.2;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px}
 header.site nav a.cta:hover{background:var(--teal);color:#fff}
-.menu{display:none}
+.cta .short,.menu{display:none}
 .menu summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;cursor:pointer;list-style:none}
 .menu summary::-webkit-details-marker{display:none}
 .menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -102,7 +102,8 @@ footer a{color:#e8e3d9}
   .hero .mark{width:300px;right:-80px}
 }
 @media(max-width:400px){
-  header.site nav .rest{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  header.site .cta .full{display:none}
+  header.site .cta .short{display:inline}
 }
 @media(max-width:360px){
   header.site .wrap{column-gap:6px}

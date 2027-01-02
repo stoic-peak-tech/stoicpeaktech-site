@@ -20,7 +20,7 @@ const current = (href: string) => (href === here ? 'page' : undefined);
       <span class="links">
         {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.text}</a>)}
       </span>
-      <a class="cta" href="/#request">Request<span class="rest"> a service</span></a>
+      <a class="cta" href="/#request"><span class="full">Request a service</span><span class="short">Contact</span></a>
       {/* Phones only. It opens without a script. */}
       <details class="menu">
         <summary aria-label="Menu">
