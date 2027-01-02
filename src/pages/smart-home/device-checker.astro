@@ -112,6 +112,7 @@ function reportLink(product: string, id: string): string {
 
 <section>
   <div class="wrap">
+    <div class="search-top">
     <div class="checker-search">
       <label for="q">Find a device by brand, name or model number</label>
       <input id="q" type="search" autocomplete="off" placeholder="Try eufy, thermostat or BE469">
@@ -123,7 +124,17 @@ function reportLink(product: string, id: string): string {
         <p class="note">Take a photo of the model number. It's often on the side, near the barcode. The photo is read on your own device and isn't uploaded.</p>
       </div>
       <p id="count" class="note" role="status" aria-live="polite">Search {listed} Zigbee and Z-Wave devices, plus {devices.length} checked by hand. Updated {updated}.</p>
-      <p id="shopping" class="note">Shopping online? The free Smart Device Checker extension shows these answers on the store page. Get it for <a href="https://chromewebstore.google.com/detail/smart-device-checker/cgfaheanjmljmcocpghkoofmibnjgdji" target="_blank" rel="noopener">Chrome</a>, <a href="https://microsoftedge.microsoft.com/addons/detail/smart-device-checker/habdikhgbmobgmmndlnepljpofananja" target="_blank" rel="noopener">Edge</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/smart-device-checker/" target="_blank" rel="noopener">Firefox</a>.</p>
+    </div>
+
+    <div id="shopping" class="extension">
+      <h2>Shopping on a computer?</h2>
+      <p>The free Smart Device Checker extension shows these answers on the store page.</p>
+      <ul aria-label="Get the extension">
+        <li><a href="https://chromewebstore.google.com/detail/smart-device-checker/cgfaheanjmljmcocpghkoofmibnjgdji" target="_blank" rel="noopener">Chrome</a></li>
+        <li><a href="https://microsoftedge.microsoft.com/addons/detail/smart-device-checker/habdikhgbmobgmmndlnepljpofananja" target="_blank" rel="noopener">Edge</a></li>
+        <li><a href="https://addons.mozilla.org/en-US/firefox/addon/smart-device-checker/" target="_blank" rel="noopener">Firefox</a></li>
+      </ul>
+    </div>
     </div>
 
     <nav id="jump" class="jump" aria-label="On this page">
