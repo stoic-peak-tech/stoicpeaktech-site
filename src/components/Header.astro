@@ -1,16 +1,35 @@
+---
+const links = [
+  { href: '/#services', text: 'Services' },
+  { href: '/#process', text: 'How it works' },
+  { href: '/#about', text: 'About' },
+  { href: '/smart-home/device-checker/', text: 'Device Checker' },
+  { href: '/projects/', text: 'Projects' },
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === here ? 'page' : undefined);
+---
+
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Stoic Peak Tech home">
       <svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c1"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#3f6b6b"/><g clip-path="url(#c1)"><rect x="0" y="62" width="100" height="38" fill="#22262b"/><path d="M2 62 L32 41 L45 48 L57 31 V23 A11 11 0 0 1 79 23 V31 L98 62 Z" fill="#22262b"/></g></svg>
       <span class="word"><span class="w1">STOIC PEAK</span><span class="w2">TECH</span></span>
     </a>
-    <nav>
-      <a href="/#services">Services</a>
-      <a href="/#process">How it works</a>
-      <a href="/#about">About</a>
-      <a href="/smart-home/device-checker/">Device Checker</a>
-      <a href="/projects/">Projects</a>
-      <a class="cta" href="/#request">Request a service</a>
+    <nav aria-label="Main">
+      <span class="links">
+        {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.text}</a>)}
+      </span>
+      <a class="cta" href="/#request">Request<span class="rest"> a service</span></a>
+      {/* Phones only. It opens without a script. */}
+      <details class="menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>
+        </summary>
+        <ul>
+          {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.text}</a></li>)}
+        </ul>
+      </details>
     </nav>
   </div>
 </header>
@@ -19,4 +38,20 @@
   // Text can be enlarged until the header needs two rows. Then it would cover too much of a small screen.
   const header = document.querySelector<HTMLElement>('header.site');
   if (header) new ResizeObserver(() => header.classList.toggle('tall', header.offsetHeight > 90)).observe(header);
+
+  const menu = document.querySelector<HTMLDetailsElement>('header.site .menu');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      const at = e.target as Element;
+      if (!menu.contains(at) || at.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false;
+    });
+  }
 </script>
