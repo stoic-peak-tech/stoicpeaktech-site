@@ -1,6 +1,6 @@
 :root{
   --ink:#22262b; --teal:#3f6b6b; --paper:#f7f4ef; --stone:#5e5850;
-  --line:#ddd7cc; --card:#fffdf9; --teal-dark:#2f5252;
+  --line:#ddd7cc; --card:#fffdf9; --teal-dark:#2f5252; --alert:#8a4b0f;
   --max:1040px;
   color-scheme:light dark;
 }
@@ -167,6 +167,15 @@ main.doc h2[id]{scroll-margin-top:84px}
 .about.single{grid-template-columns:minmax(0,46em)}
 #reviewed-title{scroll-margin-top:84px}
 #reviewed .lead{margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:0 0 18px}
+.filters[hidden],.filters [hidden]{display:none}
+.filters label{display:flex;max-width:100%;align-items:center;gap:9px;margin:0;font-size:16px}
+.filters input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--teal)}
+.filters .check{padding:6px 0;cursor:pointer}
+.filters select{width:auto;min-width:0;max-width:100%;padding:8px 10px}
+.filters .clear{padding:6px 0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--teal-dark);text-decoration:underline;cursor:pointer}
+.f-says{margin:0 0 14px}
+.f-says:empty{display:none}
 .checker{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;align-items:start}
 #reviewed{scroll-margin-top:84px}
 .btn.all{display:none;margin-top:22px;background:none;border-color:var(--teal);color:var(--teal-dark)}
@@ -186,6 +195,9 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker .device>summary:hover h3{text-decoration:underline}
 .checker .device .tag{margin:0;letter-spacing:.1em}
 .checker .device h3{margin:0;font-size:17px;line-height:1.35}
+/* Each tag starts with "Alert:" or "Flaw fixed:", so the color is only extra. */
+.checker .flag{display:block;width:fit-content;margin-top:6px;font-size:14px;line-height:1.35;color:var(--stone)}
+.checker .flag.live{padding:3px 9px;border:1px solid var(--alert);border-radius:6px;color:var(--alert);font-weight:600}
 .checker .verdict{font-size:14px;line-height:1.35}
 .checker .verdict>span{display:block;font-size:13px;color:var(--stone)}
 .checker .verdict strong{font-weight:600}
@@ -252,7 +264,7 @@ main.doc h2[id]{scroll-margin-top:84px}
   :root{
     --ink:#ebe7de; --paper:#14171a; --stone:#a9a59c;
     --line:#32383e; --card:#1d2125;
-    --teal:#79b0b0; --teal-dark:#93c4c4;
+    --teal:#79b0b0; --teal-dark:#93c4c4; --alert:#e9b06c;
   }
   header.site{background:rgba(20,23,26,.94)}
   header.site nav a.cta:hover{color:var(--paper)}

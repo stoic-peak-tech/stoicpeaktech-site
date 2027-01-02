@@ -65,6 +65,12 @@ The script needs git and an internet connection, because it checks which Zigbee2
 
 The script prints what was added and removed. Update the two list versions in `tools/device-import/package.json` to pick up new devices. It uses SQLite as a temporary work area, and that file is not committed.
 
+### Filters
+
+The filters above the cards cover the devices checked by hand. "Works offline" means the answer is "Yes", not "Partly". "Type" uses `kinds` in `devices.json`, which every device needs. A device can have more than one. The names are listed in `device-checker.astro`, and the build stops if a device has none or one that isn't on the list.
+
+The open Zigbee and Z-Wave lists have no types, so those results are hidden while a type is chosen, and the page says so.
+
 ### Where to buy
 
 `src/data/where-to-buy.json` lists store links by device id. They show on the card under "Where to buy", in the order listed, with an optional `note`.
@@ -83,12 +89,13 @@ The alerts page, its RSS feed and the "Latest alerts" box on the checker all use
 
 - **Suggestions:** `alternatives` on a card lists the ids of similar products with low lock-in, and an optional `note`. The build stops if one of them is missing or no longer has low lock-in.
 - **News about a device on the checker:** add it to that card's `history` in `devices.json`. It shows on the card as "Worth knowing". Add an `alert` with a `title`, `affects` and `status` to show it on the alerts page too.
+- **To show a short tag on the closed card,** add a `tag` to that `history` entry. Start it with "Alert: " for something a buyer or owner should act on or plan for, or use "Flaw fixed: install the latest update" when an update solves it. Leave it out if there's nothing to do, such as an old story or a flaw the company fixed on its own servers. The build stops if a tag starts any other way. Put the full date in a tag about a deadline, and remove or reword it once the date has passed.
 - **If the news affects only some models,** list their model numbers in `models` on that `history` entry. Each one also has to be named in the note's `text` or its `affects` line. The browser extension then leaves the note out when the shopper is looking at a different model. The site always shows it.
 - **If the news affects only one kind of product on a card,** such as the locks on the SwitchBot card, list words in `title_words`. The browser extension then shows the note only when the product's title has one of them. The site always shows it.
 - **News with no card**, such as Home Assistant itself: add it to `items` in `src/data/news.json`.
 - **If one alert covers several cards,** use the same date, title and text on each. It shows once and links to every card.
 
-After each news check, change `checked` in `news.json`, even if nothing was found. The page shows that date.
+News is checked about once a week. Change `checked` in `news.json` when you add something, and at least once a month if nothing was found. The page shows that date as "Last updated".
 
 ### Weekly check
 
