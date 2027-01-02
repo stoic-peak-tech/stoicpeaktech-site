@@ -28,6 +28,7 @@
       "level": "model",
       "brand": "SONOFF",
       "name": "S31 Lite zb smart plug",
+      "kinds": ["light"],
       "models": [
         "S31ZB"
       ],
@@ -96,6 +97,7 @@
       "level": "line",
       "brand": "SONOFF",
       "name": "Wi-Fi switches and plugs that use eWeLink",
+      "kinds": ["light"],
       "models": [
         "S26R2",
         "BASICR2",
@@ -169,6 +171,7 @@
       "level": "model",
       "brand": "Schlage",
       "name": "Z-Wave touchscreen deadbolt",
+      "kinds": ["lock"],
       "models": [
         "BE469"
       ],
@@ -247,6 +250,7 @@
       "level": "model",
       "brand": "Bond",
       "name": "Bridge",
+      "kinds": ["hub"],
       "models": [],
       "ha_integration": "bond",
       "verdicts": {
@@ -309,6 +313,7 @@
       "level": "line",
       "brand": "BroadLink",
       "name": "RM4 universal remotes",
+      "kinds": ["hub"],
       "models": [
         "RM4 mini",
         "RM4 pro"
@@ -377,6 +382,7 @@
       "level": "line",
       "brand": "Govee",
       "name": "Lights with LAN Control",
+      "kinds": ["light"],
       "models": [
         "H6078",
         "H6167",
@@ -728,6 +734,7 @@
       "level": "model",
       "brand": "eufy",
       "name": "Video Doorbell E340 with HomeBase 3",
+      "kinds": ["camera"],
       "models": [
         "T8214",
         "T8030"
@@ -808,6 +815,7 @@
       "level": "model",
       "brand": "eufy",
       "name": "Video Doorbell C30",
+      "kinds": ["camera"],
       "models": [
         "T8224"
       ],
@@ -888,6 +896,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Smart locks with Matter",
+      "kinds": ["lock"],
       "models": [
         "E30",
         "E31",
@@ -961,6 +970,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Smart Lock C210 and C220",
+      "kinds": ["lock"],
       "models": [
         "T8502",
         "T8506"
@@ -1032,6 +1042,7 @@
       "level": "model",
       "brand": "Dyson",
       "name": "Wi-Fi air purifier, type 520",
+      "kinds": ["air"],
       "models": [
         "520"
       ],
@@ -1094,6 +1105,7 @@
       "level": "line",
       "brand": "Levoit",
       "name": "Air purifiers and humidifiers with the VeSync app",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "vesync",
       "verdicts": {
@@ -1159,6 +1171,7 @@
       "level": "line",
       "brand": "Winix",
       "name": "Air purifiers with Wi-Fi",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "winix (community)",
       "verdicts": {
@@ -1216,6 +1229,7 @@
       "level": "line",
       "brand": "Coway",
       "name": "Airmega air purifiers with Wi-Fi",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "coway (community)",
       "verdicts": {
@@ -1279,6 +1293,7 @@
       "level": "model",
       "brand": "Trane",
       "name": "XL824 thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "XL824"
       ],
@@ -1348,6 +1363,7 @@
       "level": "line",
       "brand": "Ring",
       "name": "Doorbells and cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "ring",
       "verdicts": {
@@ -1387,6 +1403,7 @@
       "history": [
         {
           "date": "2026-12-20",
+          "tag": "Alert: updates ending for some older models",
           "text": "Ring's promised security updates end in 2026 for the 1st gen Spotlight Cam. They end in 2027 for the Video Doorbell 3 and 3 Plus, 1st gen Indoor Cam and Car Cam. Check Ring's list before buying one used.",
           "source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates",
           "alert": {
@@ -1438,6 +1455,7 @@
       "level": "line",
       "brand": "Ring",
       "name": "Alarm security kits",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "ring-mqtt (community)",
       "verdicts": {
@@ -1498,6 +1516,7 @@
       "level": "line",
       "brand": "Kidde",
       "name": "Smoke and CO alarms with Ring",
+      "kinds": ["alarm"],
       "models": [
         "RGCUAR-RW",
         "RGSAR-RW",
@@ -1564,6 +1583,7 @@
       "level": "line",
       "brand": "X-Sense",
       "name": "Smoke, CO and leak alarms with the X-Sense app",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "xsense (community)",
       "verdicts": {
@@ -1625,6 +1645,7 @@
       "level": "line",
       "brand": "Google Nest",
       "name": "Doorbells and cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "nest",
       "verdicts": {
@@ -1663,6 +1684,7 @@
       "history": [
         {
           "date": "2026-11-20",
+          "tag": "Alert: the Nest app closes January 25, 2027",
           "text": "The Nest app closes January 25, 2027, and older cameras move to the Google Home app. Download any saved clips first. If you still use an old Nest account, move it to a Google Account.",
           "source": "https://support.google.com/googlehome/answer/18959693",
           "alert": {
@@ -1714,6 +1736,7 @@
       "level": "model",
       "brand": "Google Nest",
       "name": "Learning Thermostat (4th gen)",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -1785,6 +1808,7 @@
       "level": "line",
       "brand": "Blink",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "blink",
       "verdicts": {
@@ -1864,6 +1888,7 @@
       "level": "line",
       "brand": "Arlo",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "aarlo (community)",
       "verdicts": {
@@ -1942,6 +1967,7 @@
       "level": "line",
       "brand": "SimpliSafe",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "simplisafe",
       "verdicts": {
@@ -2019,6 +2045,7 @@
       "level": "line",
       "brand": "SimpliSafe",
       "name": "Alarm systems",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "simplisafe",
       "verdicts": {
@@ -2080,6 +2107,7 @@
       "level": "line",
       "brand": "Abode",
       "name": "Home security systems",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "abode",
       "verdicts": {
@@ -2138,6 +2166,7 @@
       "level": "line",
       "brand": "Wyze",
       "name": "Cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "docker-wyze-bridge (community)",
       "verdicts": {
@@ -2215,6 +2244,7 @@
       "level": "model",
       "brand": "Wyze",
       "name": "Plug",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "wyzeapi (community)",
       "verdicts": {
@@ -2282,6 +2312,7 @@
       "level": "line",
       "brand": "Reolink",
       "name": "Wired and plug-in cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "reolink",
       "verdicts": {
@@ -2320,6 +2351,7 @@
       "history": [
         {
           "date": "2024-12-18",
+          "tag": "Alert: flaws in five older models",
           "text": "The US government lists flaws in five older Reolink cameras as used in real attacks: RLC-410W, RLC-422W, RLC-511W, C1 Pro and C2 Pro. If you have one, update it, or replace it if there's no update.",
           "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-11001",
           "models": [
@@ -2369,6 +2401,7 @@
       "level": "model",
       "brand": "Reolink",
       "name": "Battery Video Doorbell (2nd Gen)",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "reolink",
       "verdicts": {
@@ -2442,6 +2475,7 @@
       "level": "line",
       "brand": "ecobee",
       "name": "Smart thermostats with HomeKit",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller or ecobee",
       "verdicts": {
@@ -2511,6 +2545,7 @@
       "level": "line",
       "brand": "Honeywell Home",
       "name": "Thermostats that use Total Connect Comfort",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "honeywell",
       "verdicts": {
@@ -2583,6 +2618,7 @@
       "level": "model",
       "brand": "Honeywell Home",
       "name": "X8S Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "X8S"
       ],
@@ -2649,6 +2685,7 @@
       "level": "model",
       "brand": "Honeywell Home",
       "name": "X2S Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "RTH2CWF"
       ],
@@ -2716,6 +2753,7 @@
       "level": "line",
       "brand": "Sensi",
       "name": "Smart and Touch thermostats with HomeKit",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller",
       "verdicts": {
@@ -2788,6 +2826,7 @@
       "level": "line",
       "brand": "Sensi",
       "name": "Touch 2 and Lite",
+      "kinds": ["thermostat"],
       "models": [
         "ST76",
         "1F96U",
@@ -2861,6 +2900,7 @@
       "level": "line",
       "brand": "Mysa",
       "name": "Thermostats for electric heat and mini-splits",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller, or mysa_local (community)",
       "verdicts": {
@@ -2929,6 +2969,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Kasa and Tapo with Matter",
+      "kinds": ["light"],
       "models": [
         "KP125M"
       ],
@@ -3002,6 +3043,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Kasa and Tapo plugs, switches and bulbs without Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "tplink",
       "verdicts": {
@@ -3042,6 +3084,7 @@
       "history": [
         {
           "date": "2026-12-21",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In December 2026, TP-Link fixed two flaws in the Kasa EP25 plug (version 2.6). An attacker would need to be on your network and already have access to the plug. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5443/",
           "models": [
@@ -3055,6 +3098,7 @@
         },
         {
           "date": "2026-10-14",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In October 2026, TP-Link reported a flaw that could let someone on your network control some Kasa devices without a password. In some cases it could also expose your account details. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5342/",
           "models": [
@@ -3125,6 +3169,7 @@
       "level": "line",
       "brand": "Shelly",
       "name": "Wi-Fi relays, plugs and switches",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "shelly",
       "verdicts": {
@@ -3164,6 +3209,7 @@
       "history": [
         {
           "date": "2026-12-17",
+          "tag": "Alert: cloud accounts breached in December 2026",
           "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it. Using a Shelly without the cloud isn't affected.",
           "source": "https://community.shelly.cloud/topic/16312-update-on-the-shelly-cloud-security-incident/",
           "alert": {
@@ -3198,6 +3244,7 @@
       "level": "line",
       "brand": "Philips Hue",
       "name": "Bridge and lights",
+      "kinds": ["light", "hub"],
       "models": [],
       "ha_integration": "hue",
       "verdicts": {
@@ -3239,6 +3286,7 @@
       "history": [
         {
           "date": "2026-12-10",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In December 2026, researchers published 14 flaws in the Hue Bridge and Hue Bridge Pro. The worst could let someone get past the login or, on the Pro, run their own code. An attacker would need to be on your network first. Updates fix all of them.",
           "source": "https://hueblog.com/2026/12/11/philips-hue-fixes-security-vulnerabilities-in-the-hue-bridge-and-hue-bridge-pro/",
           "alert": {
@@ -3282,6 +3330,7 @@
       "level": "line",
       "brand": "Lutron",
       "name": "Caseta switches and dimmers with the Smart Hub",
+      "kinds": ["light"],
       "models": [
         "L-BDG2-WH",
         "L-BDGPRO2-WH"
@@ -3350,6 +3399,7 @@
       "level": "line",
       "brand": "LIFX",
       "name": "Wi-Fi lights",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "lifx",
       "verdicts": {
@@ -3412,6 +3462,7 @@
       "level": "line",
       "brand": "Nanoleaf",
       "name": "Shapes, Lines, Elements, Canvas and Light Panels",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "nanoleaf",
       "verdicts": {
@@ -3476,6 +3527,7 @@
       "level": "line",
       "brand": "Linkind",
       "name": "Wi-Fi bulbs without Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "aidot",
       "verdicts": {
@@ -3545,6 +3597,7 @@
       "level": "line",
       "brand": "WiZ",
       "name": "Wi-Fi lights and plugs",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "wiz",
       "verdicts": {
@@ -3612,6 +3665,7 @@
       "level": "line",
       "brand": "GE Cync",
       "name": "Lights and plugs with Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -3679,6 +3733,7 @@
       "level": "line",
       "brand": "GE Cync",
       "name": "Lights and plugs without Matter",
+      "kinds": ["light"],
       "models": [
         "93128982"
       ],
@@ -3750,6 +3805,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Plugs and switches with Matter or HomeKit",
+      "kinds": ["light"],
       "models": [
         "MSS115",
         "MSS315"
@@ -3821,6 +3877,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Plugs and switches without Matter or HomeKit",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "meross_lan (community)",
       "verdicts": {
@@ -3889,6 +3946,7 @@
       "level": "line",
       "brand": "Gosund, Treatlife, Feit and others",
       "name": "Wi-Fi plugs, lights and switches that use Tuya",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "tuya",
       "verdicts": {
@@ -3977,6 +4035,7 @@
       "level": "line",
       "brand": "SwitchBot",
       "name": "Bots, curtains, locks, sensors and Matter hubs",
+      "kinds": ["light", "lock", "alarm", "hub"],
       "models": [],
       "ha_integration": "switchbot",
       "verdicts": {
@@ -4015,6 +4074,7 @@
       "history": [
         {
           "date": "2026-10-09",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In October 2026, researchers showed that someone within Bluetooth range could unlock some SwitchBot locks by copying and changing a keypad signal. SwitchBot has fixed it. Update the app, the lock and the keypad.",
           "source": "https://neodyme.io/en/advisories/cve-2026-8374/",
           "title_words": [
@@ -4060,6 +4120,7 @@
       "level": "line",
       "brand": "YoLink",
       "name": "Leak, door and temperature sensors, valves and other devices",
+      "kinds": ["alarm", "water"],
       "models": [],
       "ha_integration": "yolink",
       "verdicts": {
@@ -4132,6 +4193,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Hubs M2, M3, M100 and M200",
+      "kinds": ["hub"],
       "models": [],
       "ha_integration": "matter or homekit_controller",
       "verdicts": {
@@ -4197,6 +4259,7 @@
       "level": "model",
       "brand": "Aqara",
       "name": "Doorbell Camera Hub G410",
+      "kinds": ["camera", "hub"],
       "models": [
         "G410"
       ],
@@ -4276,6 +4339,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Zigbee door, motion, leak and temperature sensors",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "zha or mqtt (Zigbee2MQTT)",
       "verdicts": {
@@ -4342,6 +4406,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Smart locks U200, U300 and U400",
+      "kinds": ["lock"],
       "models": [
         "U200",
         "U300",
@@ -4413,6 +4478,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Smart locks U50 and U100",
+      "kinds": ["lock"],
       "models": [
         "U100"
       ],
@@ -4478,6 +4544,7 @@
       "level": "model",
       "brand": "Aqara",
       "name": "Thermostat Hub W200",
+      "kinds": ["thermostat", "hub"],
       "models": [
         "SRT-A06E"
       ],
@@ -4546,6 +4613,7 @@
       "level": "line",
       "brand": "Third Reality",
       "name": "Zigbee sensors, plugs and switches",
+      "kinds": ["light", "alarm"],
       "models": [],
       "ha_integration": "zha or mqtt (Zigbee2MQTT)",
       "verdicts": {
@@ -4616,6 +4684,7 @@
       "level": "line",
       "brand": "Chamberlain and LiftMaster",
       "name": "myQ garage door openers and controls",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "none (removed in 2023.12)",
       "verdicts": {
@@ -4699,6 +4768,7 @@
       "level": "line",
       "brand": "Genie",
       "name": "Garage door openers with Aladdin Connect",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "aladdin_connect",
       "verdicts": {
@@ -4768,6 +4838,7 @@
       "level": "model",
       "brand": "Konnected",
       "name": "GDO blaQ garage door controller",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "esphome",
       "verdicts": {
@@ -4831,6 +4902,7 @@
       "level": "line",
       "brand": "ratgdo",
       "name": "Garage door control board",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "esphome",
       "verdicts": {
@@ -4893,6 +4965,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Garage door controllers with HomeKit",
+      "kinds": ["garage"],
       "models": [
         "MSG100HK",
         "MSG200HK"
@@ -4961,6 +5034,7 @@
       "level": "model",
       "brand": "Tailwind",
       "name": "iQ3 garage door controller",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "tailwind",
       "verdicts": {
@@ -5021,6 +5095,7 @@
       "level": "model",
       "brand": "August",
       "name": "Wi-Fi Smart Lock (4th gen)",
+      "kinds": ["lock"],
       "models": [
         "ASL-05",
         "AUG-SL05"
@@ -5091,6 +5166,7 @@
       "level": "model",
       "brand": "Yale",
       "name": "Assure Lock 2, Bluetooth or Wi-Fi version",
+      "kinds": ["lock"],
       "models": [
         "YRD420",
         "YRD450"
@@ -5163,6 +5239,7 @@
       "level": "line",
       "brand": "Kwikset",
       "name": "Halo and Halo Touch Wi-Fi locks",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "kwikset (community)",
       "verdicts": {
@@ -5238,6 +5315,7 @@
       "level": "line",
       "brand": "Kwikset",
       "name": "Halo Select locks with Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5305,6 +5383,7 @@
       "level": "line",
       "brand": "Schlage",
       "name": "Encode Wi-Fi locks",
+      "kinds": ["lock"],
       "models": [
         "BE489WB"
       ],
@@ -5379,6 +5458,7 @@
       "level": "model",
       "brand": "Schlage",
       "name": "Encode Plus",
+      "kinds": ["lock"],
       "models": [
         "BE499WB"
       ],
@@ -5450,6 +5530,7 @@
       "level": "line",
       "brand": "Ultraloq",
       "name": "Bolt locks with Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5520,6 +5601,7 @@
       "level": "line",
       "brand": "Ultraloq",
       "name": "Wi-Fi locks without Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "xthings_lock (community)",
       "verdicts": {
@@ -5591,6 +5673,7 @@
       "level": "line",
       "brand": "Lockly",
       "name": "Zeno Series and Visage locks with Apple Home",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "homekit_controller",
       "verdicts": {
@@ -5658,6 +5741,7 @@
       "level": "line",
       "brand": "Lockly",
       "name": "Secure, Flex Touch, Access Touch and other older locks",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5731,6 +5815,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo smart locks",
+      "kinds": ["lock"],
       "models": [
         "DL100",
         "DL105",
@@ -5808,6 +5893,7 @@
       "level": "line",
       "brand": "DESLOC",
       "name": "Smart locks with the DESLOC app",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "desloc (community)",
       "verdicts": {
@@ -5875,6 +5961,7 @@
       "level": "line",
       "brand": "Leviton",
       "name": "Decora Smart Wi-Fi, 2nd generation",
+      "kinds": ["light"],
       "models": [
         "D26HD",
         "D215S",
@@ -5955,6 +6042,7 @@
       "level": "line",
       "brand": "Leviton",
       "name": "Decora Smart Wi-Fi, 1st generation",
+      "kinds": ["light"],
       "models": [
         "DW15S",
         "DW6HD",
@@ -6028,6 +6116,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo cameras",
+      "kinds": ["camera"],
       "models": [
         "C100",
         "C101",
@@ -6082,6 +6171,7 @@
       "history": [
         {
           "date": "2026-08-27",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In 2026, researchers found flaws in the Tapo C200 and C120 that could let someone on your network into the camera. TP-Link has fixed them, so install the latest update.",
           "source": "https://tp-link.com/us/support/faq/5248",
           "models": [
@@ -6091,6 +6181,7 @@
         },
         {
           "date": "2026-12-11",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In 2026, TP-Link reported flaws in the Tapo C325WB (version 2) and C210 (version 3) that could let someone on your network watch the camera. Both are fixed, so install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5333/",
           "models": [
@@ -6139,6 +6230,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo battery or wired doorbells",
+      "kinds": ["camera"],
       "models": [
         "D225",
         "D235",
@@ -6221,6 +6313,7 @@
       "level": "line",
       "brand": "Govee",
       "name": "Smart plugs without Matter",
+      "kinds": ["light"],
       "models": [
         "H5080",
         "H5083"
@@ -6302,6 +6395,7 @@
       "level": "model",
       "brand": "Google Nest",
       "name": "Thermostat (2020)",
+      "kinds": ["thermostat"],
       "models": [
         "G4CVZ"
       ],
@@ -6369,6 +6463,7 @@
       "level": "line",
       "brand": "Google Nest",
       "name": "Protect smoke alarm and Nest x Yale lock",
+      "kinds": ["lock", "alarm"],
       "models": [],
       "ha_integration": "nest_protect (community)",
       "verdicts": {
@@ -6438,6 +6533,7 @@
       "level": "model",
       "brand": "Amazon",
       "name": "Smart Plug",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "alexa_devices",
       "verdicts": {
@@ -6503,6 +6599,7 @@
       "level": "model",
       "brand": "Amazon",
       "name": "Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "S6ED3R"
       ],
@@ -6573,6 +6670,7 @@
       "level": "model",
       "brand": "Amazon Basics",
       "name": "Smart plug with Matter",
+      "kinds": ["light"],
       "models": [
         "HPP-A11X-MW"
       ],
@@ -6636,6 +6734,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba models with Matter",
+      "kinds": ["vacuum"],
       "models": [
         "Combo 10 Max",
         "Plus 500 Combo",
@@ -6711,6 +6810,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba 600, 900, i, s and j series",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "roomba",
       "verdicts": {
@@ -6789,6 +6889,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba 105 and 405",
+      "kinds": ["vacuum"],
       "models": [
         "105",
         "405"
@@ -6868,6 +6969,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Robot vacuums with Matter",
+      "kinds": ["vacuum"],
       "models": [
         "Omni E25",
         "Omni E28",
@@ -6935,6 +7037,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Robot vacuums without Matter",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "robovac_mqtt (community: eufy-clean)",
       "verdicts": {
@@ -7013,6 +7116,7 @@
       "level": "line",
       "brand": "Roborock",
       "name": "Robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "roborock",
       "verdicts": {
@@ -7090,6 +7194,7 @@
       "level": "line",
       "brand": "Ecovacs",
       "name": "Deebot robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "ecovacs",
       "verdicts": {
@@ -7167,6 +7272,7 @@
       "level": "line",
       "brand": "Dreame",
       "name": "Robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "dreame_vacuum (community)",
       "verdicts": {
@@ -7244,6 +7350,7 @@
       "level": "line",
       "brand": "Shark",
       "name": "Robot vacuums with the SharkClean app",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "sharkiq",
       "verdicts": {
@@ -7314,6 +7421,7 @@
       "level": "line",
       "brand": "OpenSprinkler",
       "name": "Sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "opensprinkler (community)",
       "verdicts": {
@@ -7376,6 +7484,7 @@
       "level": "line",
       "brand": "Rain Bird",
       "name": "Controllers with the LNK Wi-Fi module",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "rainbird",
       "verdicts": {
@@ -7438,6 +7547,7 @@
       "level": "line",
       "brand": "Rachio",
       "name": "Smart sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "rachio",
       "verdicts": {
@@ -7511,6 +7621,7 @@
       "level": "line",
       "brand": "Orbit",
       "name": "B-hyve sprinkler controllers and hose timers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "bhyve (community)",
       "verdicts": {
@@ -7581,6 +7692,7 @@
       "level": "line",
       "brand": "Hunter",
       "name": "Hydrawise sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "hydrawise",
       "verdicts": {
@@ -7648,6 +7760,7 @@
       "level": "line",
       "brand": "Moen",
       "name": "Flo smart water monitor and shutoff",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "flo",
       "verdicts": {
@@ -7707,6 +7820,7 @@
       "level": "line",
       "brand": "Emporia",
       "name": "Vue home energy monitors",
+      "kinds": ["energy"],
       "models": [],
       "ha_integration": "emporia_vue (community)",
       "verdicts": {
