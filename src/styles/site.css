@@ -174,7 +174,8 @@ main.doc h2[id]{scroll-margin-top:84px}
 .filters .check{padding:6px 0;cursor:pointer}
 .filters select{width:auto;min-width:0;max-width:100%;padding:8px 10px}
 .filters .clear{padding:6px 0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--teal-dark);text-decoration:underline;cursor:pointer}
-.f-says{margin:0 0 14px}
+.filters .pts{font-weight:400;color:var(--stone)}
+.f-says{margin:0 0 14px;font-size:16px}
 .f-says:empty{display:none}
 .checker{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;align-items:start}
 #reviewed{scroll-margin-top:84px}

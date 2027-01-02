@@ -210,7 +210,7 @@ function reportLink(product: string, id: string): string {
     <p class="lead">Open a device to see the details, the sources and how to set it up.</p>
     <div id="filters" class="filters" role="group" aria-label="Filter the devices checked by hand" hidden>
       <label class="check"><input id="f-offline" type="checkbox" autocomplete="off"> Works offline</label>
-      <label class="check"><input id="f-low" type="checkbox" autocomplete="off"> Low lock-in</label>
+      <label class="check"><input id="f-low" type="checkbox" autocomplete="off"> <span>Low lock-in <span class="pts">({data.bands.Low[0]}&nbsp;to&nbsp;{data.bands.Low[1]}&nbsp;of&nbsp;10)</span></span></label>
       <label class="kind">Type
         <select id="f-kind" autocomplete="off">
           <option value="">All types</option>
@@ -219,7 +219,7 @@ function reportLink(product: string, id: string): string {
       </label>
       <button id="f-clear" class="clear" type="button" hidden>Clear filters</button>
     </div>
-    <p id="f-says" class="note f-says" role="status" aria-live="polite"></p>
+    <p id="f-says" class="f-says" role="status" aria-live="polite"></p>
     <div class="checker short" id="devices">
       {devices.map((d) => (
         <details class="card device" id={d.id} data-search={d.search} data-brand={d.brand} data-models={[...d.models, ...d.moreModels].join('|')} data-kinds={d.kinds.join(' ')} data-offline={d.verdicts.offline} data-lock-in={d.verdicts.lock_in}>
@@ -537,6 +537,12 @@ function reportLink(product: string, id: string): string {
     const wordsIn = (query: string) => query.toLowerCase().split(/\s+/).filter(Boolean);
     const fits = (card: HTMLElement, words: string[]) => words.every((w) => (card.dataset.search ?? '').includes(w));
 
+    // Counts the cards on screen. While the list is short, that's the first few and any card a link has opened.
+    function tally() {
+      const on = cards.filter((c, i) => !c.hidden && (!devices?.classList.contains('short') || i < 6 || c.classList.contains('linked'))).length;
+      if (filterSays) filterSays.textContent = `Showing ${on === cards.length ? 'all' : `${on} of`} ${cards.length} devices checked by hand.`;
+    }
+
     function update() {
       if (!input || !count || !none || !listed || !results || !more || !devices || !reviewed || !all || !offline || !low || !kind || !clear || !filterSays) return;
       const words = wordsIn(input.value);
@@ -560,8 +566,9 @@ function reportLink(product: string, id: string): string {
       }
       // While a filter hides everything, its controls have to stay within reach.
       reviewed.hidden = shown === 0 && !(filtering && named > 0);
-      const tally = `${shown} of ${named} ${named === 1 ? 'device' : 'devices'} checked by hand ${shown === 1 ? 'matches' : 'match'} your filters.`;
-      filterSays.textContent = filtering ? tally : '';
+      // The count at the top already announces a plain search, so this one stays quiet then.
+      filterSays.ariaLive = searching && !filtering ? 'off' : 'polite';
+      tally();
 
       if (!searching) {
         listed.hidden = true;
@@ -587,7 +594,7 @@ function reportLink(product: string, id: string): string {
       const untyped = kind.value !== '' && found.length > 0;
       if (untyped) {
         reviewed.hidden = false;
-        filterSays.textContent = `${named > 0 ? tally : 'None of the devices checked by hand match your search.'} The open Zigbee and Z-Wave lists aren't sorted by type. Clear the filters to see ${found.length === 1 ? 'the 1 match' : `the ${found.length.toLocaleString('en-US')} matches`} there.`;
+        filterSays.textContent += ` The open Zigbee and Z-Wave lists aren't sorted by type. Clear the filters to see ${found.length === 1 ? 'the 1 match' : `the ${found.length.toLocaleString('en-US')} matches`} there.`;
       }
       results.replaceChildren(...found.slice(0, LIMIT).map((m) => item(m.row)));
       listed.hidden = found.length === 0 || untyped;
@@ -604,6 +611,7 @@ function reportLink(product: string, id: string): string {
       update();
     });
     filters.hidden = false;
+    tally();
     for (const f of [offline, low, kind]) f.addEventListener('change', update);
     const clearFilters = () => {
       offline.checked = false;
@@ -627,6 +635,7 @@ function reportLink(product: string, id: string): string {
       }
       if (target instanceof HTMLDetailsElement) {
         target.classList.add('linked');
+        tally();
         target.open = true;
       }
       target.scrollIntoView();
