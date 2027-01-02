@@ -127,6 +127,27 @@ main.doc h2[id]{scroll-margin-top:84px}
 .checker-search{max-width:620px;margin:0 0 30px}
 .checker-search label{font-size:16px;margin-top:0}
 .checker-search .note{margin:10px 0 0}
+/* The extension is for computers: a panel beside the search there, plain text below it on phones. */
+.extension{max-width:620px;margin:0 0 30px}
+.extension[hidden]{display:none}
+.extension h2{font-size:17px;margin:0}
+.extension p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--stone)}
+.extension ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:4px 0 0;padding:0}
+.extension a{display:block;padding:5px 0;font-size:16px;font-weight:600}
+@media(min-width:761px){
+  .extension{padding:18px 20px 20px;background:var(--card);border:1px solid var(--teal);border-radius:10px}
+  .extension h2{font-size:19px}
+  .extension p{margin-top:6px}
+  .extension ul{gap:8px;margin-top:14px}
+  .extension li{flex:1 0 auto}
+  .extension a{padding:9px 12px;border-radius:6px;background:#3f6b6b;color:#fff;text-align:center;text-decoration:none}
+  .extension a:hover{background:#4c7f7f}
+}
+@media(min-width:960px){
+  .search-top{display:grid;grid-template-columns:minmax(0,620px) minmax(300px,1fr);gap:0 36px;align-items:start}
+  /* It takes no room from the results here, so it stays during a search. */
+  .extension[hidden]{display:block}
+}
 .scan{margin-top:14px}
 .scan .btn{position:relative;margin:0 8px 8px 0;background:none;border-color:var(--teal);color:var(--teal-dark)}
 .scan .btn:hover{background:var(--card)}
